@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const galleryImages = Array.from({ length: 12 }, (_, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  return {
+    src: `/images/gallery/photo-${num}.jpg`,
+    alt: `山峰傳媒工作室平面攝影作品 ${num}`,
+  };
+});
+---
+
+<BaseLayout
+  title="平面攝影服務｜活動紀錄・企業形象照・產品與藝文攝影｜山峰傳媒"
+  description="山峰傳媒工作室提供商業活動攝影、企業與個人形象照、產品攝影及藝文演出平面攝影。全程專業光影掌控與精選調色交付，歡迎臺中、嘉義及全臺洽詢。"
+  canonicalPath="/photography"
+>
+  <section class="border-b border-white/10 bg-[#0e0e12] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Photography</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold text-white sm:text-5xl">商業、活動與藝文平面攝影</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+        從企業論壇、醫療與教育活動紀錄、職人形象照到音樂會現場攝影，依拍攝需求規劃現場佈光、構圖捕捉、精選篩片與後期調色，交付可直接用於官網、新聞稿與社群宣傳的高質感影像。
+      </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+          <h2 class="font-serif text-lg font-bold text-[#e7c67d]">活動紀實攝影</h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">研討會、企業年會、校園成果展、記者會與公益活動全程紀錄。</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+          <h2 class="font-serif text-lg font-bold text-[#e7c67d]">企業與個人形象照</h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">主管團隊照、職人工作情境、音樂家演出海報形象照。</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+          <h2 class="font-serif text-lg font-bold text-[#e7c67d]">產品與空間攝影</h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">品牌商品、餐飲空間與在地工藝質感拍攝，展現細節層次。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Masonry / Grid Gallery -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="columns-1 gap-4 sm:columns-2 lg:columns-3 space-y-4">
+      {galleryImages.map((img) => (
+        <figure class="break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 group">
+          <img
+            src={img.src}
+            alt={img.alt}
+            loading="lazy"
+            decoding="async"
+            class="gallery-img w-full cursor-zoom-in object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-14 text-center">
+      <a
+        href={SITE.lineUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-[#06C755] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#05b34c] transition-colors"
+      >
+        LINE 洽詢平面攝影檔期與報價
+      </a>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm">
+    <button
+      id="lightbox-close"
+      type="button"
+      aria-label="關閉預覽"
+      class="absolute top-5 right-5 rounded-full border border-white/20 bg-black/60 px-3.5 py-2 text-sm text-white hover:border-[#d4a853]"
+    >
+      關閉 ✕
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[88vh] max-w-[92vw] rounded-xl object-contain shadow-2xl" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const closeBtn = document.getElementById('lightbox-close');
+
+    document.querySelectorAll<HTMLImageElement>('.gallery-img').forEach((img) => {
+      img.addEventListener('click', () => {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      });
+    });
+
+    const close = () => {
+      lightbox?.classList.add('hidden');
+      lightbox?.classList.remove('flex');
+    };
+    closeBtn?.addEventListener('click', close);
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  </script>
+</BaseLayout>

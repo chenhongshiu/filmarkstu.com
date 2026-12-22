@@ -1,0 +1,13 @@
+# 301 Permanent Redirects from legacy Wix URLs to preserve SEO equity
+/blank-6 /about 301
+/blank-7 /equipment 301
+/portfolio /video 301
+/photographyworks /photography 301
+/portfolio-collections/* /video 301
+/blank / 301
+/blank-1 / 301
+/blank-2 / 301
+/blank-2-1 / 301
+/blank-5 / 301
+/blank-8 / 301
+/blank-9 / 301

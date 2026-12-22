@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, TEAM_MEMBERS } from '../data/site';
+---
+
+<BaseLayout
+  title="關於山峰傳媒｜創辦人陳泓旭・學歷、獲獎與影像製作團隊"
+  description="認識山峰傳媒工作室（FILMARK STUDIO）與創辦人陳泓旭：國立嘉義大學音樂學系畢業、世新大學廣播電視電影學系碩士班，2024 臺中市水湳藝術拍拍走微影片首獎。服務臺中、嘉義與全臺影像製作。"
+  canonicalPath="/about"
+>
+  <section class="border-b border-white/10 bg-[#0e0e12] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">About Us</p>
+        <h1 class="mt-2 font-serif text-3xl font-bold text-white sm:text-5xl">
+          關於山峰傳媒工作室
+        </h1>
+        <p class="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+          山峰傳媒工作室（FILMARK STUDIO）由導演兼攝影師<strong>陳泓旭</strong>創立。我們結合音樂藝術的敏銳聽覺、電影敘事的視覺結構與嚴謹的現場製作流程，專注於教育研究計畫成果影片、企業形象宣傳、音樂會攝錄音與商業活動攝影。
+        </p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+            <h2 class="text-xs font-semibold tracking-wider text-[#d4a853] uppercase">學歷背景</h2>
+            <ul class="mt-2.5 space-y-1.5 text-sm text-zinc-200">
+              <li>• 世新大學 廣播電視電影學系 碩士班</li>
+              <li>• 國立嘉義大學 音樂學系 畢業</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+            <h2 class="text-xs font-semibold tracking-wider text-[#d4a853] uppercase">獲獎與入圍經歷</h2>
+            <ul class="mt-2.5 space-y-1.5 text-sm text-zinc-200">
+              <li>• 2024 臺中市「水湳藝術拍拍走」微影片比賽 — <strong class="text-[#e7c67d]">首獎</strong></li>
+              <li>• 2024 第四屆有事青年節「36 小時影像不停拍」— 入圍</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-2xl border border-white/15 bg-zinc-900">
+          <img
+            src="/images/about-1.jpg"
+            alt="山峰傳媒工作室創辦人陳泓旭"
+            class="aspect-[4/5] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Core Team</p>
+    <h2 class="mt-2 font-serif text-3xl font-bold text-white mb-10">核心製作團隊</h2>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {TEAM_MEMBERS.map((member) => (
+        <div class="cinema-card rounded-2xl p-7">
+          <h3 class="font-serif text-xl font-bold text-white">{member.name}</h3>
+          <div class="mt-1 text-xs font-medium text-[#d4a853]">{member.role}</div>
+          <p class="mt-4 text-sm leading-relaxed text-zinc-400">{member.bio}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-serif text-2xl font-bold text-white">期待與您合作下一個影像作品</h2>
+        <p class="mt-1.5 text-sm text-zinc-400">服務據點位於臺中市西屯區，長期深耕臺中、嘉義並承接全臺各地專案。</p>
+      </div>
+      <a
+        href={SITE.lineUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 rounded-full bg-[#06C755] px-6 py-3 text-sm font-semibold text-white hover:bg-[#05b34c] transition-colors"
+      >
+        LINE 直接聯繫創辦人
+      </a>
+    </div>
+  </section>
+</BaseLayout>

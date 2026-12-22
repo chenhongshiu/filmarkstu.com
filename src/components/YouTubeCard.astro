@@ -1,0 +1,74 @@
+---
+import type { VideoProject } from '../data/site';
+
+interface Props {
+  project: VideoProject;
+}
+
+const { project } = Astro.props;
+const thumbUrl = `https://i.ytimg.com/vi/${project.id}/hqdefault.jpg`;
+---
+
+<article
+  class="cinema-card group overflow-hidden rounded-2xl flex flex-col"
+  data-category={project.category}
+>
+  <div
+    class="yt-facade relative aspect-video w-full cursor-pointer overflow-hidden bg-zinc-900"
+    data-yt-id={project.id}
+    data-yt-title={project.title}
+  >
+    <img
+      src={thumbUrl}
+      alt={project.title}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+    {project.badge && (
+      <span class="absolute top-3 left-3 rounded-full border border-[#d4a853]/40 bg-black/70 px-2.5 py-0.5 text-xs font-medium text-[#e7c67d] backdrop-blur-sm">
+        {project.badge}
+      </span>
+    )}
+    <span class="absolute top-3 right-3 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-zinc-300">
+      {project.year}
+    </span>
+    <button
+      type="button"
+      aria-label={`播放影片：${project.title}`}
+      class="absolute inset-0 flex items-center justify-center"
+    >
+      <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#d4a853]/90 text-[#0b0b0d] shadow-xl transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#e7c67d]">
+        <svg class="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <div class="flex flex-1 flex-col p-5">
+    <div class="mb-1.5 text-xs font-medium tracking-wider text-[#d4a853]">{project.category}</div>
+    <h3 class="font-serif text-lg font-bold text-white leading-snug">{project.title}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-zinc-400 flex-1">{project.summary}</p>
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt-facade').forEach((el) => {
+    if (el.dataset.bound) return;
+    el.dataset.bound = '1';
+    el.addEventListener('click', () => {
+      const id = el.dataset.ytId;
+      const title = el.dataset.ytTitle || 'YouTube 影片';
+      if (!id) return;
+      el.innerHTML = `<iframe
+        src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0"
+        title="${title}"
+        class="h-full w-full"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>`;
+    });
+  });
+</script>

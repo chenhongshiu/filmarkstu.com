@@ -1,0 +1,289 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeCard from '../components/YouTubeCard.astro';
+import { getCollection } from 'astro:content';
+import { SITE, VIDEO_PROJECTS, PROCESS_STEPS, ADDITIONAL_CLIENTS } from '../data/site';
+
+const featuredVideos = VIDEO_PROJECTS.filter((v) => v.featured);
+const latestPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title="山峰傳媒 FILMARK STUDIO｜影片企劃製作・音樂會攝錄音・企業形象與研究計畫影片"
+  description="山峰傳媒工作室（FILMARK STUDIO）專注於影片企劃製作、大學與研究計畫成果影片、企業形象宣傳、音樂會攝影錄影錄音及平面活動攝影。服務臺中、嘉義與全臺專案，歡迎 LINE 諮詢報價。"
+  canonicalPath="/"
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0">
+      <img
+        src="/images/og-cover.jpg"
+        alt="山峰傳媒工作室影像製作現場"
+        class="h-full w-full object-cover opacity-25 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0b0b0d]/85 via-[#0b0b0d]/75 to-[#0b0b0d]" />
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,168,83,0.16),transparent_55%)]" />
+    </div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#d4a853]/35 bg-[#d4a853]/10 px-3.5 py-1 text-xs font-medium tracking-wider text-[#e7c67d] mb-6">
+          <span>臺中・嘉義・全臺專業影像製作團隊</span>
+          <span class="text-white/30">|</span>
+          <span>2024 水湳藝術微影片首獎</span>
+        </div>
+
+        <h1 class="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+          讓每一份專業與演出，<br />
+          <span class="gold-gradient-text">被看見、被聽見、被記住。</span>
+        </h1>
+
+        <p class="mt-6 text-base leading-relaxed text-zinc-300 sm:text-lg max-w-2xl">
+          山峰傳媒工作室（FILMARK STUDIO）結合<strong>電影敘事思維</strong>與<strong>音樂專業背景</strong>，提供大學研究計畫成果影片、企業形象宣傳、音樂會 4K 攝錄影與 32-bit 專業收音、以及商業活動平面攝影。
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-3.5">
+          <a
+            href={SITE.lineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-[#06C755] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#06C755]/20 hover:bg-[#05b34c] transition-colors"
+          >
+            LINE 立即諮詢報價
+          </a>
+          <a
+            href="/video"
+            class="inline-flex items-center gap-2 rounded-full bg-[#d4a853] px-6 py-3.5 text-sm font-semibold text-[#0b0b0d] hover:bg-[#e7c67d] transition-colors"
+          >
+            觀看精選作品
+          </a>
+          <a
+            href="/concert"
+            class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-medium text-white hover:border-[#d4a853]/60 hover:text-[#e7c67d] transition-colors"
+          >
+            音樂會方案 NT$5,000 起
+          </a>
+        </div>
+
+        <div class="mt-12 grid grid-cols-3 gap-6 border-t border-white/10 pt-8 max-w-xl">
+          <div>
+            <div class="font-serif text-2xl font-bold text-[#e7c67d] sm:text-3xl">4K 10-bit</div>
+            <div class="mt-1 text-xs text-zinc-400">SONY A7S III 電影級畫質</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl font-bold text-[#e7c67d] sm:text-3xl">32-bit</div>
+            <div class="mt-1 text-xs text-zinc-400">ZOOM F3 零爆音專業收音</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl font-bold text-[#e7c67d] sm:text-3xl">全臺服務</div>
+            <div class="mt-1 text-xs text-zinc-400">臺中・嘉義在地豐富實績</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services -->
+  <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Services</p>
+        <h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">核心影像服務</h2>
+      </div>
+      <p class="text-sm text-zinc-400 max-w-md">
+        從前期企劃訪談、現場多機拍攝與同步監看，到後期調色與混音交付，一站式完成您的影像專案。
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      <a href="/video" class="cinema-card rounded-2xl p-7 flex flex-col justify-between group">
+        <div>
+          <span class="inline-block rounded-lg bg-[#d4a853]/15 px-3 py-1 text-xs font-semibold text-[#e7c67d]">
+            01 / VIDEO PRODUCTION
+          </span>
+          <h3 class="mt-4 font-serif text-2xl font-bold text-white group-hover:text-[#e7c67d] transition-colors">
+            影片企劃與製作
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            專精於大學及研究計畫成果影片、USR 計畫紀錄、企業形象宣傳片、人物專訪與研討會活動紀實，搭配提詞器與現場無線監看，讓溝通零落差。
+          </p>
+          <ul class="mt-5 space-y-1.5 text-xs text-zinc-300">
+            <li>• 大學／研究計畫成果與永續形象片</li>
+            <li>• 企業形象宣傳與人物專訪</li>
+            <li>• 研討會、醫療院所與公部門活動紀錄</li>
+          </ul>
+        </div>
+        <div class="mt-6 text-sm font-medium text-[#d4a853] group-hover:translate-x-1 transition-transform">
+          瀏覽影片作品與方案 →
+        </div>
+      </a>
+
+      <a href="/concert" class="cinema-card rounded-2xl p-7 flex flex-col justify-between group border-[#d4a853]/30">
+        <div>
+          <span class="inline-block rounded-lg bg-[#d4a853]/15 px-3 py-1 text-xs font-semibold text-[#e7c67d]">
+            02 / CONCERT & RECITAL
+          </span>
+          <h3 class="mt-4 font-serif text-2xl font-bold text-white group-hover:text-[#e7c67d] transition-colors">
+            音樂會攝影・錄影・錄音
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            創辦人具國立嘉義大學音樂學系背景，懂樂譜、懂演出節奏與靜音快門禮儀，以 32-bit 浮點錄音機與指向型麥克風完整保留演出原聲與光彩。
+          </p>
+          <ul class="mt-5 space-y-1.5 text-xs text-zinc-300">
+            <li>• 音樂會平面攝影：NT$5,000 起</li>
+            <li>• 4K 錄影＋專業收音：NT$5,000 起</li>
+            <li>• 拍照＋錄影合購享專屬優惠價</li>
+          </ul>
+        </div>
+        <div class="mt-6 text-sm font-medium text-[#d4a853] group-hover:translate-x-1 transition-transform">
+          查看透明報價與交付內容 →
+        </div>
+      </a>
+
+      <a href="/photography" class="cinema-card rounded-2xl p-7 flex flex-col justify-between group">
+        <div>
+          <span class="inline-block rounded-lg bg-[#d4a853]/15 px-3 py-1 text-xs font-semibold text-[#e7c67d]">
+            03 / PHOTOGRAPHY
+          </span>
+          <h3 class="mt-4 font-serif text-2xl font-bold text-white group-hover:text-[#e7c67d] transition-colors">
+            商業與活動平面攝影
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            提供活動紀實、企業形象照、品牌產品與藝文演出平面拍攝，從現場光影掌控到逐張精選調色，交付即可用於官網、新聞稿與社群宣傳。
+          </p>
+          <ul class="mt-5 space-y-1.5 text-xs text-zinc-300">
+            <li>• 企業活動、論壇與記者會紀實</li>
+            <li>• 職人與企業專業形象照</li>
+            <li>• 藝文演出與品牌空間攝影</li>
+          </ul>
+        </div>
+        <div class="mt-6 text-sm font-medium text-[#d4a853] group-hover:translate-x-1 transition-transform">
+          欣賞平面攝影作品集 →
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Video Works -->
+  <section class="border-y border-white/10 bg-[#0e0e12] py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Featured Works</p>
+          <h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">精選影像作品</h2>
+        </div>
+        <a href="/video" class="text-sm font-medium text-[#e7c67d] hover:underline">
+          查看全部 {VIDEO_PROJECTS.length} 部作品 →
+        </a>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {featuredVideos.map((project) => (
+          <YouTubeCard project={project} />
+        ))}
+      </div>
+
+      <!-- Client Trust Strip -->
+      <div class="mt-14 rounded-2xl border border-white/10 bg-[#141418]/70 p-6 sm:p-8">
+        <p class="text-xs font-semibold tracking-[0.2em] text-[#d4a853] uppercase mb-4">
+          歷年合作單位與紀錄專案
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          {ADDITIONAL_CLIENTS.map((client) => (
+            <span class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-300">
+              {client}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Step Process -->
+  <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <div class="mb-12 max-w-2xl">
+      <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Workflow</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">清晰透明的合作流程</h2>
+      <p class="mt-3 text-sm text-zinc-400">
+        從第一次討論到最終成片交付，每個階段都有清楚的時程與審片節點，讓學校單位、企業與演出者都能安心交付。
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {PROCESS_STEPS.map((item) => (
+        <div class="cinema-card rounded-2xl p-6">
+          <div class="font-serif text-3xl font-bold text-[#d4a853]/80">{item.step}</div>
+          <h3 class="mt-3 font-serif text-lg font-bold text-white">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Latest SEO Blog Posts -->
+  {latestPosts.length > 0 && (
+    <section class="border-t border-white/10 bg-[#0e0e12] py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Insights & Guides</p>
+            <h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">影像製作與拍攝指南</h2>
+          </div>
+          <a href="/blog" class="text-sm font-medium text-[#e7c67d] hover:underline">
+            閱讀所有文章 →
+          </a>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          {latestPosts.map((post) => (
+            <a href={`/blog/${post.id}`} class="cinema-card rounded-2xl p-6 flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between text-xs text-zinc-500 mb-3">
+                  <span class="rounded-full bg-[#d4a853]/15 px-2.5 py-0.5 text-[#e7c67d]">{post.data.category}</span>
+                  <span>閱讀約 {post.data.readTime}</span>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-white leading-snug group-hover:text-[#e7c67d] transition-colors">
+                  {post.data.title}
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-zinc-400 line-clamp-3">
+                  {post.data.description}
+                </p>
+              </div>
+              <div class="mt-5 text-xs font-medium text-[#d4a853]">閱讀全文 →</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Bottom CTA -->
+  <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <div class="relative overflow-hidden rounded-3xl border border-[#d4a853]/30 bg-gradient-to-br from-[#1b1710] via-[#141418] to-[#0b0b0d] p-8 sm:p-14 text-center">
+      <h2 class="font-serif text-3xl font-bold text-white sm:text-4xl">
+        有影片製作、活動或音樂會拍攝需求？
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+        告訴我們您的拍攝日期、地點與想呈現的效果，我們將提供清楚的企劃建議與專案報價。
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={SITE.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full bg-[#06C755] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#05b34c] transition-colors"
+        >
+          加入 LINE（{SITE.lineId}）立即討論
+        </a>
+        <a
+          href="/contact"
+          class="rounded-full border border-[#d4a853]/50 bg-[#d4a853]/10 px-7 py-3.5 text-sm font-semibold text-[#e7c67d] hover:bg-[#d4a853] hover:text-[#0b0b0d] transition-colors"
+        >
+          填寫線上詢價表單
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

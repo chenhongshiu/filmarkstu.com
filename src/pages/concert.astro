@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const faqs = [
+  {
+    q: '音樂會拍照與錄影可以只選其中一項嗎？合購有優惠嗎？',
+    a: '可以！音樂會平面攝影為 NT$5,000 起，4K 錄影＋專業收音亦為 NT$5,000 起；若同時選購「拍照＋錄影錄音」，將提供專案合購優惠價，歡迎直接透過 LINE 告知演出時間與地點取得報價。',
+  },
+  {
+    q: '為什麼音樂會錄音特別強調 32-bit 浮點錄音機？',
+    a: '古典音樂會與獨奏會的音量動態範圍極大（從極輕柔的弱音到全奏強音）。使用 ZOOM F3 32-bit float 錄音機搭配 RODE NTG3 指向型麥克風，能徹底避免高潮樂段破音或弱音底噪過大的問題。',
+  },
+  {
+    q: '演出結束後多久可以拿到成品？提供哪些交付格式？',
+    a: '平面攝影交付精選調色高解析照片（Google 雲端硬碟與 Google 相簿）；錄影錄音交付 4K 高畫質影片（含曲目標題字幕、調色與聲音處理），可透過 Google 雲端硬碟、YouTube 不公開連結或 DVD 燒錄交付。',
+  },
+  {
+    q: '服務地區只限臺中與嘉義嗎？外縣市音樂廳可以預約嗎？',
+    a: '我們常駐臺中並具嘉義在地深厚人脈，全臺各縣市音樂廳、學校演藝廳皆可預約拍攝，歡迎提早敲定檔期。',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="音樂會攝影・錄影・錄音｜NT$5,000 起｜音樂系背景專業團隊｜山峰傳媒"
+  description="提供音樂會及藝文演出的平面攝影、4K 錄影與 32-bit 專業錄音服務，拍照 NT$5,000 起、錄影錄音 NT$5,000 起，合購享優惠。創辦人具國立嘉義大學音樂學系背景，懂音樂更懂鏡頭。"
+  canonicalPath="/concert"
+  jsonLd={faqSchema}
+>
+  <!-- Hero -->
+  <section class="relative border-b border-white/10 bg-[#0e0e12] py-16 sm:py-24 overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,168,83,0.14),transparent_55%)]" />
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <span class="inline-block rounded-full border border-[#d4a853]/40 bg-[#d4a853]/10 px-3.5 py-1 text-xs font-medium text-[#e7c67d]">
+          音樂系背景 × 專業影視團隊
+        </span>
+        <h1 class="mt-4 font-serif text-3xl font-bold text-white sm:text-5xl leading-tight">
+          音樂會攝影・4K 錄影・32-bit 專業錄音
+        </h1>
+        <p class="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+          創辦人畢業於<strong>國立嘉義大學音樂學系</strong>，並就讀<strong>世新大學廣播電視電影學系碩士班</strong>。我們熟悉音樂會彩排流程、樂曲高潮與音樂廳靜音拍攝禮儀，為獨奏會、畢業音樂會、室內樂與樂團演出留下最純粹動人的紀錄。
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3.5">
+          <a
+            href={SITE.lineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full bg-[#06C755] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#05b34c] transition-colors"
+          >
+            LINE 詢問檔期與優惠價
+          </a>
+          <a
+            href="#pricing"
+            class="rounded-full border border-[#d4a853]/50 px-6 py-3.5 text-sm font-semibold text-[#e7c67d] hover:bg-[#d4a853] hover:text-[#0b0b0d] transition-colors"
+          >
+            查看方案與報價
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-2xl border border-white/15 bg-zinc-900 shadow-2xl">
+          <img
+            src="/images/concert-1.jpg"
+            alt="音樂會演出攝影與現場錄影紀錄"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section id="pricing" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Transparent Pricing</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">音樂會拍攝透明方案</h2>
+      <p class="mt-3 text-sm text-zinc-400">
+        依演出時長、機位數與場地需求客製調整；拍照與錄影錄音合購可享專屬套裝優惠。
+      </p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-3">
+      <!-- Photo -->
+      <div class="cinema-card rounded-2xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-semibold tracking-wider text-[#d4a853] uppercase">方案 A</div>
+          <h3 class="mt-2 font-serif text-2xl font-bold text-white">音樂會平面攝影</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span class="font-serif text-4xl font-bold text-[#e7c67d]">NT$5,000</span>
+            <span class="text-sm text-zinc-400">起</span>
+          </div>
+          <ul class="mt-6 space-y-2.5 text-sm text-zinc-300 border-t border-white/10 pt-5">
+            <li>✓ 正式演出拍攝＋彩排花絮拍攝</li>
+            <li>✓ 全程靜音快門，不干擾現場演出</li>
+            <li>✓ 精選照片逐張基本調色優化</li>
+            <li>✓ 交付方式：Google 雲端硬碟＋Google 相簿</li>
+          </ul>
+        </div>
+        <a
+          href={SITE.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 block rounded-full border border-[#d4a853]/60 py-3 text-center text-sm font-semibold text-[#e7c67d] hover:bg-[#d4a853] hover:text-[#0b0b0d] transition-colors"
+        >
+          預約拍照檔期
+        </a>
+      </div>
+
+      <!-- Video + Audio -->
+      <div class="cinema-card rounded-2xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-semibold tracking-wider text-[#d4a853] uppercase">方案 B</div>
+          <h3 class="mt-2 font-serif text-2xl font-bold text-white">音樂會 4K 錄影＋錄音</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span class="font-serif text-4xl font-bold text-[#e7c67d]">NT$5,000</span>
+            <span class="text-sm text-zinc-400">起</span>
+          </div>
+          <ul class="mt-6 space-y-2.5 text-sm text-zinc-300 border-t border-white/10 pt-5">
+            <li>✓ SONY A7S III 專業低光 4K 錄影</li>
+            <li>✓ ZOOM F3 32-bit 錄音機＋RODE NTG3 收音</li>
+            <li>✓ 含曲目標題字幕、色彩調色與專業聲音後製</li>
+            <li>✓ 交付方式：Google 雲端、YouTube、DVD 燒錄</li>
+          </ul>
+        </div>
+        <a
+          href={SITE.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 block rounded-full border border-[#d4a853]/60 py-3 text-center text-sm font-semibold text-[#e7c67d] hover:bg-[#d4a853] hover:text-[#0b0b0d] transition-colors"
+        >
+          預約錄影錄音檔期
+        </a>
+      </div>
+
+      <!-- Bundle -->
+      <div class="rounded-2xl border-2 border-[#d4a853] bg-gradient-to-b from-[#231d12] to-[#141418] p-7 flex flex-col justify-between relative">
+        <span class="absolute -top-3 right-6 rounded-full bg-[#d4a853] px-3 py-0.5 text-xs font-bold text-[#0b0b0d]">
+          最受歡迎・合購優惠
+        </span>
+        <div>
+          <div class="text-xs font-semibold tracking-wider text-[#e7c67d] uppercase">方案 C</div>
+          <h3 class="mt-2 font-serif text-2xl font-bold text-white">拍照＋錄影錄音 完整套組</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span class="font-serif text-3xl font-bold text-white">享專案合購優惠價</span>
+          </div>
+          <ul class="mt-6 space-y-2.5 text-sm text-zinc-200 border-t border-[#d4a853]/30 pt-5">
+            <li>✓ 完整包含「彩排與演出平面攝影」</li>
+            <li>✓ 完整包含「4K 高畫質錄影＋32-bit 專業錄音」</li>
+            <li>✓ 統一視覺調色風格，保留影音雙重回憶</li>
+            <li>✓ 另有音樂會演出形象照加購方案</li>
+          </ul>
+        </div>
+        <a
+          href={SITE.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 block rounded-full bg-[#06C755] py-3 text-center text-sm font-semibold text-white hover:bg-[#05b34c] transition-colors"
+        >
+          LINE 取得合購優惠報價
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="border-t border-white/10 bg-[#0e0e12] py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">FAQ</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold text-white mb-8">音樂會拍攝常見問題</h2>
+      <div class="space-y-4">
+        {faqs.map((item) => (
+          <details class="cinema-card rounded-2xl p-6 group" open>
+            <summary class="cursor-pointer list-none font-serif text-lg font-bold text-white flex items-center justify-between gap-4">
+              <span>{item.q}</span>
+              <span class="text-[#d4a853] text-xl leading-none">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

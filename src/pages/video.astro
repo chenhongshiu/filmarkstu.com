@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeCard from '../components/YouTubeCard.astro';
+import { SITE, VIDEO_PROJECTS, ADDITIONAL_CLIENTS } from '../data/site';
+
+const categories = ['全部', '形象與研究', '活動紀錄', '獲獎與微電影', '藝文創作'];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: '影片企劃與製作服務',
+  provider: { '@type': 'LocalBusiness', name: SITE.name },
+  areaServed: 'Taiwan',
+  description:
+    '提供大學及研究計畫成果影片、企業形象宣傳影片、人物專訪、研討會及公部門活動紀錄與微電影製作。',
+};
+---
+
+<BaseLayout
+  title="影片製作與作品集｜研究成果影片・企業形象・訪談紀錄｜山峰傳媒"
+  description="瀏覽山峰傳媒工作室（FILMARK STUDIO）的影片製作作品，涵蓋大學與研究計畫成果影片、企業形象宣傳、地方文化紀錄、研討會活動紀錄與獲獎微電影。服務臺中、嘉義與全臺。"
+  canonicalPath="/video"
+  jsonLd={serviceSchema}
+>
+  <section class="border-b border-white/10 bg-[#0e0e12] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Video Production</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold text-white sm:text-5xl">影片企劃與製作作品集</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+        從腳本企劃、人物訪談、多機位 4K 拍攝、空拍航攝到調色混音，為大學研究計畫、企業品牌、公部門與藝文團體打造有說服力的影像作品。
+      </p>
+
+      <!-- Category Filter -->
+      <div class="mt-8 flex flex-wrap gap-2.5" id="video-filters">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-filter={cat}
+            class={`filter-btn rounded-full px-4 py-2 text-xs font-medium transition-colors cursor-pointer ${
+              idx === 0
+                ? 'bg-[#d4a853] text-[#0b0b0d]'
+                : 'border border-white/15 bg-white/5 text-zinc-300 hover:border-[#d4a853]/50 hover:text-white'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="video-grid">
+      {VIDEO_PROJECTS.map((project) => (
+        <YouTubeCard project={project} />
+      ))}
+    </div>
+
+    <!-- Additional Projects & Clients -->
+    <div class="mt-16 rounded-2xl border border-white/10 bg-[#141418] p-7 sm:p-9">
+      <h2 class="font-serif text-2xl font-bold text-white">更多商業、醫療與教育紀錄實績</h2>
+      <p class="mt-2 text-sm text-zinc-400">
+        部分企業內部專案、醫療院所與研討會紀實因授權規範未公開於網路，歡迎洽詢時索取相近類型參考案例：
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        {ADDITIONAL_CLIENTS.map((name) => (
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs text-zinc-200">
+            {name}
+          </span>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={SITE.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full bg-[#06C755] px-6 py-3 text-sm font-semibold text-white hover:bg-[#05b34c] transition-colors"
+        >
+          LINE 索取類似案例與報價
+        </a>
+        <a
+          href="/contact"
+          class="rounded-full border border-[#d4a853]/50 px-6 py-3 text-sm font-semibold text-[#e7c67d] hover:bg-[#d4a853] hover:text-[#0b0b0d] transition-colors"
+        >
+          預約專案討論
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('#video-grid article');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'filter-btn rounded-full px-4 py-2 text-xs font-medium transition-colors cursor-pointer bg-[#d4a853] text-[#0b0b0d]'
+            : 'filter-btn rounded-full px-4 py-2 text-xs font-medium transition-colors cursor-pointer border border-white/15 bg-white/5 text-zinc-300 hover:border-[#d4a853]/50 hover:text-white';
+        });
+        cards.forEach((card) => {
+          const match = selected === '全部' || card.dataset.category === selected;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, EQUIPMENT_CATEGORIES } from '../data/site';
+---
+
+<BaseLayout
+  title="專業攝影・錄影・收音與燈光器材清單｜山峰傳媒工作室"
+  description="檢視山峰傳媒工作室（FILMARK STUDIO）自有專業拍攝器材：SONY A7S III / A7 IV、G Master 鏡頭、ZOOM F3 32-bit 錄音機、RODE NTG3、Aputure 電影燈、DJI Mavic 3 空拍機、提詞器與甲方同步監看系統。"
+  canonicalPath="/equipment"
+>
+  <section class="border-b border-white/10 bg-[#0e0e12] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Gear & Production Specs</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold text-white sm:text-5xl">專業攝影・收音・燈光器材清單</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+        山峰傳媒工作室自有完整電影級拍攝、32-bit 專業收音、棚燈控光、空拍與現場同步監看系統，無須額外轉租即可快速出班，同時為客戶把關每一幀畫面與音質。
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-6 md:grid-cols-2">
+      {EQUIPMENT_CATEGORIES.map((group) => (
+        <div class="cinema-card rounded-2xl p-7">
+          <h2 class="font-serif text-xl font-bold text-[#e7c67d]">{group.category}</h2>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">{group.benefit}</p>
+          <ul class="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-sm text-zinc-200">
+            {group.items.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d4a853]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 rounded-2xl border border-[#d4a853]/30 bg-[#141418] p-8 text-center">
+      <h2 class="font-serif text-2xl font-bold text-white">想確認您的專案適合幾機位與器材配置？</h2>
+      <p class="mt-2 text-sm text-zinc-400">
+        告訴我們場地大小、拍攝類型與人數，我們會為您規劃最合適的拍攝規格與預算。
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a
+          href={SITE.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full bg-[#06C755] px-6 py-3 text-sm font-semibold text-white hover:bg-[#05b34c] transition-colors"
+        >
+          LINE 諮詢拍攝配置
+        </a>
+        <a
+          href="/contact"
+          class="rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white hover:border-[#d4a853] hover:text-[#e7c67d] transition-colors"
+        >
+          聯絡我們
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

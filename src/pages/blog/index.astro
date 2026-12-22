@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="影像製作與拍攝專欄｜音樂會錄影・研究計畫影片・報價指南｜山峰傳媒"
+  description="山峰傳媒工作室專業影像專欄：分享音樂會錄影收音攻略、大學研究計畫與 USR 成果影片拍攝流程、企業形象影片報價與現場製作實戰經驗。"
+  canonicalPath="/blog"
+>
+  <section class="border-b border-white/10 bg-[#0e0e12] py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Blog & Guides</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold text-white sm:text-5xl">影像製作與拍攝指南</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+        整理我們在音樂會攝錄音、大學研究計畫成果影片、企業形象與活動紀錄累積的實戰經驗，協助您在籌備拍攝前抓準預算、規格與重點。
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <a
+          href={`/blog/${post.id}`}
+          class="cinema-card rounded-2xl p-6 flex flex-col justify-between group"
+        >
+          <div>
+            <div class="flex items-center justify-between text-xs text-zinc-500 mb-3">
+              <span class="rounded-full bg-[#d4a853]/15 px-2.5 py-0.5 text-[#e7c67d]">
+                {post.data.category}
+              </span>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toISOString().slice(0, 10)}
+              </time>
+            </div>
+            <h2 class="font-serif text-xl font-bold text-white leading-snug group-hover:text-[#e7c67d] transition-colors">
+              {post.data.title}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              {post.data.description}
+            </p>
+          </div>
+          <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
+            <span class="text-zinc-500">閱讀約 {post.data.readTime}</span>
+            <span class="font-medium text-[#d4a853]">閱讀全文 →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
