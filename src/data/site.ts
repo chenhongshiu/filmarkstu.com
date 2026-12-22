@@ -161,7 +161,7 @@ export const SELECTED_INSTITUTIONS = [
   '戴德森醫療財團法人嘉義基督教醫院',
   '衛生福利部嘉義醫院',
   '柳營奇美醫院',
-  '亞崴機電 AKIRA-SEIKI',
+  'AKIRA-SEIKI 捷力精機',
   '智邦公益館',
   '國際扶輪社（台北市和平扶輪社）',
   '嘉義市家庭教育中心',
