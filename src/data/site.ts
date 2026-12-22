@@ -205,13 +205,6 @@ export const TEAM_MEMBERS = [
     bio: '國立嘉義大學音樂學系畢業、世新大學廣播電視電影學系碩士班。曾獲 2024 臺中市水湳藝術拍拍走微影片比賽首獎。',
   },
   {
-    name: '邱俊澄',
-    role: '收音｜燈光',
-    image: '/images/about-1.jpg',
-    isStudioWhiteBg: false,
-    bio: '負責現場收音與影視燈光架設，確保人聲清晰、音樂飽滿。',
-  },
-  {
     name: '廖語芊',
     role: '攝影｜燈光',
     image: '/images/about-3.jpg',
