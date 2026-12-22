@@ -9,11 +9,15 @@ const faqs = [
   },
   {
     q: '拍攝時會有快門聲影響演出嗎？',
-    a: '不會。全程採用全片幅相機之完全靜音快門拍攝，不干擾演出者與現場觀眾。',
+    a: '不會。全程採用全片幅相機之完全靜音快門拍攝，並於彩排時段確認動線，不干擾演出者與現場觀眾。',
   },
   {
     q: '音樂會錄音如何避免高潮樂段破音？',
-    a: '我們使用 ZOOM F3（32-bit 專業錄音機）搭配 RODE NTG3 指向型麥克風獨立收音，大音量不爆音，同時保留音樂廳自然空間感。',
+    a: '我們使用 ZOOM F3（32-bit 浮點專業錄音機）搭配 RODE NTG3 指向型麥克風獨立收音，大動態強奏絕不爆音，同時保留音樂廳自然空間殘響。',
+  },
+  {
+    q: '除了臺中與嘉義，其他縣市音樂廳可以預約嗎？',
+    a: '可以。全臺各縣市文化中心、音樂廳與大學演藝廳皆可預約出班，建議於演出前 3 至 4 週敲定檔期。',
   },
 ];
 
@@ -32,35 +36,41 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="音樂會攝影・錄影・錄音｜NT$5,000 起｜山峰傳媒工作室"
-  description="提供獨奏會、畢業音樂會及樂團演出的靜音平面攝影、4K 錄影與 32-bit 專業錄音服務，拍照 NT$5,000 起、錄影錄音 NT$5,000 起。創辦人具國立嘉義大學音樂學系背景。"
+  title="音樂會錄影・音樂會攝影・32-bit 專業錄音｜NT$5,000 起｜山峰傳媒"
+  description="提供獨奏會、畢業音樂會及樂團演出的靜音平面攝影、4K 錄影與 32-bit 專業錄音服務，拍照 NT$5,000 起、錄影錄音 NT$5,000 起，合購享優惠。創辦人具國立嘉義大學音樂學系背景。"
   canonicalPath="/concert"
   ogImage="/images/concert-2.jpg"
   jsonLd={faqSchema}
 >
   <section class="border-b border-[#edeae4]/12 pt-14 pb-16 sm:pt-20 sm:pb-20">
-    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <div class="mx-auto max-w-[1340px] px-5 sm:px-10">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-        <h1 class="lg:col-span-7 font-editorial text-4xl sm:text-5xl text-[#edeae4]">
-          音樂會攝影・錄影・錄音
-        </h1>
+        <div class="lg:col-span-7">
+          <h1 class="font-editorial text-4xl sm:text-5xl text-[#edeae4]">
+            音樂會攝影・4K 錄影・錄音
+          </h1>
+        </div>
         <p class="lg:col-span-5 text-lg leading-relaxed text-[#a39e95]">
-          創辦人具國立嘉義大學音樂學系背景，熟悉演出流程與音樂廳靜音禮儀，完整保存每一場演出的畫面與原聲。
+          創辦人具國立嘉義大學音樂學系背景，熟悉曲式呼吸、彩排流程與音樂廳靜音禮儀，完整留存每一場演出的畫面與原聲。
         </p>
       </div>
 
       <div class="mt-12 grid gap-5 md:grid-cols-12">
-        <div class="md:col-span-8 overflow-hidden border border-[#edeae4]/10 bg-[#121214]">
+        <div class="md:col-span-8 overflow-hidden border border-[#edeae4]/12 bg-[#121214]">
           <img
             src="/images/concert-2.jpg"
-            alt="鋼琴音樂會錄影實拍"
+            alt="Steinway 鋼琴音樂會 4K 錄影與現場光影實拍"
+            width="1280"
+            height="800"
             class="aspect-[16/10] w-full object-cover"
           />
         </div>
-        <div class="md:col-span-4 overflow-hidden border border-[#edeae4]/10 bg-[#121214]">
+        <div class="md:col-span-4 overflow-hidden border border-[#edeae4]/12 bg-[#121214]">
           <img
             src="/images/gallery/photo-08.jpg"
-            alt="獨奏會平面攝影"
+            alt="鋼琴獨奏會舞台平面攝影作品"
+            width="800"
+            height="1000"
             class="aspect-[16/10] md:aspect-auto md:h-full w-full object-cover"
           />
         </div>
@@ -69,90 +79,108 @@ const faqSchema = {
   </section>
 
   <!-- 方案與報價 -->
-  <section id="pricing" class="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 sm:py-24">
-    <h2 class="font-editorial text-3xl sm:text-4xl text-[#edeae4] pb-10 border-b border-[#edeae4]/12">
-      方案與報價
-    </h2>
+  <section id="pricing" class="mx-auto max-w-[1340px] px-5 py-20 sm:px-10 sm:py-24">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-[#edeae4]/12">
+      <h2 class="font-editorial text-3xl sm:text-4xl text-[#edeae4]">
+        音樂會拍攝方案與報價
+      </h2>
+      <p class="text-base text-[#a39e95]">依演出時長、機位數與場地縣市提供正式報價單</p>
+    </div>
 
-    <div class="grid gap-12 lg:grid-cols-3 pt-12">
+    <div class="grid gap-8 lg:grid-cols-3 pt-12">
       <!-- 拍照 -->
-      <div class="flex flex-col justify-between border-t border-[#edeae4]/20 pt-6">
+      <div class="flex flex-col justify-between border border-[#edeae4]/15 bg-[#0c0c0f] p-7 sm:p-8">
         <div>
-          <h3 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">音樂會拍照</h3>
+          <h3 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">音樂會平面攝影</h3>
           <div class="mt-4 font-editorial text-4xl text-[#bfa06a]">
             NT$5,000 <span class="text-base font-sans text-[#a39e95]">起</span>
           </div>
-          <ul class="mt-7 space-y-3.5 text-lg text-[#d6d2c9] border-t border-[#edeae4]/10 pt-6">
-            <li>演出拍攝＋彩排拍攝</li>
-            <li>全程靜音快門</li>
-            <li>精選照片、基本調色</li>
+          <ul class="mt-7 space-y-3.5 text-lg text-[#d6d2c9] border-t border-[#edeae4]/12 pt-6">
+            <li>正式演出拍攝＋彩排花絮拍攝</li>
+            <li>全程完全靜音快門</li>
+            <li>精選照片逐張基本調色</li>
             <li>交付：Google 雲端硬碟、Google 相簿</li>
           </ul>
         </div>
-        <a
-          href={SITE.lineUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-10 block border border-[#edeae4]/35 py-3.5 text-center text-base text-[#edeae4] hover:border-[#edeae4] hover:bg-[#edeae4] hover:text-[#09090a] transition-colors"
-        >
-          LINE 預約拍照
-        </a>
+        <div class="mt-10 space-y-3">
+          <a
+            href={SITE.lineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline w-full"
+          >
+            <span>LINE 預約拍照檔期</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+        </div>
       </div>
 
       <!-- 錄影＋錄音 -->
-      <div class="flex flex-col justify-between border-t border-[#edeae4]/20 pt-6">
+      <div class="flex flex-col justify-between border border-[#edeae4]/15 bg-[#0c0c0f] p-7 sm:p-8">
         <div>
-          <h3 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">4K 錄影＋錄音</h3>
+          <h3 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">4K 錄影＋專業錄音</h3>
           <div class="mt-4 font-editorial text-4xl text-[#bfa06a]">
             NT$5,000 <span class="text-base font-sans text-[#a39e95]">起</span>
           </div>
-          <ul class="mt-7 space-y-3.5 text-lg text-[#d6d2c9] border-t border-[#edeae4]/10 pt-6">
-            <li>SONY A7S III 4K 高畫質錄影</li>
-            <li>ZOOM F3＋RODE NTG3 專業收音</li>
-            <li>含曲目標題字幕、調色、聲音處理</li>
+          <ul class="mt-7 space-y-3.5 text-lg text-[#d6d2c9] border-t border-[#edeae4]/12 pt-6">
+            <li>SONY A7S III 4K 高感光錄影</li>
+            <li>ZOOM F3（32-bit）＋RODE NTG3 收音</li>
+            <li>含各曲目標題字幕、調色、聲音處理</li>
             <li>交付：Google 雲端、YouTube、DVD 燒錄</li>
           </ul>
         </div>
-        <a
-          href={SITE.lineUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-10 block border border-[#edeae4]/35 py-3.5 text-center text-base text-[#edeae4] hover:border-[#edeae4] hover:bg-[#edeae4] hover:text-[#09090a] transition-colors"
-        >
-          LINE 預約錄影錄音
-        </a>
+        <div class="mt-10 space-y-3">
+          <a
+            href={SITE.lineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline w-full"
+          >
+            <span>LINE 預約錄影錄音</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+        </div>
       </div>
 
       <!-- 合購 -->
-      <div class="flex flex-col justify-between border-t-2 border-[#bfa06a] pt-6">
+      <div class="flex flex-col justify-between border border-[#bfa06a]/70 bg-[#121110] p-7 sm:p-8">
         <div>
+          <div class="inline-block border border-[#bfa06a]/50 px-3 py-0.5 text-sm text-[#bfa06a] mb-3">
+            推薦完整保存方案
+          </div>
           <h3 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">拍照＋錄影錄音合購</h3>
           <div class="mt-4 font-editorial text-3xl text-[#edeae4]">
-            享合購優惠價
+            享專案合購優惠價
           </div>
-          <ul class="mt-7 space-y-3.5 text-lg text-[#edeae4] border-t border-[#edeae4]/10 pt-6">
+          <ul class="mt-7 space-y-3.5 text-lg text-[#edeae4] border-t border-[#edeae4]/12 pt-6">
             <li>完整包含彩排與演出平面攝影</li>
-            <li>完整包含 4K 錄影與專業獨立收音</li>
-            <li>另有音樂會海報形象照可加購</li>
+            <li>完整包含 4K 錄影與 32-bit 獨立收音</li>
+            <li>亦可加購演奏家海報／節目單形象照</li>
           </ul>
         </div>
-        <a
-          href={SITE.lineUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-10 block bg-[#edeae4] py-3.5 text-center text-base font-medium text-[#09090a] hover:bg-white transition-colors"
-        >
-          LINE 詢問合購優惠
-        </a>
+        <div class="mt-10 space-y-3">
+          <a
+            href={SITE.lineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary w-full"
+          >
+            <span>LINE 詢問合購優惠</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+          <a href="/contact?type=concert" class="block text-center text-sm text-[#a39e95] hover:text-[#edeae4] pt-1">
+            或填寫線上詢價單 →
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 常見問題 -->
-  <section class="border-t border-[#edeae4]/12 bg-[#0c0c0e] py-20">
-    <div class="mx-auto max-w-[1320px] px-5 sm:px-10 grid gap-10 lg:grid-cols-12">
+  <section class="border-t border-[#edeae4]/12 bg-[#0c0c0f] py-20">
+    <div class="mx-auto max-w-[1340px] px-5 sm:px-10 grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h2 class="font-editorial text-3xl text-[#edeae4]">常見問題</h2>
+        <h2 class="font-editorial text-3xl text-[#edeae4]">音樂會拍攝常見問題</h2>
       </div>
       <div class="lg:col-span-8 divide-y divide-[#edeae4]/12 border-t border-[#edeae4]/12">
         {faqs.map((item) => (

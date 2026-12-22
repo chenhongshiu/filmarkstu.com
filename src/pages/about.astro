@@ -1,21 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { TEAM_MEMBERS } from '../data/site';
+import { SITE, TEAM_MEMBERS } from '../data/site';
 ---
 
 <BaseLayout
-  title="關於山峰傳媒｜創辦人陳泓旭與製作團隊"
-  description="認識山峰傳媒工作室與創辦人陳泓旭：國立嘉義大學音樂學系畢業、世新大學廣播電視電影學系碩士班，2024 臺中市水湳藝術拍拍走微影片首獎。"
+  title="關於山峰傳媒工作室｜創辦人陳泓旭與影像製作團隊"
+  description="認識山峰傳媒工作室與創辦人陳泓旭：國立嘉義大學音樂學系畢業、世新大學廣播電視電影學系碩士班，2024 臺中市水湳藝術拍拍走微影片首獎。服務臺中、嘉義與全臺影像製作。"
   canonicalPath="/about"
 >
   <section class="border-b border-[#edeae4]/12 pt-14 pb-16 sm:pt-20 sm:pb-24">
-    <div class="mx-auto max-w-[1320px] px-5 sm:px-10 grid gap-12 lg:grid-cols-12 lg:items-center">
+    <div class="mx-auto max-w-[1340px] px-5 sm:px-10 grid gap-12 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7">
         <h1 class="font-editorial text-4xl sm:text-5xl text-[#edeae4]">
           關於山峰傳媒工作室
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-[#c4bfb6]">
-          由導演兼攝影師陳泓旭創立，結合古典音樂素養與影視製作專業，專注於大學研究計畫成果影片、企業形象、活動紀錄與音樂會攝錄音。
+          由導演兼攝影師陳泓旭創立，結合古典音樂素養與影視製作專業，專注於大學研究計畫成果影片、企業形象、活動紀錄與音樂會攝錄音。常駐臺中市西屯區與嘉義，承接全臺各地影像委託。
         </p>
 
         <div class="mt-10 grid gap-8 sm:grid-cols-2 border-t border-[#edeae4]/12 pt-8">
@@ -34,6 +34,22 @@ import { TEAM_MEMBERS } from '../data/site';
             </ul>
           </div>
         </div>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="/video" class="btn-primary">
+            <span>觀看代表作品</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a
+            href={SITE.lineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline"
+          >
+            <span>LINE 聯繫我們</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+        </div>
       </div>
 
       <div class="lg:col-span-5">
@@ -42,6 +58,8 @@ import { TEAM_MEMBERS } from '../data/site';
             <img
               src="/images/about-2.jpg"
               alt="山峰傳媒工作室創辦人陳泓旭"
+              width="640"
+              height="800"
               class="aspect-[4/5] w-full object-cover object-top grayscale contrast-105"
             />
           </div>
@@ -51,7 +69,7 @@ import { TEAM_MEMBERS } from '../data/site';
   </section>
 
   <!-- 核心團隊 -->
-  <section class="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 sm:py-24">
+  <section class="mx-auto max-w-[1340px] px-5 py-20 sm:px-10 sm:py-24">
     <h2 class="font-editorial text-3xl sm:text-4xl text-[#edeae4] pb-10 border-b border-[#edeae4]/12">
       製作團隊
     </h2>
@@ -63,6 +81,8 @@ import { TEAM_MEMBERS } from '../data/site';
             <img
               src={member.image}
               alt={`${member.name} — ${member.role}`}
+              width="640"
+              height="800"
               loading="lazy"
               class="aspect-[4/5] w-full object-cover object-top grayscale contrast-105 transition-all duration-700 group-hover:grayscale-0"
             />

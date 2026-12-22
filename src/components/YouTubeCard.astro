@@ -11,35 +11,44 @@ const thumbUrl = `https://i.ytimg.com/vi/${project.id}/hqdefault.jpg`;
 
 <article class="group flex flex-col" data-category={project.category}>
   <div
-    class="yt-facade relative aspect-video w-full cursor-pointer overflow-hidden bg-[#121214] border border-[#edeae4]/12"
+    class="yt-facade relative aspect-video w-full cursor-pointer overflow-hidden bg-[#121214] border border-[#edeae4]/15 transition-colors duration-300 group-hover:border-[#bfa06a]/70"
     data-yt-id={project.id}
     data-yt-title={project.title}
   >
     <img
       src={thumbUrl}
       alt={project.title}
+      width="480"
+      height="360"
       loading="lazy"
       decoding="async"
       class="h-full w-full object-cover opacity-90 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
     />
-    <div class="absolute inset-0 bg-black/20 transition-opacity duration-500 group-hover:bg-black/5" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent transition-opacity duration-500 group-hover:opacity-60" />
+
+    {project.badge && (
+      <span class="absolute top-3.5 left-3.5 border border-[#edeae4]/30 bg-[#09090a]/85 px-3 py-1 text-sm text-[#edeae4] backdrop-blur-sm">
+        {project.badge}
+      </span>
+    )}
 
     <button
       type="button"
       aria-label={`播放影片：${project.title}`}
-      class="absolute inset-0 flex items-center justify-center"
+      class="absolute inset-0 flex items-center justify-center cursor-pointer"
     >
-      <span class="flex h-14 w-14 items-center justify-center border border-[#edeae4]/60 bg-[#09090a]/60 text-[#edeae4] backdrop-blur-sm transition-all duration-300 group-hover:border-[#edeae4] group-hover:bg-[#edeae4] group-hover:text-[#09090a]">
-        <svg class="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <span class="flex items-center gap-2 border border-[#edeae4]/75 bg-[#09090a]/70 px-4 py-2.5 text-sm tracking-[0.08em] text-[#edeae4] backdrop-blur-sm transition-all duration-300 group-hover:border-[#edeae4] group-hover:bg-[#edeae4] group-hover:text-[#09090a]">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M8 5v14l11-7z" />
         </svg>
+        <span>播放</span>
       </span>
     </button>
   </div>
 
   <div class="pt-4">
     <div class="flex items-center justify-between text-sm text-[#a39e95]">
-      <span>{project.category}{project.badge ? ` · ${project.badge}` : ''}</span>
+      <span>{project.category}</span>
       <span>{project.year}</span>
     </div>
     <h3 class="mt-1.5 font-editorial text-xl sm:text-2xl text-[#edeae4] group-hover:text-white transition-colors">

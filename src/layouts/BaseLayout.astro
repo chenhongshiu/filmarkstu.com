@@ -2,12 +2,19 @@
 import '../styles/global.css';
 import { SITE } from '../data/site';
 
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
+  preloadPoster?: string;
+  breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -15,8 +22,10 @@ const {
   title,
   description = SITE.description,
   canonicalPath = Astro.url.pathname,
-  ogImage = '/images/concert-2.jpg',
+  ogImage = SITE.ogImage,
   ogType = 'website',
+  preloadPoster,
+  breadcrumbs,
   jsonLd,
 } = Astro.props;
 
@@ -24,40 +33,133 @@ const cleanPath = canonicalPath === '/' ? '' : canonicalPath.replace(/\/$/, '');
 const canonicalUrl = `${SITE.url}${cleanPath}`;
 const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
 
-const localBusinessLd = {
+const websiteLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'WebSite',
   name: SITE.name,
   alternateName: ['山峰傳媒', 'FILMARK STUDIO'],
   url: SITE.url,
+  inLanguage: 'zh-TW',
+};
+
+const professionalServiceLd = {
+  '@context': 'https://schema.org',
+  '@type': ['ProfessionalService', 'LocalBusiness'],
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  alternateName: ['山峰傳媒', 'FILMARK STUDIO', '山峰傳媒工作室 FILMARK STUDIO'],
+  url: SITE.url,
   logo: `${SITE.url}/images/logo.png`,
-  image: `${SITE.url}/images/concert-2.jpg`,
+  image: `${SITE.url}/images/showreel-poster.jpg`,
   telephone: SITE.phoneRaw,
   email: SITE.email,
   priceRange: 'NT$5,000+',
   description: SITE.description,
+  founder: {
+    '@type': 'Person',
+    name: '陳泓旭',
+    jobTitle: '導演・攝影師',
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: '國立嘉義大學音樂學系' },
+      { '@type': 'CollegeOrUniversity', name: '世新大學廣播電視電影學系碩士班' },
+    ],
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: '西屯區福中里中工二路190號13樓',
     addressLocality: '臺中市',
+    addressRegion: '臺中市',
     postalCode: '407',
     addressCountry: 'TW',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 24.1732,
+    longitude: 120.6085,
   },
   areaServed: [
     { '@type': 'City', name: '臺中市' },
     { '@type': 'City', name: '嘉義市' },
-    { '@type': 'Country', name: 'Taiwan' },
+    { '@type': 'AdministrativeArea', name: '嘉義縣' },
+    { '@type': 'City', name: '臺南市' },
+    { '@type': 'Country', name: '臺灣' },
   ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: '影像製作與攝影服務',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: '影片企劃製作（大學研究計畫成果影片・企業形象片・活動紀錄）',
+          url: `${SITE.url}/video`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        priceCurrency: 'TWD',
+        price: '5000',
+        itemOffered: {
+          '@type': 'Service',
+          name: '音樂會平面攝影・4K錄影・32-bit專業錄音',
+          url: `${SITE.url}/concert`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: '商業活動紀錄與人物形象平面攝影',
+          url: `${SITE.url}/photography`,
+        },
+      },
+    ],
+  },
   sameAs: [SITE.instagramUrl, SITE.youtubeUrl, SITE.lineUrl],
 };
 
+const pageNameMap: Record<string, string> = {
+  '/video': '影片作品',
+  '/concert': '音樂會報價',
+  '/photography': '平面攝影',
+  '/equipment': '器材清單',
+  '/blog': '拍攝指南',
+  '/about': '關於我們',
+  '/contact': '聯絡報價',
+};
+
+const resolvedBreadcrumbs: BreadcrumbItem[] =
+  breadcrumbs ??
+  (cleanPath && pageNameMap[cleanPath]
+    ? [
+        { name: '首頁', path: '/' },
+        { name: pageNameMap[cleanPath], path: cleanPath },
+      ]
+    : []);
+
+const breadcrumbLd =
+  resolvedBreadcrumbs.length >= 2
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: resolvedBreadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.name,
+          item: `${SITE.url}${b.path === '/' ? '' : b.path}`,
+        })),
+      }
+    : null;
+
 const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const navLinks = [
+  { href: '/', label: '首頁' },
   { href: '/video', label: '影片作品' },
-  { href: '/concert', label: '音樂會攝錄音' },
+  { href: '/concert', label: '音樂會報價' },
   { href: '/photography', label: '平面攝影' },
   { href: '/equipment', label: '器材清單' },
-  { href: '/blog', label: '專欄文章' },
+  { href: '/blog', label: '拍攝指南' },
   { href: '/about', label: '關於我們' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -70,11 +172,14 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" href="/images/logo-favicon.png" />
     <link rel="apple-touch-icon" href="/images/logo-favicon.png" />
     <meta name="theme-color" content="#09090a" />
     <meta name="google-site-verification" content="LURyN5jeNYrftvDRG6jmAF0VleD_kCTJU_CaKDkwwUw" />
+
+    {preloadPoster && <link rel="preload" as="image" href={preloadPoster} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
@@ -100,7 +205,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />
+    {currentPath === '/' && (
+      <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
+    )}
+    <script type="application/ld+json" set:html={JSON.stringify(professionalServiceLd)} />
+    {breadcrumbLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+    )}
     {extraSchemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
@@ -109,8 +220,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <div class="film-grain" aria-hidden="true"></div>
 
     <!-- 頂部導覽列 -->
-    <header class="sticky top-0 z-50 border-b border-[#edeae4]/12 bg-[#09090a]/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-[1320px] items-center justify-between px-5 py-4 sm:px-10">
+    <header class="sticky top-0 z-50 border-b border-[#edeae4]/12 bg-[#09090a]/92 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1340px] items-center justify-between px-5 py-3.5 sm:px-10">
         <a href="/" class="flex items-center gap-3.5 group">
           <img
             src="/images/logo.png"
@@ -119,31 +230,31 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
             height="38"
             class="h-10 w-auto border border-[#edeae4]/20 bg-white object-contain"
           />
-          <span class="font-editorial text-xl tracking-[0.12em] text-[#edeae4]">
+          <span class="font-editorial text-xl tracking-[0.1em] text-[#edeae4]">
             山峰傳媒工作室
           </span>
         </a>
 
         <!-- 桌面版選單 -->
-        <nav class="hidden lg:flex items-center gap-8" aria-label="主導覽列">
+        <nav class="hidden lg:flex items-center gap-7" aria-label="主導覽列">
           {navLinks.map((item) => {
-            const active = currentPath.startsWith(item.href);
+            const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
             return (
               <a
                 href={item.href}
-                class={`text-base tracking-[0.06em] transition-colors ${
-                  active ? 'text-[#edeae4] border-b border-[#bfa06a] pb-0.5' : 'text-[#a39e95] hover:text-[#edeae4]'
+                class={`text-base tracking-[0.05em] py-1 transition-colors ${
+                  active ? 'text-[#edeae4] border-b-2 border-[#bfa06a] font-medium' : 'text-[#a39e95] hover:text-[#edeae4]'
                 }`}
               >
                 {item.label}
               </a>
             );
           })}
-          <a
-            href="/contact"
-            class="border border-[#edeae4]/35 px-5 py-2 text-base tracking-[0.08em] text-[#edeae4] hover:border-[#edeae4] hover:bg-[#edeae4] hover:text-[#09090a] transition-colors"
-          >
-            聯絡報價
+          <a href="/contact" class="btn-nav ml-1">
+            <span>立即詢價</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
           </a>
         </nav>
 
@@ -151,40 +262,48 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         <button
           id="mobile-menu-btn"
           type="button"
-          class="lg:hidden text-base tracking-[0.1em] text-[#edeae4] border border-[#edeae4]/25 px-4 py-1.5"
+          class="lg:hidden inline-flex items-center gap-2 text-base tracking-[0.08em] text-[#edeae4] border border-[#edeae4]/30 px-4 py-2 cursor-pointer"
           aria-label="開啟選單"
           aria-expanded="false"
         >
-          選單
+          <span id="mobile-menu-label">選單</span>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
         </button>
       </div>
 
       <!-- 手機版選單內容 -->
       <div id="mobile-menu" class="hidden lg:hidden border-t border-[#edeae4]/12 bg-[#0c0c0e] px-6 py-6">
         <nav class="flex flex-col divide-y divide-[#edeae4]/10" aria-label="行動版導覽列">
-          <a href="/" class="py-3.5 text-lg text-[#edeae4]">首頁</a>
-          {navLinks.map((item) => (
-            <a
-              href={item.href}
-              class="py-3.5 text-lg text-[#d6d2c9] hover:text-[#edeae4]"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navLinks.map((item) => {
+            const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
+            return (
+              <a
+                href={item.href}
+                class={`py-3.5 text-lg flex items-center justify-between ${
+                  active ? 'text-[#bfa06a] font-medium' : 'text-[#dcd8d0]'
+                }`}
+              >
+                <span>{item.label}</span>
+                <span class="text-sm text-[#7d7972]">→</span>
+              </a>
+            );
+          })}
           <div class="pt-5 grid grid-cols-2 gap-3">
             <a
               href={SITE.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="border border-[#edeae4]/30 py-3 text-center text-base text-[#edeae4]"
+              class="btn-outline !min-h-[46px] !px-4 !text-base"
             >
               LINE 洽詢
             </a>
             <a
               href="/contact"
-              class="bg-[#edeae4] py-3 text-center text-base text-[#09090a] font-medium"
+              class="btn-primary !min-h-[46px] !px-4 !text-base"
             >
-              聯絡報價
+              立即詢價
             </a>
           </div>
         </nav>
@@ -197,8 +316,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </main>
 
     <!-- 頁尾 -->
-    <footer class="border-t border-[#edeae4]/12 bg-[#070708] pt-16 pb-24 sm:pb-16">
-      <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+    <footer class="border-t border-[#edeae4]/12 bg-[#070708] pt-16 pb-28 lg:pb-16">
+      <div class="mx-auto max-w-[1340px] px-5 sm:px-10">
         <div class="grid gap-12 lg:grid-cols-12 pb-12 border-b border-[#edeae4]/10">
           <div class="lg:col-span-5">
             <img
@@ -213,72 +332,99 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
               山峰傳媒工作室
             </h2>
             <p class="mt-3 max-w-md text-base leading-relaxed text-[#a39e95]">
-              影片企劃製作・音樂會攝影錄影錄音・商業平面攝影。<br />
-              服務臺中、嘉義與全臺各地。
+              研究計畫與企業形象影片製作・音樂會攝影錄影錄音・商業活動平面攝影。常駐臺中與嘉義，全臺皆可出班。
             </p>
           </div>
 
           <div class="lg:col-span-3">
-            <ul class="space-y-3 text-base text-[#a39e95]">
-              <li><a href="/video" class="hover:text-[#edeae4] transition-colors">影片作品</a></li>
-              <li><a href="/concert" class="hover:text-[#edeae4] transition-colors">音樂會攝錄音</a></li>
-              <li><a href="/photography" class="hover:text-[#edeae4] transition-colors">平面攝影</a></li>
-              <li><a href="/equipment" class="hover:text-[#edeae4] transition-colors">器材清單</a></li>
-              <li><a href="/blog" class="hover:text-[#edeae4] transition-colors">專欄文章</a></li>
-              <li><a href="/about" class="hover:text-[#edeae4] transition-colors">關於我們</a></li>
+            <div class="text-base font-medium text-[#edeae4] mb-4">快速導覽</div>
+            <ul class="space-y-2.5 text-base text-[#a39e95]">
+              <li><a href="/video" class="hover:text-[#edeae4] transition-colors">影片作品集</a></li>
+              <li><a href="/concert" class="hover:text-[#edeae4] transition-colors">音樂會方案與報價</a></li>
+              <li><a href="/photography" class="hover:text-[#edeae4] transition-colors">平面攝影作品</a></li>
+              <li><a href="/equipment" class="hover:text-[#edeae4] transition-colors">專業攝影與收音器材</a></li>
+              <li><a href="/blog" class="hover:text-[#edeae4] transition-colors">拍攝與報價指南</a></li>
+              <li><a href="/about" class="hover:text-[#edeae4] transition-colors">關於創辦人與團隊</a></li>
+              <li><a href="/contact" class="hover:text-[#edeae4] transition-colors">線上聯絡與詢價</a></li>
             </ul>
           </div>
 
           <div class="lg:col-span-4 space-y-3 text-base text-[#d6d2c9]">
+            <div class="text-base font-medium text-[#edeae4] mb-4">聯絡我們</div>
             <div>
-              <span class="text-[#a39e95]">LINE：</span>
-              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#bfa06a]">
+              <span class="text-[#a39e95]">LINE 官方：</span>
+              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" class="text-[#edeae4] border-b border-[#bfa06a]/50 hover:text-[#bfa06a]">
                 {SITE.lineId}
               </a>
             </div>
             <div>
-              <span class="text-[#a39e95]">電話：</span>
+              <span class="text-[#a39e95]">行動電話：</span>
               <a href={`tel:${SITE.phoneRaw}`} class="hover:text-[#bfa06a]">{SITE.phone}</a>
             </div>
             <div>
-              <span class="text-[#a39e95]">信箱：</span>
+              <span class="text-[#a39e95]">電子信箱：</span>
               <a href={`mailto:${SITE.email}`} class="hover:text-[#bfa06a]">{SITE.email}</a>
             </div>
             <div class="text-[#a39e95]">
               {SITE.address}
             </div>
             <div class="pt-3 flex items-center gap-6 text-base text-[#a39e95]">
-              <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#edeae4]">YouTube</a>
-              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#edeae4]">Instagram</a>
+              <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#edeae4]">YouTube 頻道 ↗</a>
+              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#edeae4]">Instagram ↗</a>
             </div>
           </div>
         </div>
 
-        <div class="pt-8 text-sm text-[#7d7972]">
-          © {new Date().getFullYear()} 山峰傳媒工作室
+        <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-[#7d7972]">
+          <p>© {new Date().getFullYear()} 山峰傳媒工作室</p>
+          <p>臺中影片製作・嘉義影片製作・音樂會錄影錄音・活動平面攝影</p>
         </div>
       </div>
     </footer>
 
-    <!-- 右下角 LINE 諮詢按鈕 -->
+    <!-- 桌面版右下角專業懸浮按鈕 -->
     <a
       href={SITE.lineUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="透過 LINE 官方帳號洽詢山峰傳媒"
-      class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 border border-[#edeae4]/25 bg-[#0d0d0f]/95 px-5 py-3 text-base text-[#edeae4] backdrop-blur-md hover:border-[#bfa06a] hover:text-white transition-colors"
+      class="hidden lg:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 border border-[#edeae4]/30 bg-[#0d0d10]/95 px-5 py-3 text-base text-[#edeae4] shadow-2xl backdrop-blur-md hover:border-[#bfa06a] hover:bg-[#151519] transition-all"
     >
-      <span class="h-2 w-2 rounded-full bg-[#bfa06a]" aria-hidden="true"></span>
-      <span>LINE 洽詢</span>
+      <span class="h-2 w-2 bg-[#bfa06a]" aria-hidden="true"></span>
+      <span>LINE 線上諮詢</span>
+      <svg class="h-4 w-4 text-[#bfa06a]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="square" d="M7 17 17 7M9 7h8v8" />
+      </svg>
     </a>
+
+    <!-- 手機版底部固定快捷雙鍵列（讓手機訪客隨時一鍵找到人） -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 border-t border-[#edeae4]/20 bg-[#09090a]/95 backdrop-blur-md">
+      <a
+        href={SITE.lineUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2 py-3.5 text-base font-medium text-[#edeae4] border-r border-[#edeae4]/15 active:bg-white/5"
+      >
+        <span class="h-2 w-2 bg-[#bfa06a]" aria-hidden="true"></span>
+        <span>LINE 即時問</span>
+      </a>
+      <a
+        href="/contact"
+        class="flex items-center justify-center gap-1.5 py-3.5 text-base font-medium bg-[#edeae4] text-[#09090a] active:bg-white"
+      >
+        <span>預約詢價</span>
+        <span>→</span>
+      </a>
+    </div>
 
     <script>
       const btn = document.getElementById('mobile-menu-btn');
+      const label = document.getElementById('mobile-menu-label');
       const menu = document.getElementById('mobile-menu');
       btn?.addEventListener('click', () => {
         const isHidden = menu?.classList.toggle('hidden');
         btn.setAttribute('aria-expanded', String(!isHidden));
-        btn.textContent = isHidden ? '選單' : '關閉';
+        if (label) label.textContent = isHidden ? '選單' : '關閉';
       });
     </script>
   </body>
