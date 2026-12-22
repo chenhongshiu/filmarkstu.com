@@ -8,46 +8,44 @@ const posts = (await getCollection('blog')).sort(
 ---
 
 <BaseLayout
-  title="影像製作與拍攝專欄｜音樂會錄影・研究計畫影片・報價指南｜山峰傳媒"
-  description="山峰傳媒工作室專業影像專欄：分享音樂會錄影收音攻略、大學研究計畫與 USR 成果影片拍攝流程、企業形象影片報價與現場製作實戰經驗。"
+  title="影像製作專欄手記｜音樂會錄影・研究計畫影片・報價指南｜山峰傳媒"
+  description="山峰傳媒工作室影像專欄手記：整理音樂會 32-bit 錄影收音實務、大學研究計畫與 USR 成果影片企劃方法，以及企業形象影片報價評估指南。"
   canonicalPath="/blog"
 >
-  <section class="border-b border-white/10 bg-[#0e0e12] py-16 sm:py-20">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Blog & Guides</p>
-      <h1 class="mt-2 font-serif text-3xl font-bold text-white sm:text-5xl">影像製作與拍攝指南</h1>
-      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-        整理我們在音樂會攝錄音、大學研究計畫成果影片、企業形象與活動紀錄累積的實戰經驗，協助您在籌備拍攝前抓準預算、規格與重點。
+  <section class="border-b border-[#edeae4]/12 pt-14 pb-12 sm:pt-20 sm:pb-16">
+    <div class="mx-auto max-w-[1100px] px-5 sm:px-10">
+      <p class="editorial-label">JOURNAL &amp; FIELD NOTES</p>
+      <h1 class="mt-3 font-editorial text-4xl sm:text-5xl text-[#edeae4]">影像製作專欄手記</h1>
+      <p class="mt-4 max-w-2xl text-sm font-light leading-[1.9] text-[#949089]">
+        記錄我們在音樂廳現場收音、大學研究計畫影像轉譯，以及商業專案籌備中的實務筆記，協助委託方在開拍前釐清規格與預算方向。
       </p>
     </div>
   </section>
 
-  <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => (
+  <section class="mx-auto max-w-[1100px] px-5 py-12 sm:px-10 sm:py-20">
+    <div class="divide-y divide-[#edeae4]/12">
+      {posts.map((post, idx) => (
         <a
           href={`/blog/${post.id}`}
-          class="cinema-card rounded-2xl p-6 flex flex-col justify-between group"
+          class="group grid gap-4 py-10 md:grid-cols-12 md:items-baseline"
         >
-          <div>
-            <div class="flex items-center justify-between text-xs text-zinc-500 mb-3">
-              <span class="rounded-full bg-[#d4a853]/15 px-2.5 py-0.5 text-[#e7c67d]">
-                {post.data.category}
-              </span>
-              <time datetime={post.data.pubDate.toISOString()}>
-                {post.data.pubDate.toISOString().slice(0, 10)}
-              </time>
-            </div>
-            <h2 class="font-serif text-xl font-bold text-white leading-snug group-hover:text-[#e7c67d] transition-colors">
+          <div class="md:col-span-3 flex items-baseline gap-4 text-xs tracking-[0.16em] text-[#7d7972]">
+            <span class="font-editorial text-base italic text-[#bfa06a]">0{idx + 1}</span>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toISOString().slice(0, 10)}
+            </time>
+          </div>
+          <div class="md:col-span-7">
+            <span class="text-[11px] tracking-[0.18em] uppercase text-[#bfa06a]">{post.data.category}</span>
+            <h2 class="mt-2 font-editorial text-2xl sm:text-3xl text-[#edeae4] group-hover:text-white transition-colors">
               {post.data.title}
             </h2>
-            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            <p class="mt-3 text-sm font-light leading-[1.9] text-[#949089]">
               {post.data.description}
             </p>
           </div>
-          <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
-            <span class="text-zinc-500">閱讀約 {post.data.readTime}</span>
-            <span class="font-medium text-[#d4a853]">閱讀全文 →</span>
+          <div class="md:col-span-2 md:text-right text-xs tracking-[0.16em] text-[#949089] group-hover:text-[#edeae4]">
+            閱讀 · {post.data.readTime} →
           </div>
         </a>
       ))}

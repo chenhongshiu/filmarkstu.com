@@ -40,61 +40,54 @@ const articleSchema = {
   ogType="article"
   jsonLd={articleSchema}
 >
-  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-    <div class="mb-8">
-      <a href="/blog" class="text-xs text-[#d4a853] hover:underline">← 返回影像專欄</a>
-      <div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-        <span class="rounded-full bg-[#d4a853]/15 px-3 py-1 text-[#e7c67d]">{post.data.category}</span>
+  <article class="mx-auto max-w-[780px] px-5 py-14 sm:px-8 sm:py-24">
+    <div class="pb-10 border-b border-[#edeae4]/12">
+      <a href="/blog" class="text-xs tracking-[0.18em] uppercase text-[#949089] hover:text-[#edeae4]">
+        ← JOURNAL INDEX
+      </a>
+      <div class="mt-6 flex flex-wrap items-center gap-4 text-xs tracking-[0.16em] text-[#7d7972]">
+        <span class="text-[#bfa06a]">{post.data.category}</span>
+        <span>/</span>
         <time datetime={post.data.pubDate.toISOString()}>
           {post.data.pubDate.toISOString().slice(0, 10)}
         </time>
-        <span>•</span>
-        <span>閱讀約 {post.data.readTime}</span>
+        <span>/</span>
+        <span>閱讀時間 {post.data.readTime}</span>
       </div>
-      <h1 class="mt-4 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
+      <h1 class="mt-4 font-editorial text-3xl sm:text-4xl leading-[1.35] text-[#edeae4]">
         {post.data.title}
       </h1>
-      <p class="mt-4 text-base leading-relaxed text-zinc-400">
+      <p class="mt-5 text-sm sm:text-base font-light leading-[1.9] text-[#949089]">
         {post.data.description}
       </p>
     </div>
 
-    <div class="article-prose border-t border-white/10 pt-8">
+    <div class="article-prose pt-10">
       <Content />
     </div>
 
     {post.data.tags.length > 0 && (
-      <div class="mt-10 flex flex-wrap gap-2 border-t border-white/10 pt-6">
+      <div class="mt-14 flex flex-wrap gap-3 border-t border-[#edeae4]/12 pt-6 text-xs tracking-[0.14em] text-[#7d7972]">
         {post.data.tags.map((tag) => (
-          <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-400">
-            #{tag}
-          </span>
+          <span>#{tag}</span>
         ))}
       </div>
     )}
 
-    <!-- Article CTA -->
-    <div class="mt-12 rounded-2xl border border-[#d4a853]/35 bg-gradient-to-br from-[#1f1a11] to-[#141418] p-7 sm:p-9">
-      <h2 class="font-serif text-2xl font-bold text-white">有相關拍攝需求嗎？</h2>
-      <p class="mt-2 text-sm leading-relaxed text-zinc-300">
-        山峰傳媒工作室服務臺中、嘉義與全臺各地，歡迎直接加入 LINE 告知您的日期與需求，由創辦人團隊親自為您規劃與報價。
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href={SITE.lineUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-full bg-[#06C755] px-6 py-3 text-sm font-semibold text-white hover:bg-[#05b34c] transition-colors"
-        >
-          LINE 立即諮詢（{SITE.lineId}）
-        </a>
-        <a
-          href="/contact"
-          class="rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white hover:border-[#d4a853] hover:text-[#e7c67d] transition-colors"
-        >
-          填寫專案表單
-        </a>
+    <div class="mt-16 border-t border-[#edeae4]/15 pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div>
+        <p class="editorial-label">INQUIRY</p>
+        <h2 class="mt-1.5 font-editorial text-2xl text-[#edeae4]">需要評估您的拍攝專案？</h2>
+        <p class="mt-1 text-sm font-light text-[#949089]">常駐臺中與嘉義，歡迎透過 LINE 與導演團隊直接討論。</p>
       </div>
+      <a
+        href={SITE.lineUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 bg-[#edeae4] px-6 py-3 text-xs tracking-[0.18em] text-[#09090a] font-medium hover:bg-white transition-colors"
+      >
+        LINE 線上洽詢 ↗
+      </a>
     </div>
   </article>
 </BaseLayout>

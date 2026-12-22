@@ -4,128 +4,126 @@ import { SITE } from '../data/site';
 ---
 
 <BaseLayout
-  title="聯絡山峰傳媒｜影片製作・音樂會攝影合作與報價諮詢"
-  description="學校、研究機構、公部門、企業及藝文團體如有影片製作、研究成果紀錄、活動或音樂會攝影需求，歡迎透過 LINE（@326ifdrz）、電話或線上表單聯絡山峰傳媒工作室取得報價。"
+  title="專案委託與報價洽詢｜山峰傳媒工作室 FILMARK STUDIO"
+  description="大學研究計畫成果影片、企業形象宣傳、活動紀錄或音樂會攝錄音委託，歡迎透過 LINE 官方帳號（@326ifdrz）、電話或線上需求單聯絡山峰傳媒工作室。"
   canonicalPath="/contact"
 >
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-    <div class="grid gap-12 lg:grid-cols-12">
-      <!-- Left: Direct Contact -->
+  <section class="mx-auto max-w-[1360px] px-5 py-16 sm:px-10 sm:py-24">
+    <div class="grid gap-16 lg:grid-cols-12">
+      <!-- Left Column -->
       <div class="lg:col-span-5">
-        <p class="text-xs font-semibold tracking-[0.25em] text-[#d4a853] uppercase">Contact & Quote</p>
-        <h1 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">聯絡我們・免費諮詢報價</h1>
-        <p class="mt-4 text-sm leading-relaxed text-zinc-300">
-          無論是大學研究計畫成果影片、企業形象宣傳、活動紀錄或音樂會攝錄音，都歡迎直接加 LINE 討論（回覆最快），或填寫右側表單，我們將於 24 小時內與您聯繫。
+        <p class="editorial-label">COMMISSION &amp; CONTACT</p>
+        <h1 class="mt-3 font-editorial text-4xl sm:text-5xl leading-[1.25] text-[#edeae4]">
+          專案委託與檔期洽詢
+        </h1>
+        <p class="mt-6 text-sm font-light leading-[1.95] text-[#949089]">
+          無論您的計畫正處於初步構想階段，或已確認演出與活動日期，都歡迎直接透過 LINE 官方帳號與我們聯繫（回覆最即時），或填寫右側委託需求表。
         </p>
 
-        <div class="mt-8 space-y-4">
-          <a
-            href={SITE.lineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-between rounded-2xl border border-[#06C755]/40 bg-[#06C755]/10 p-5 hover:bg-[#06C755]/20 transition-colors"
-          >
-            <div>
-              <div class="text-xs font-semibold text-[#4ade80]">推薦・回覆最快</div>
-              <div class="mt-1 font-serif text-lg font-bold text-white">LINE 官方帳號：{SITE.lineId}</div>
-            </div>
-            <span class="rounded-full bg-[#06C755] px-4 py-1.5 text-xs font-semibold text-white">立即加入</span>
-          </a>
-
-          <div class="cinema-card rounded-2xl p-5 space-y-3 text-sm">
-            <div>
-              <span class="text-zinc-500 block text-xs">行動電話</span>
-              <a href={`tel:${SITE.phoneRaw}`} class="text-white font-medium hover:text-[#e7c67d]">{SITE.phone}</a>
-            </div>
-            <div>
-              <span class="text-zinc-500 block text-xs">電子信箱</span>
-              <a href={`mailto:${SITE.email}`} class="text-white font-medium hover:text-[#e7c67d]">{SITE.email}</a>
-            </div>
-            <div>
-              <span class="text-zinc-500 block text-xs">工作室地址</span>
-              <span class="text-zinc-200">{SITE.address}</span>
-            </div>
+        <dl class="mt-12 divide-y divide-[#edeae4]/12 border-y border-[#edeae4]/12 text-sm font-light">
+          <div class="py-4 flex items-baseline justify-between">
+            <dt class="editorial-label">LINE OFFICIAL</dt>
+            <dd>
+              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" class="text-[#edeae4] hover:text-[#bfa06a]">
+                {SITE.lineId}（點擊開啟對話 ↗）
+              </a>
+            </dd>
           </div>
-        </div>
+          <div class="py-4 flex items-baseline justify-between">
+            <dt class="editorial-label">TELEPHONE</dt>
+            <dd>
+              <a href={`tel:${SITE.phoneRaw}`} class="text-[#edeae4] hover:text-[#bfa06a]">{SITE.phone}</a>
+            </dd>
+          </div>
+          <div class="py-4 flex items-baseline justify-between">
+            <dt class="editorial-label">EMAIL</dt>
+            <dd>
+              <a href={`mailto:${SITE.email}`} class="text-[#edeae4] hover:text-[#bfa06a]">{SITE.email}</a>
+            </dd>
+          </div>
+          <div class="py-4 flex items-baseline justify-between gap-6">
+            <dt class="editorial-label shrink-0">STUDIO</dt>
+            <dd class="text-right text-[#cfcbc3]">{SITE.address}</dd>
+          </div>
+        </dl>
       </div>
 
-      <!-- Right: Clean Inquiry Form -->
-      <div class="lg:col-span-7">
-        <form id="contact-form" class="cinema-card rounded-3xl p-7 sm:p-9 space-y-5">
-          <h2 class="font-serif text-2xl font-bold text-white">專案需求表單</h2>
-          <p class="text-xs text-zinc-400">只需 1 分鐘填寫基本資訊，送出後將自動整理為信件寄送給我們。</p>
-
-          <div class="grid gap-4 sm:grid-cols-2">
+      <!-- Right Column: Minimalist Architectural Form -->
+      <div class="lg:col-span-7 lg:pl-8">
+        <form id="contact-form" class="space-y-8 border-t border-[#edeae4]/15 pt-8">
+          <div class="grid gap-8 sm:grid-cols-2">
             <div>
-              <label for="name" class="block text-xs font-medium text-zinc-300 mb-1.5">聯絡人姓名 *</label>
+              <label for="name" class="editorial-label block mb-2">NAME / 聯絡人稱呼 *</label>
               <input
                 id="name"
                 name="name"
                 type="text"
                 required
-                placeholder="例如：林小姐 / 陳教授"
-                class="w-full rounded-xl border border-white/15 bg-[#0b0b0d] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#d4a853] focus:outline-none"
+                placeholder="林小姐 / 陳教授"
+                class="w-full border-b border-[#edeae4]/25 bg-transparent py-2.5 text-sm text-[#edeae4] placeholder-[#5e5b55] focus:border-[#bfa06a] focus:outline-none"
               />
             </div>
             <div>
-              <label for="phone" class="block text-xs font-medium text-zinc-300 mb-1.5">聯絡電話或 LINE ID *</label>
+              <label for="phone" class="editorial-label block mb-2">PHONE OR LINE / 電話或 LINE *</label>
               <input
                 id="phone"
                 name="phone"
                 type="text"
                 required
                 placeholder="09xx-xxx-xxx"
-                class="w-full rounded-xl border border-white/15 bg-[#0b0b0d] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#d4a853] focus:outline-none"
+                class="w-full border-b border-[#edeae4]/25 bg-transparent py-2.5 text-sm text-[#edeae4] placeholder-[#5e5b55] focus:border-[#bfa06a] focus:outline-none"
               />
             </div>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2">
+          <div class="grid gap-8 sm:grid-cols-2">
             <div>
-              <label for="email" class="block text-xs font-medium text-zinc-300 mb-1.5">Email</label>
+              <label for="email" class="editorial-label block mb-2">EMAIL / 電子信箱</label>
               <input
                 id="email"
                 name="email"
                 type="email"
-                placeholder="you@example.com"
-                class="w-full rounded-xl border border-white/15 bg-[#0b0b0d] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#d4a853] focus:outline-none"
+                placeholder="name@organization.edu.tw"
+                class="w-full border-b border-[#edeae4]/25 bg-transparent py-2.5 text-sm text-[#edeae4] placeholder-[#5e5b55] focus:border-[#bfa06a] focus:outline-none"
               />
             </div>
             <div>
-              <label for="service" class="block text-xs font-medium text-zinc-300 mb-1.5">需求服務類型 *</label>
+              <label for="service" class="editorial-label block mb-2">DISCIPLINE / 委託項目 *</label>
               <select
                 id="service"
                 name="service"
                 required
-                class="w-full rounded-xl border border-white/15 bg-[#0b0b0d] px-4 py-3 text-sm text-white focus:border-[#d4a853] focus:outline-none"
+                class="w-full border-b border-[#edeae4]/25 bg-[#09090a] py-2.5 text-sm text-[#edeae4] focus:border-[#bfa06a] focus:outline-none"
               >
-                <option value="影片製作（研究計畫／企業形象／活動紀錄）">影片製作（研究計畫／企業形象／活動紀錄）</option>
-                <option value="音樂會攝影・錄影・錄音">音樂會攝影・錄影・錄音</option>
-                <option value="平面攝影（活動／形象照／產品）">平面攝影（活動／形象照／產品）</option>
-                <option value="其他客製影像合作">其他客製影像合作</option>
+                <option value="影片企劃與製作（研究計畫／企業形象／活動紀實）">影片企劃與製作（研究計畫／企業形象／活動紀實）</option>
+                <option value="音樂會攝影・4K 錄影・32-bit 錄音">音樂會攝影・4K 錄影・32-bit 錄音</option>
+                <option value="商業與藝文平面攝影">商業與藝文平面攝影</option>
+                <option value="其他客製影像專案">其他客製影像專案</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label for="message" class="block text-xs font-medium text-zinc-300 mb-1.5">預計拍攝日期、地點與需求簡述 *</label>
+            <label for="message" class="editorial-label block mb-2">PROJECT BRIEF / 預計日期、地點與需求說明 *</label>
             <textarea
               id="message"
               name="message"
               rows="4"
               required
-              placeholder="例如：2027/03/15 嘉義大學音樂廳，畢業獨奏會需要拍照＋4K錄影錄音..."
-              class="w-full rounded-xl border border-white/15 bg-[#0b0b0d] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#d4a853] focus:outline-none"
+              placeholder="請簡述拍攝日期、場館或地點、期望呈現形式與預算區間..."
+              class="w-full border-b border-[#edeae4]/25 bg-transparent py-2.5 text-sm text-[#edeae4] placeholder-[#5e5b55] focus:border-[#bfa06a] focus:outline-none"
             ></textarea>
           </div>
 
-          <button
-            type="submit"
-            class="w-full rounded-full bg-[#d4a853] py-3.5 text-sm font-semibold text-[#0b0b0d] hover:bg-[#e7c67d] transition-colors cursor-pointer"
-          >
-            送出詢價需求
-          </button>
-          <p id="form-status" class="hidden text-center text-xs text-[#4ade80]"></p>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="submit"
+              class="bg-[#edeae4] px-8 py-3.5 text-xs tracking-[0.2em] uppercase text-[#09090a] font-medium hover:bg-white transition-colors cursor-pointer"
+            >
+              送出委託需求 →
+            </button>
+            <p id="form-status" class="hidden text-xs text-[#bfa06a]"></p>
+          </div>
         </form>
       </div>
     </div>
@@ -144,13 +142,13 @@ import { SITE } from '../data/site';
       const service = String(fd.get('service') || '');
       const message = String(fd.get('message') || '');
 
-      const subject = encodeURIComponent(`[官網詢價] ${service} - ${name}`);
+      const subject = encodeURIComponent(`[專案洽詢] ${service} — ${name}`);
       const body = encodeURIComponent(
-        `聯絡人：${name}\n電話 / LINE：${phone}\nEmail：${email}\n需求服務：${service}\n\n專案說明：\n${message}`
+        `聯絡人：${name}\n電話 / LINE：${phone}\nEmail：${email}\n委託項目：${service}\n\n需求說明：\n${message}`
       );
       window.location.href = `mailto:filmarkstu@gmail.com?subject=${subject}&body=${body}`;
       if (status) {
-        status.textContent = '已為您開啟郵件草稿，您也可以直接透過右下角 LINE 傳送需求！';
+        status.textContent = '已開啟郵件草稿；如需即時回覆亦歡迎點擊右下角 LINE 洽詢。';
         status.classList.remove('hidden');
       }
     });
