@@ -2,90 +2,75 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 
-const plates = [
-  { src: '/images/gallery/photo-06.jpg', caption: '鋼琴獨奏低調光影肖像' },
-  { src: '/images/gallery/photo-01.jpg', caption: '演藝廳長笛獨奏舞台實景' },
-  { src: '/images/gallery/photo-02.jpg', caption: 'Steinway 演奏家形象照' },
-  { src: '/images/gallery/photo-08.jpg', caption: '音樂會現場瞬間捕捉' },
-  { src: '/images/gallery/photo-05.jpg', caption: '大提琴獨奏舞台紀實' },
-  { src: '/images/gallery/photo-07.jpg', caption: '演奏指法與器物特寫' },
-  { src: '/images/gallery/photo-03.jpg', caption: '小提琴彩排與演出紀錄' },
-  { src: '/images/gallery/photo-10.jpg', caption: '鋼琴獨奏側光構圖' },
-  { src: '/images/gallery/photo-04.jpg', caption: '音樂廳獨奏全景構圖' },
-  { src: '/images/gallery/photo-09.jpg', caption: '長笛演奏舞台神情' },
-  { src: '/images/gallery/photo-11.jpg', caption: '謝幕與演出人物側寫' },
-  { src: '/images/gallery/photo-12.jpg', caption: '舞台逆光與景深層次' },
+const photos = [
+  { src: '/images/gallery/photo-06.jpg', alt: '鋼琴獨奏舞台攝影' },
+  { src: '/images/gallery/photo-01.jpg', alt: '演藝廳長笛獨奏攝影' },
+  { src: '/images/gallery/photo-02.jpg', alt: '鋼琴演奏家形象照' },
+  { src: '/images/gallery/photo-08.jpg', alt: '音樂會現場平面攝影' },
+  { src: '/images/gallery/photo-05.jpg', alt: '大提琴獨奏舞台攝影' },
+  { src: '/images/gallery/photo-07.jpg', alt: '長笛演奏特寫攝影' },
+  { src: '/images/gallery/photo-03.jpg', alt: '小提琴演出紀錄' },
+  { src: '/images/gallery/photo-10.jpg', alt: '鋼琴獨奏側拍' },
+  { src: '/images/gallery/photo-04.jpg', alt: '音樂廳獨奏全景' },
+  { src: '/images/gallery/photo-09.jpg', alt: '長笛演奏舞台紀錄' },
+  { src: '/images/gallery/photo-11.jpg', alt: '演出人物側寫' },
+  { src: '/images/gallery/photo-12.jpg', alt: '音樂廳舞台逆光攝影' },
 ];
 ---
 
 <BaseLayout
-  title="平面攝影作品集｜音樂會・人物肖像・企業活動紀實｜山峰傳媒"
-  description="山峰傳媒工作室平面攝影作品：涵蓋音樂廳演出紀實、演奏家與職人形象肖像、企業論壇與藝文活動攝影。服務臺中、嘉義與全臺。"
+  title="平面攝影作品｜活動紀錄・形象照・藝文演出｜山峰傳媒工作室"
+  description="山峰傳媒工作室平面攝影服務：活動紀錄、企業與個人形象照、藝文與音樂會演出攝影。服務臺中、嘉義與全臺。"
   canonicalPath="/photography"
   ogImage="/images/gallery/photo-06.jpg"
 >
-  <section class="border-b border-[#edeae4]/12 pt-14 pb-12 sm:pt-20 sm:pb-16">
-    <div class="mx-auto max-w-[1360px] px-5 sm:px-10 grid gap-6 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7">
-        <p class="editorial-label">EXHIBITION — STILL PHOTOGRAPHY</p>
-        <h1 class="mt-3 font-editorial text-4xl sm:text-5xl text-[#edeae4]">平面攝影作品</h1>
-      </div>
-      <p class="lg:col-span-5 text-sm font-light leading-[1.9] text-[#949089]">
-        涵蓋藝文演出舞台紀實、音樂家與企業個人形象肖像、研討會及品牌活動紀錄。以克制的光影與精準快門，凝結現場的情緒張力。
+  <section class="border-b border-[#edeae4]/12 pt-14 pb-10 sm:pt-20 sm:pb-12">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <h1 class="font-editorial text-4xl sm:text-5xl text-[#edeae4]">平面攝影作品</h1>
+      <p class="mt-4 text-lg text-[#a39e95]">
+        活動紀錄・個人與企業形象照・音樂會與藝文演出拍攝（點擊照片可放大檢視）
       </p>
     </div>
   </section>
 
-  <!-- Exhibition Contact Sheet -->
-  <section class="mx-auto max-w-[1360px] px-5 py-16 sm:px-10 sm:py-24">
-    <div class="columns-1 gap-8 sm:columns-2 lg:columns-3 space-y-10">
-      {plates.map((plate, idx) => {
-        const num = String(idx + 1).padStart(2, '0');
-        return (
-          <figure class="break-inside-avoid group">
-            <div class="overflow-hidden border border-[#edeae4]/10 bg-[#111113]">
-              <img
-                src={plate.src}
-                alt={plate.caption}
-                loading="lazy"
-                decoding="async"
-                class="gallery-img w-full cursor-zoom-in object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-              />
-            </div>
-            <figcaption class="mt-2.5 flex items-center justify-between text-[11px] tracking-[0.16em] text-[#7d7972]">
-              <span>PLATE {num}</span>
-              <span class="text-[#949089]">{plate.caption}</span>
-            </figcaption>
-          </figure>
-        );
-      })}
+  <!-- 純粹大圖展示 -->
+  <section class="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 sm:py-20">
+    <div class="columns-1 gap-6 sm:columns-2 lg:columns-3 space-y-6">
+      {photos.map((photo) => (
+        <figure class="break-inside-avoid overflow-hidden border border-[#edeae4]/10 bg-[#111113] group">
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            decoding="async"
+            class="gallery-img w-full cursor-zoom-in object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          />
+        </figure>
+      ))}
     </div>
 
-    <div class="mt-24 border-t border-[#edeae4]/12 pt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div>
-        <h2 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">預約活動紀實或個人形象拍攝</h2>
-        <p class="mt-1.5 text-sm font-light text-[#949089]">依拍攝時數、地點與用途提供客製化方案。</p>
-      </div>
+    <div class="mt-20 border-t border-[#edeae4]/12 pt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <h2 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">預約平面攝影檔期</h2>
       <a
         href={SITE.lineUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="bg-[#edeae4] px-7 py-3.5 text-xs tracking-[0.18em] text-[#09090a] font-medium hover:bg-white transition-colors"
+        class="bg-[#edeae4] px-8 py-4 text-base font-medium text-[#09090a] hover:bg-white transition-colors"
       >
-        LINE 詢問平面攝影檔期 ↗
+        LINE 詢問報價
       </a>
     </div>
   </section>
 
-  <!-- Minimal Darkroom Lightbox -->
+  <!-- 放大預覽 -->
   <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050506]/95 p-6">
     <button
       id="lightbox-close"
       type="button"
       aria-label="關閉預覽"
-      class="absolute top-6 right-6 border border-[#edeae4]/25 px-4 py-2 text-xs tracking-[0.2em] uppercase text-[#edeae4] hover:border-[#edeae4]"
+      class="absolute top-6 right-6 border border-[#edeae4]/30 px-5 py-2 text-base text-[#edeae4] hover:border-[#edeae4]"
     >
-      CLOSE ✕
+      關閉 ✕
     </button>
     <img id="lightbox-img" src="" alt="" class="max-h-[88vh] max-w-[92vw] object-contain" />
   </div>

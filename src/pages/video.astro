@@ -17,33 +17,30 @@ const serviceSchema = {
 ---
 
 <BaseLayout
-  title="影片製作與作品集｜研究成果影片・企業形象・訪談紀錄｜山峰傳媒"
-  description="瀏覽山峰傳媒工作室（FILMARK STUDIO）的影片製作作品，涵蓋大學與研究計畫成果影片、企業形象宣傳、地方文化紀錄、研討會活動紀錄與獲獎微電影。服務臺中、嘉義與全臺。"
+  title="影片製作與作品集｜研究成果影片・企業形象・活動紀錄｜山峰傳媒"
+  description="瀏覽山峰傳媒工作室的影片製作作品，涵蓋大學與研究計畫成果影片、企業形象宣傳、地方文化紀錄、研討會活動紀錄與獲獎微電影。"
   canonicalPath="/video"
   jsonLd={serviceSchema}
 >
-  <section class="border-b border-[#edeae4]/12 pt-14 pb-12 sm:pt-20 sm:pb-16">
-    <div class="mx-auto max-w-[1360px] px-5 sm:px-10">
-      <p class="editorial-label">ARCHIVE — MOVING IMAGE</p>
-      <div class="mt-3 grid gap-6 lg:grid-cols-12 lg:items-end">
-        <h1 class="lg:col-span-7 font-editorial text-4xl sm:text-5xl text-[#edeae4]">
-          影片企劃與作品檔案
-        </h1>
-        <p class="lg:col-span-5 text-sm font-light leading-[1.9] text-[#949089]">
-          涵蓋大學研究計畫與永續校園形象、公部門與醫療院所活動紀實、地方文化田野以及獲獎劇情短片。
-        </p>
-      </div>
+  <section class="border-b border-[#edeae4]/12 pt-14 pb-10 sm:pt-20 sm:pb-12">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <h1 class="font-editorial text-4xl sm:text-5xl text-[#edeae4]">
+        影片作品集
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-[#a39e95]">
+        大學研究計畫成果、企業形象宣傳、活動紀錄與劇情短片。
+      </p>
 
-      <!-- Minimalist Tabular Filter -->
-      <div class="mt-12 flex flex-wrap gap-6 border-t border-[#edeae4]/10 pt-6" id="video-filters">
+      <!-- 分類篩選 -->
+      <div class="mt-10 flex flex-wrap gap-7 border-t border-[#edeae4]/10 pt-6" id="video-filters">
         {categories.map((cat, idx) => (
           <button
             type="button"
             data-filter={cat}
-            class={`filter-btn text-xs tracking-[0.18em] pb-1.5 transition-colors cursor-pointer ${
+            class={`filter-btn text-base pb-1.5 transition-colors cursor-pointer ${
               idx === 0
-                ? 'text-[#edeae4] border-b border-[#bfa06a]'
-                : 'text-[#7d7972] hover:text-[#edeae4]'
+                ? 'text-[#edeae4] border-b-2 border-[#bfa06a] font-medium'
+                : 'text-[#a39e95] hover:text-[#edeae4]'
             }`}
           >
             {cat}
@@ -53,36 +50,33 @@ const serviceSchema = {
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1360px] px-5 py-16 sm:px-10 sm:py-24">
+  <section class="mx-auto max-w-[1320px] px-5 py-16 sm:px-10 sm:py-24">
     <div class="grid gap-x-10 gap-y-14 md:grid-cols-2" id="video-grid">
-      {VIDEO_PROJECTS.map((project, idx) => (
-        <YouTubeCard project={project} index={idx} />
+      {VIDEO_PROJECTS.map((project) => (
+        <YouTubeCard project={project} />
       ))}
     </div>
 
-    <!-- Unlisted Institutional Commissions -->
-    <div class="mt-24 border-t border-[#edeae4]/12 pt-14 grid gap-8 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <p class="editorial-label">INSTITUTIONAL COMMISSIONS</p>
-        <h2 class="mt-2 font-editorial text-2xl sm:text-3xl text-[#edeae4]">合作機構與內部專案實績</h2>
-        <p class="mt-3 text-sm font-light leading-[1.85] text-[#949089]">
-          部分企業機密製程、醫療院所與學術研討會專案因授權規範未公開上架，歡迎洽詢時索取相近領域之不公開參考樣片。
-        </p>
-        <div class="mt-7 flex flex-wrap gap-4">
-          <a
-            href={SITE.lineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="bg-[#edeae4] px-6 py-3 text-xs tracking-[0.18em] text-[#09090a] font-medium hover:bg-white transition-colors"
-          >
-            LINE 索取樣片與報價 ↗
-          </a>
+    <!-- 合作單位 -->
+    <div class="mt-24 border-t border-[#edeae4]/12 pt-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="font-editorial text-3xl text-[#edeae4]">合作客戶與機構</h2>
+          <p class="mt-2 text-base text-[#a39e95]">如需參考特定領域之未公開案例，歡迎透過 LINE 洽詢。</p>
         </div>
+        <a
+          href={SITE.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-[#edeae4] px-7 py-3.5 text-base font-medium text-[#09090a] hover:bg-white transition-colors shrink-0"
+        >
+          LINE 洽詢報價
+        </a>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3.5 content-start">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-5">
         {SELECTED_INSTITUTIONS.map((name) => (
-          <div class="border-b border-[#edeae4]/10 pb-3 text-sm font-light text-[#cfcbc3]">
+          <div class="border-b border-[#edeae4]/10 pb-3.5 text-lg text-[#d6d2c9]">
             {name}
           </div>
         ))}
@@ -100,8 +94,8 @@ const serviceSchema = {
         buttons.forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? 'filter-btn text-xs tracking-[0.18em] pb-1.5 transition-colors cursor-pointer text-[#edeae4] border-b border-[#bfa06a]'
-            : 'filter-btn text-xs tracking-[0.18em] pb-1.5 transition-colors cursor-pointer text-[#7d7972] hover:text-[#edeae4]';
+            ? 'filter-btn text-base pb-1.5 transition-colors cursor-pointer text-[#edeae4] border-b-2 border-[#bfa06a] font-medium'
+            : 'filter-btn text-base pb-1.5 transition-colors cursor-pointer text-[#a39e95] hover:text-[#edeae4]';
         });
         cards.forEach((card) => {
           const match = selected === '全部' || card.dataset.category === selected;

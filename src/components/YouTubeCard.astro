@@ -3,17 +3,15 @@ import type { VideoProject } from '../data/site';
 
 interface Props {
   project: VideoProject;
-  index?: number;
 }
 
-const { project, index } = Astro.props;
+const { project } = Astro.props;
 const thumbUrl = `https://i.ytimg.com/vi/${project.id}/hqdefault.jpg`;
-const numLabel = typeof index === 'number' ? String(index + 1).padStart(2, '0') : null;
 ---
 
 <article class="group flex flex-col" data-category={project.category}>
   <div
-    class="yt-facade relative aspect-video w-full cursor-pointer overflow-hidden bg-[#121214] border border-[#edeae4]/10"
+    class="yt-facade relative aspect-video w-full cursor-pointer overflow-hidden bg-[#121214] border border-[#edeae4]/12"
     data-yt-id={project.id}
     data-yt-title={project.title}
   >
@@ -24,37 +22,29 @@ const numLabel = typeof index === 'number' ? String(index + 1).padStart(2, '0') 
       decoding="async"
       class="h-full w-full object-cover opacity-90 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
     />
-    <div class="absolute inset-0 bg-black/25 transition-opacity duration-500 group-hover:bg-black/10" />
+    <div class="absolute inset-0 bg-black/20 transition-opacity duration-500 group-hover:bg-black/5" />
 
-    <!-- Minimalist Viewfinder Play Reticle -->
     <button
       type="button"
       aria-label={`播放影片：${project.title}`}
       class="absolute inset-0 flex items-center justify-center"
     >
-      <span class="flex h-12 w-12 items-center justify-center border border-[#edeae4]/50 bg-[#09090a]/55 text-[#edeae4] backdrop-blur-sm transition-all duration-300 group-hover:border-[#edeae4] group-hover:bg-[#edeae4] group-hover:text-[#09090a]">
-        <svg class="ml-0.5 h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <span class="flex h-14 w-14 items-center justify-center border border-[#edeae4]/60 bg-[#09090a]/60 text-[#edeae4] backdrop-blur-sm transition-all duration-300 group-hover:border-[#edeae4] group-hover:bg-[#edeae4] group-hover:text-[#09090a]">
+        <svg class="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M8 5v14l11-7z" />
         </svg>
       </span>
     </button>
   </div>
 
-  <!-- Gallery Placard Caption -->
-  <div class="pt-4 pb-2">
-    <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#949089]">
-      <span>
-        {numLabel ? `${numLabel} — ` : ''}{project.category}
-        {project.badge ? ` · ${project.badge}` : ''}
-      </span>
-      <span class="font-editorial text-sm tracking-widest text-[#bfa06a]">{project.year}</span>
+  <div class="pt-4">
+    <div class="flex items-center justify-between text-sm text-[#a39e95]">
+      <span>{project.category}{project.badge ? ` · ${project.badge}` : ''}</span>
+      <span>{project.year}</span>
     </div>
-    <h3 class="mt-1.5 font-editorial text-xl text-[#edeae4] group-hover:text-white transition-colors">
+    <h3 class="mt-1.5 font-editorial text-xl sm:text-2xl text-[#edeae4] group-hover:text-white transition-colors">
       {project.title}
     </h3>
-    <p class="mt-1.5 text-[13px] font-light leading-relaxed text-[#949089]">
-      {project.summary}
-    </p>
   </div>
 </article>
 

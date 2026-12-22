@@ -9,159 +9,115 @@ const latestPosts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-const disciplines = [
+const services = [
   {
     num: '01',
-    en: 'Documentary & Institutional Film',
-    title: '影片企劃與紀實製作',
-    desc: '大學與國科會／USR 研究計畫成果影片、企業形象敘事、醫療與公部門活動紀實。配備現場提詞器與甲方同步無線監看，讓學術與專業內容轉化為沉穩動人的影像。',
+    title: '影片企劃與製作',
+    desc: '大學研究計畫成果影片、企業形象宣傳、人物訪談與活動紀錄。',
     href: '/video',
     image: '/images/mountain-aerial.jpg',
-    meta: '企劃腳本 · 4K 雙機專訪 · 5.1K 空拍',
   },
   {
     num: '02',
-    en: 'Concert Hall Photography & 32-Bit Sound',
     title: '音樂會攝影・錄影・錄音',
-    desc: '創辦人出身國立嘉義大學音樂學系，熟稔曲式呼吸、舞台禮儀與靜音快門時機。以 SONY 低光電影機搭配 ZOOM F3 32-bit Float 浮點收音，完整保存獨奏與樂團演出的動態細節。',
+    desc: '音樂系背景團隊，全片幅靜音拍攝與 32-bit 專業收音。NT$5,000 起。',
     href: '/concert',
     image: '/images/gallery/photo-06.jpg',
-    meta: '平面攝影 NT$5,000 起 · 4K 錄影錄音 NT$5,000 起',
   },
   {
     num: '03',
-    en: 'Editorial & Event Still Photography',
-    title: '商業、藝文與肖像平面攝影',
-    desc: '演奏家海報形象照、企業人物肖像、學術研討會與品牌活動平面紀實。注重自然光影層次與克制耐看的底片感調色。',
+    title: '商業與活動平面攝影',
+    desc: '演奏家形象照、企業肖像、研討會與品牌活動紀錄。',
     href: '/photography',
     image: '/images/gallery/photo-08.jpg',
-    meta: '演出形象照 · 論壇紀實 · 品牌空間',
   },
 ];
 ---
 
 <BaseLayout
-  title="山峰傳媒 FILMARK STUDIO｜影片企劃製作・音樂會攝錄音・研究計畫與企業形象"
-  description="山峰傳媒工作室（FILMARK STUDIO）結合電影敘事與古典音樂專業背景，提供大學研究計畫成果影片、企業形象宣傳、音樂會 4K 攝錄影與 32-bit 專業錄音、商業活動平面攝影。服務臺中、嘉義與全臺。"
+  title="山峰傳媒工作室｜影片企劃製作・音樂會攝錄音・平面攝影"
+  description="山峰傳媒工作室提供大學研究計畫成果影片、企業形象宣傳、音樂會 4K 攝錄影與專業錄音、商業活動平面攝影。服務臺中、嘉義與全臺。"
   canonicalPath="/"
 >
-  <!-- Opening Cinema Frame -->
-  <section class="relative border-b border-[#edeae4]/12">
-    <div class="mx-auto max-w-[1360px] px-5 pt-10 pb-16 sm:px-10 sm:pt-16 sm:pb-24">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+  <!-- 首屏 -->
+  <section class="border-b border-[#edeae4]/12">
+    <div class="mx-auto max-w-[1320px] px-5 pt-12 pb-16 sm:px-10 sm:pt-20 sm:pb-24">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-7">
-          <p class="editorial-label">FILMARK STUDIO — MOVING IMAGE &amp; SOUND</p>
-          <h1 class="mt-5 font-editorial text-4xl font-normal leading-[1.22] text-[#edeae4] sm:text-6xl lg:text-[64px]">
-            以電影的凝視，<br />
-            留存真實的聲音與光影。
+          <h1 class="font-editorial text-4xl leading-[1.28] text-[#edeae4] sm:text-6xl">
+            專注真實光影，<br />
+            留存動人的聲音與故事。
           </h1>
         </div>
-        <div class="lg:col-span-5 lg:pb-2">
-          <p class="text-sm sm:text-[15px] font-light leading-[1.9] text-[#b5b0a8]">
-            山峰傳媒工作室由音樂系與廣電碩士背景團隊創立。我們專注於大學研究計畫紀實、企業品牌敘事，以及音樂廳現場 4K 攝錄與 32-bit 專業收音——在克制而精準的鏡頭裡，讓每一份專業被深刻記住。
+        <div class="lg:col-span-5">
+          <p class="text-lg leading-relaxed text-[#c4bfb6]">
+            山峰傳媒工作室——提供研究計畫與企業形象影片、音樂會攝錄音、活動平面攝影。服務臺中、嘉義與全臺。
           </p>
-          <div class="mt-7 flex flex-wrap items-center gap-4">
+          <div class="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="/video"
-              class="bg-[#edeae4] px-6 py-3 text-xs tracking-[0.18em] text-[#09090a] font-medium hover:bg-white transition-colors"
+              class="bg-[#edeae4] px-7 py-3.5 text-base font-medium text-[#09090a] hover:bg-white transition-colors"
             >
-              瀏覽作品集
+              觀看作品
             </a>
             <a
               href={SITE.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="border border-[#edeae4]/25 px-6 py-3 text-xs tracking-[0.18em] text-[#edeae4] hover:border-[#bfa06a] transition-colors"
+              class="border border-[#edeae4]/35 px-7 py-3.5 text-base text-[#edeae4] hover:border-[#bfa06a] transition-colors"
             >
-              LINE 檔期洽詢 ↗
+              LINE 諮詢報價
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Anamorphic Widescreen Hero Still (Actual Steinway & Sons Concert Frame) -->
-      <figure class="mt-12 sm:mt-16">
-        <div class="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden border border-[#edeae4]/12 bg-[#111113]">
-          <img
-            src="/images/concert-2.jpg"
-            alt="山峰傳媒音樂廳 Steinway 鋼琴現場光影實拍"
-            class="h-full w-full object-cover object-center"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#09090a]/55 via-transparent to-transparent" />
-        </div>
-        <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-[0.18em] uppercase text-[#7d7972]">
-          <span>STILL — STEINWAY &amp; SONS CONCERT RECORDING SESSION</span>
-          <span>SHOT ON SONY FULL-FRAME · 32-BIT FLOAT AUDIO</span>
-        </figcaption>
-      </figure>
-
-      <!-- Camera Slate Spec Strip -->
-      <div class="mt-12 grid grid-cols-2 gap-6 border-t border-[#edeae4]/12 pt-8 sm:grid-cols-4">
-        <div>
-          <div class="editorial-label">AWARD</div>
-          <div class="mt-1.5 font-editorial text-lg text-[#edeae4]">2024 水湳藝術微影片首獎</div>
-        </div>
-        <div>
-          <div class="editorial-label">CINEMATOGRAPHY</div>
-          <div class="mt-1.5 font-editorial text-lg text-[#edeae4]">4K 10-bit / 5.1K Aerial</div>
-        </div>
-        <div>
-          <div class="editorial-label">ACOUSTICS</div>
-          <div class="mt-1.5 font-editorial text-lg text-[#edeae4]">32-bit Float 現場收音</div>
-        </div>
-        <div>
-          <div class="editorial-label">BASE</div>
-          <div class="mt-1.5 font-editorial text-lg text-[#edeae4]">臺中・嘉義・全臺委託</div>
-        </div>
+      <!-- 主視覺劇照 -->
+      <div class="mt-12 sm:mt-16 aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden border border-[#edeae4]/12 bg-[#111113]">
+        <img
+          src="/images/concert-2.jpg"
+          alt="山峰傳媒音樂廳現場光影實拍"
+          class="h-full w-full object-cover object-center"
+        />
       </div>
     </div>
   </section>
 
-  <!-- 01 / Disciplines (Editorial Hairline Index, NOT SaaS Bento Cards) -->
-  <section class="mx-auto max-w-[1360px] px-5 py-20 sm:px-10 sm:py-28">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-[#edeae4]/12">
-      <div>
-        <p class="editorial-label">01 — DISCIPLINES</p>
-        <h2 class="mt-2 font-editorial text-3xl sm:text-4xl text-[#edeae4]">製作領域與服務</h2>
-      </div>
-      <p class="text-xs tracking-[0.14em] text-[#949089]">前期企劃・現場攝錄收音・後期調光混音</p>
-    </div>
+  <!-- 服務項目 -->
+  <section class="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 sm:py-28">
+    <h2 class="font-editorial text-3xl sm:text-4xl text-[#edeae4] pb-8 border-b border-[#edeae4]/12">
+      服務項目
+    </h2>
 
     <div class="divide-y divide-[#edeae4]/12">
-      {disciplines.map((d) => (
+      {services.map((s) => (
         <a
-          href={d.href}
-          class="group grid gap-6 py-10 lg:grid-cols-12 lg:items-center transition-colors"
+          href={s.href}
+          class="group grid gap-6 py-10 lg:grid-cols-12 lg:items-center"
         >
-          <div class="lg:col-span-2 flex items-baseline gap-3">
-            <span class="font-editorial text-2xl italic text-[#bfa06a]">{d.num}</span>
-            <span class="text-[11px] tracking-[0.16em] uppercase text-[#7d7972] lg:hidden">{d.en}</span>
+          <div class="lg:col-span-1 font-editorial text-2xl text-[#bfa06a]">
+            {s.num}
           </div>
-
           <div class="lg:col-span-4">
-            <p class="hidden lg:block font-editorial text-sm italic tracking-wider text-[#949089]">{d.en}</p>
-            <h3 class="mt-1 font-editorial text-2xl sm:text-[28px] text-[#edeae4] group-hover:text-white transition-colors">
-              {d.title}
+            <h3 class="font-editorial text-2xl sm:text-3xl text-[#edeae4] group-hover:text-white transition-colors">
+              {s.title}
             </h3>
-            <p class="mt-2 text-xs tracking-[0.12em] text-[#bfa06a]">{d.meta}</p>
           </div>
-
-          <div class="lg:col-span-4">
-            <p class="text-sm font-light leading-[1.85] text-[#949089] group-hover:text-[#cfcbc3] transition-colors">
-              {d.desc}
+          <div class="lg:col-span-5">
+            <p class="text-lg text-[#a39e95] group-hover:text-[#dcd8d0] transition-colors">
+              {s.desc}
             </p>
           </div>
-
-          <div class="lg:col-span-2 flex items-center justify-between lg:justify-end gap-4">
-            <div class="h-16 w-24 overflow-hidden border border-[#edeae4]/12 bg-[#141416]">
+          <div class="lg:col-span-2 flex items-center justify-between lg:justify-end gap-5">
+            <div class="h-16 w-28 overflow-hidden border border-[#edeae4]/12 bg-[#141416]">
               <img
-                src={d.image}
-                alt={d.title}
+                src={s.image}
+                alt={s.title}
                 loading="lazy"
-                class="h-full w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
+                class="h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
               />
             </div>
-            <span class="text-sm text-[#949089] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#edeae4]">
+            <span class="text-xl text-[#a39e95] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#edeae4]">
               →
             </span>
           </div>
@@ -170,139 +126,106 @@ const disciplines = [
     </div>
   </section>
 
-  <!-- 02 / Selected Works (2-Column Large-Format Screening Room) -->
+  <!-- 精選作品 -->
   <section class="border-y border-[#edeae4]/12 bg-[#0c0c0e] py-20 sm:py-28">
-    <div class="mx-auto max-w-[1360px] px-5 sm:px-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-12">
-        <div>
-          <p class="editorial-label">02 — SELECTED WORKS</p>
-          <h2 class="mt-2 font-editorial text-3xl sm:text-4xl text-[#edeae4]">精選影像作品</h2>
-        </div>
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-12">
+        <h2 class="font-editorial text-3xl sm:text-4xl text-[#edeae4]">精選作品</h2>
         <a
           href="/video"
-          class="text-xs tracking-[0.18em] uppercase text-[#edeae4] border-b border-[#edeae4]/30 pb-1 hover:border-[#bfa06a] transition-colors"
+          class="text-base text-[#edeae4] border-b border-[#edeae4]/35 pb-1 hover:border-[#bfa06a] transition-colors"
         >
-          檢視完整 {VIDEO_PROJECTS.length} 部作品檔案 →
+          查看全部 {VIDEO_PROJECTS.length} 部作品 →
         </a>
       </div>
 
       <div class="grid gap-x-10 gap-y-14 md:grid-cols-2">
-        {featuredVideos.map((project, idx) => (
-          <YouTubeCard project={project} index={idx} />
+        {featuredVideos.map((project) => (
+          <YouTubeCard project={project} />
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 03 / Director's Aesthetic Diptych (Music × Cinema) -->
-  <section class="mx-auto max-w-[1360px] px-5 py-20 sm:px-10 sm:py-28">
+  <!-- 實拍劇照與團隊特色 -->
+  <section class="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 sm:py-28">
     <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-5">
-        <p class="editorial-label">03 — PERSPECTIVE</p>
-        <h2 class="mt-3 font-editorial text-3xl sm:text-4xl leading-[1.3] text-[#edeae4]">
-          懂樂譜的呼吸，<br />
-          也懂鏡頭的留白。
+        <h2 class="font-editorial text-3xl sm:text-4xl leading-[1.35] text-[#edeae4]">
+          音樂專業與電影敘事的結合
         </h2>
-        <p class="mt-6 text-sm font-light leading-[1.95] text-[#949089]">
-          影像不只是畫面的堆疊，聲音與節奏往往決定了作品的靈魂。創辦人陳泓旭畢業於國立嘉義大學音樂學系，並於世新大學廣播電視電影學系碩士班深造。
+        <p class="mt-6 text-lg leading-relaxed text-[#a39e95]">
+          創辦人畢業於國立嘉義大學音樂學系、世新大學廣電碩士班。不論是音樂廳演出的靜音拍攝與收音，或大學研究與企業訪談，都由核心團隊親自執行。
         </p>
-        <p class="mt-4 text-sm font-light leading-[1.95] text-[#949089]">
-          無論是在極度安靜的音樂廳捕捉演奏家指尖的張力，或是在大學研究室與田野現場引導受訪者自然侃侃而談，我們都以同樣嚴謹的現場收音與光影控制，對待每一次委託。
-        </p>
-        <div class="mt-8 flex items-center gap-8 text-xs tracking-[0.16em]">
+        <div class="mt-8 flex items-center gap-8 text-base">
           <a href="/about" class="border-b border-[#bfa06a] pb-1 text-[#edeae4] hover:text-[#bfa06a] transition-colors">
-            認識製作團隊 →
+            認識團隊 →
           </a>
-          <a href="/equipment" class="border-b border-[#edeae4]/25 pb-1 text-[#949089] hover:text-[#edeae4] transition-colors">
-            檢視器材規格 →
+          <a href="/equipment" class="border-b border-[#edeae4]/30 pb-1 text-[#a39e95] hover:text-[#edeae4] transition-colors">
+            專業器材 →
           </a>
         </div>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-12 gap-4 sm:gap-6 items-end">
-        <figure class="col-span-7">
-          <div class="overflow-hidden border border-[#edeae4]/10 bg-[#121214]">
-            <img
-              src="/images/gallery/photo-01.jpg"
-              alt="音樂廳長笛獨奏背影實拍"
-              loading="lazy"
-              class="aspect-[4/3] w-full object-cover"
-            />
-          </div>
-          <figcaption class="mt-2 text-[10px] tracking-[0.18em] uppercase text-[#7d7972]">
-            FIG. 01 — RECITAL HALL STAGE PERSPECTIVE
-          </figcaption>
-        </figure>
-        <figure class="col-span-5">
-          <div class="overflow-hidden border border-[#edeae4]/10 bg-[#121214]">
-            <img
-              src="/images/gallery/photo-02.jpg"
-              alt="Steinway 鋼琴演奏家肖像攝影"
-              loading="lazy"
-              class="aspect-[3/4] w-full object-cover"
-            />
-          </div>
-          <figcaption class="mt-2 text-[10px] tracking-[0.18em] uppercase text-[#7d7972]">
-            FIG. 02 — MUSICIAN PORTRAIT
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 / Selected Institutions & Clients -->
-  <section class="border-t border-[#edeae4]/12 py-16 sm:py-20">
-    <div class="mx-auto max-w-[1360px] px-5 sm:px-10">
-      <div class="grid gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <p class="editorial-label">04 — SELECTED CLIENTS</p>
-          <h2 class="mt-2 font-editorial text-2xl text-[#edeae4]">歷年合作機構與單位</h2>
+      <div class="lg:col-span-7 grid grid-cols-12 gap-5 items-end">
+        <div class="col-span-7 overflow-hidden border border-[#edeae4]/10 bg-[#121214]">
+          <img
+            src="/images/gallery/photo-01.jpg"
+            alt="演藝廳長笛獨奏實拍"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
         </div>
-        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-4 border-t border-[#edeae4]/10 pt-6 lg:border-t-0 lg:pt-0">
-          {SELECTED_INSTITUTIONS.map((client) => (
-            <div class="text-sm font-light text-[#b5b0a8] border-b border-[#edeae4]/8 pb-3">
-              {client}
-            </div>
-          ))}
+        <div class="col-span-5 overflow-hidden border border-[#edeae4]/10 bg-[#121214]">
+          <img
+            src="/images/gallery/photo-02.jpg"
+            alt="鋼琴演奏家形象攝影"
+            loading="lazy"
+            class="aspect-[3/4] w-full object-cover"
+          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05 / Workflow -->
-  <section class="border-t border-[#edeae4]/12 bg-[#0c0c0e] py-20 sm:py-28">
-    <div class="mx-auto max-w-[1360px] px-5 sm:px-10">
-      <div class="pb-12">
-        <p class="editorial-label">05 — PRODUCTION WORKFLOW</p>
-        <h2 class="mt-2 font-editorial text-3xl sm:text-4xl text-[#edeae4]">委託製作流程</h2>
-      </div>
-
-      <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {PROCESS_STEPS.map((item) => (
-          <div class="border-t border-[#edeae4]/15 pt-5">
-            <div class="flex items-baseline justify-between">
-              <span class="font-editorial text-xl italic text-[#bfa06a]">{item.step}</span>
-              <span class="text-[10px] tracking-[0.2em] uppercase text-[#7d7972]">{item.en}</span>
-            </div>
-            <h3 class="mt-3 font-editorial text-xl text-[#edeae4]">{item.title}</h3>
-            <p class="mt-2 text-[13px] font-light leading-[1.85] text-[#949089]">{item.desc}</p>
+  <!-- 合作單位 -->
+  <section class="border-t border-[#edeae4]/12 py-20">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <h2 class="font-editorial text-3xl text-[#edeae4] mb-10">合作客戶與機構</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-5">
+        {SELECTED_INSTITUTIONS.map((client) => (
+          <div class="text-lg text-[#d6d2c9] border-b border-[#edeae4]/10 pb-3.5">
+            {client}
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 06 / Editorial Journal (SEO Blog) -->
-  {latestPosts.length > 0 && (
-    <section class="border-t border-[#edeae4]/12 py-20 sm:py-24">
-      <div class="mx-auto max-w-[1360px] px-5 sm:px-10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#edeae4]/12">
-          <div>
-            <p class="editorial-label">06 — JOURNAL &amp; FIELD NOTES</p>
-            <h2 class="mt-2 font-editorial text-3xl text-[#edeae4]">影像製作專欄</h2>
+  <!-- 合作流程 -->
+  <section class="border-t border-[#edeae4]/12 bg-[#0c0c0e] py-20 sm:py-24">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <h2 class="font-editorial text-3xl sm:text-4xl text-[#edeae4] pb-12">合作流程</h2>
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {PROCESS_STEPS.map((item) => (
+          <div class="border-t border-[#edeae4]/15 pt-5">
+            <span class="font-editorial text-xl text-[#bfa06a]">{item.step}</span>
+            <h3 class="mt-2 font-editorial text-2xl text-[#edeae4]">{item.title}</h3>
+            <p class="mt-2 text-base text-[#a39e95]">{item.desc}</p>
           </div>
-          <a href="/blog" class="text-xs tracking-[0.18em] uppercase text-[#949089] hover:text-[#edeae4]">
-            閱讀全部手記 →
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 專欄文章 -->
+  {latestPosts.length > 0 && (
+    <section class="border-t border-[#edeae4]/12 py-20">
+      <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+        <div class="flex items-end justify-between gap-4 pb-8 border-b border-[#edeae4]/12">
+          <h2 class="font-editorial text-3xl text-[#edeae4]">拍攝指南專欄</h2>
+          <a href="/blog" class="text-base text-[#a39e95] hover:text-[#edeae4]">
+            全部文章 →
           </a>
         </div>
 
@@ -310,24 +233,18 @@ const disciplines = [
           {latestPosts.map((post) => (
             <a
               href={`/blog/${post.id}`}
-              class="group grid gap-3 py-7 md:grid-cols-12 md:items-baseline transition-colors"
+              class="group grid gap-3 py-7 md:grid-cols-12 md:items-center"
             >
-              <div class="md:col-span-2 text-xs tracking-[0.16em] text-[#7d7972]">
-                {post.data.pubDate.toISOString().slice(0, 10)}
-              </div>
-              <div class="md:col-span-2 text-xs tracking-[0.14em] text-[#bfa06a]">
+              <div class="md:col-span-2 text-base text-[#bfa06a]">
                 {post.data.category}
               </div>
-              <div class="md:col-span-6">
-                <h3 class="font-editorial text-xl text-[#edeae4] group-hover:text-white transition-colors">
+              <div class="md:col-span-8">
+                <h3 class="font-editorial text-xl sm:text-2xl text-[#edeae4] group-hover:text-white transition-colors">
                   {post.data.title}
                 </h3>
-                <p class="mt-1.5 text-[13px] font-light leading-relaxed text-[#949089] line-clamp-2">
-                  {post.data.description}
-                </p>
               </div>
-              <div class="md:col-span-2 md:text-right text-xs tracking-[0.16em] text-[#949089] group-hover:text-[#edeae4]">
-                閱讀全文 →
+              <div class="md:col-span-2 md:text-right text-base text-[#a39e95] group-hover:text-[#edeae4]">
+                閱讀文章 →
               </div>
             </a>
           ))}
@@ -336,32 +253,31 @@ const disciplines = [
     </section>
   )}
 
-  <!-- Closing Commission Inquiry -->
-  <section class="border-t border-[#edeae4]/12 py-24 sm:py-32">
-    <div class="mx-auto max-w-[1360px] px-5 sm:px-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-8">
-        <p class="editorial-label">COMMISSION &amp; INQUIRY</p>
-        <h2 class="mt-3 font-editorial text-3xl sm:text-5xl leading-[1.25] text-[#edeae4]">
-          讓我們聽聽您的下一個計畫。
+  <!-- 底部洽詢 -->
+  <section class="border-t border-[#edeae4]/12 py-24">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div>
+        <h2 class="font-editorial text-3xl sm:text-5xl text-[#edeae4]">
+          有拍攝需求，歡迎與我們討論。
         </h2>
-        <p class="mt-4 max-w-xl text-sm font-light leading-[1.9] text-[#949089]">
-          歡迎告知預計拍攝日期、場地與作品用途，我們將於 24 小時內提供具體的拍攝配置建議與報價。
+        <p class="mt-3 text-lg text-[#a39e95]">
+          告知預計日期、地點與需求，我們將盡快提供建議與報價。
         </p>
       </div>
-      <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-4">
+      <div class="flex flex-wrap gap-4 shrink-0">
         <a
           href={SITE.lineUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-[#edeae4] px-7 py-3.5 text-xs tracking-[0.18em] text-[#09090a] font-medium hover:bg-white transition-colors"
+          class="bg-[#edeae4] px-8 py-4 text-base font-medium text-[#09090a] hover:bg-white transition-colors"
         >
-          LINE 官方帳號洽詢 ↗
+          LINE 立即洽詢
         </a>
         <a
           href="/contact"
-          class="border border-[#edeae4]/25 px-7 py-3.5 text-xs tracking-[0.18em] text-[#edeae4] hover:border-[#bfa06a] transition-colors"
+          class="border border-[#edeae4]/35 px-8 py-4 text-base text-[#edeae4] hover:border-[#bfa06a] transition-colors"
         >
-          線上詢價單
+          填寫詢價單
         </a>
       </div>
     </div>

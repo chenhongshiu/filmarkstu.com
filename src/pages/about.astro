@@ -1,40 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, TEAM_MEMBERS } from '../data/site';
+import { TEAM_MEMBERS } from '../data/site';
 ---
 
 <BaseLayout
-  title="關於山峰傳媒｜創辦人陳泓旭・學歷、獲獎與影像製作團隊"
-  description="認識山峰傳媒工作室（FILMARK STUDIO）與創辦人陳泓旭：國立嘉義大學音樂學系畢業、世新大學廣播電視電影學系碩士班，2024 臺中市水湳藝術拍拍走微影片首獎。常駐臺中與嘉義，承接全臺影像製作。"
+  title="關於山峰傳媒｜創辦人陳泓旭與製作團隊"
+  description="認識山峰傳媒工作室與創辦人陳泓旭：國立嘉義大學音樂學系畢業、世新大學廣播電視電影學系碩士班，2024 臺中市水湳藝術拍拍走微影片首獎。"
   canonicalPath="/about"
 >
-  <!-- Director's Statement -->
-  <section class="border-b border-[#edeae4]/12 pt-14 pb-20 sm:pt-20 sm:pb-28">
-    <div class="mx-auto max-w-[1360px] px-5 sm:px-10 grid gap-12 lg:grid-cols-12 lg:items-start">
+  <section class="border-b border-[#edeae4]/12 pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10 grid gap-12 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7">
-        <p class="editorial-label">STUDIO &amp; DIRECTOR</p>
-        <h1 class="mt-3 font-editorial text-4xl sm:text-5xl leading-[1.25] text-[#edeae4]">
-          從音樂廳到田野現場，<br />
-          誠實對待每一幀影像與聲音。
+        <h1 class="font-editorial text-4xl sm:text-5xl text-[#edeae4]">
+          關於山峰傳媒工作室
         </h1>
-        <p class="mt-8 text-sm sm:text-[15px] font-light leading-[2] text-[#b5b0a8]">
-          山峰傳媒工作室（FILMARK STUDIO）由導演兼攝影師陳泓旭創立。不同於一般快節奏的商業流水線製作，我們將古典音樂訓練中對「節奏、呼吸與動態細節」的敏銳度，帶入電影敘事與紀實攝影之中。
-        </p>
-        <p class="mt-4 text-sm sm:text-[15px] font-light leading-[2] text-[#b5b0a8]">
-          無論是大學研究計畫與公部門的嚴謹成果轉譯、企業品牌的深度人物專訪，或是獨奏家籌備經年的音樂會現場，我們都堅持由核心團隊親自執行前期溝通、現場控光收音與後期剪輯調色。
+        <p class="mt-6 text-lg leading-relaxed text-[#c4bfb6]">
+          由導演兼攝影師陳泓旭創立，結合古典音樂素養與影視製作專業，專注於大學研究計畫成果影片、企業形象、活動紀錄與音樂會攝錄音。
         </p>
 
-        <div class="mt-12 grid gap-8 sm:grid-cols-2 border-t border-[#edeae4]/12 pt-8">
+        <div class="mt-10 grid gap-8 sm:grid-cols-2 border-t border-[#edeae4]/12 pt-8">
           <div>
-            <p class="editorial-label">EDUCATION</p>
-            <ul class="mt-3 space-y-2 text-sm font-light text-[#cfcbc3]">
-              <li>世新大學 廣播電視電影學系 碩士班</li>
-              <li>國立嘉義大學 音樂學系 學士</li>
+            <h2 class="font-editorial text-2xl text-[#bfa06a]">學歷背景</h2>
+            <ul class="mt-3 space-y-2.5 text-lg text-[#dcd8d0]">
+              <li>世新大學 廣播電視電影學系碩士班</li>
+              <li>國立嘉義大學 音樂學系</li>
             </ul>
           </div>
           <div>
-            <p class="editorial-label">RECOGNITION</p>
-            <ul class="mt-3 space-y-2 text-sm font-light text-[#cfcbc3]">
+            <h2 class="font-editorial text-2xl text-[#bfa06a]">獲獎經歷</h2>
+            <ul class="mt-3 space-y-2.5 text-lg text-[#dcd8d0]">
               <li>2024 臺中市「水湳藝術拍拍走」微影片比賽 — 首獎</li>
               <li>2024 第四屆有事青年節「36 小時影像不停拍」— 入圍</li>
             </ul>
@@ -43,7 +37,7 @@ import { SITE, TEAM_MEMBERS } from '../data/site';
       </div>
 
       <div class="lg:col-span-5">
-        <figure class="border border-[#edeae4]/15 bg-[#f4f2ee] p-4 sm:p-6">
+        <div class="border border-[#edeae4]/15 bg-[#f4f2ee] p-4 sm:p-5">
           <div class="overflow-hidden bg-white">
             <img
               src="/images/about-2.jpg"
@@ -51,24 +45,16 @@ import { SITE, TEAM_MEMBERS } from '../data/site';
               class="aspect-[4/5] w-full object-cover object-top grayscale contrast-105"
             />
           </div>
-          <figcaption class="mt-3 flex items-baseline justify-between text-[11px] tracking-[0.16em] uppercase text-[#52504c]">
-            <span>FOUNDER — CHEN HONG-SHIU</span>
-            <span>DIRECTOR &amp; DP</span>
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Core Crew -->
-  <section class="mx-auto max-w-[1360px] px-5 py-20 sm:px-10 sm:py-28">
-    <div class="pb-12 border-b border-[#edeae4]/12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <div>
-        <p class="editorial-label">CORE CREW</p>
-        <h2 class="mt-2 font-editorial text-3xl sm:text-4xl text-[#edeae4]">核心製作團隊</h2>
-      </div>
-      <p class="text-xs tracking-[0.14em] text-[#949089]">導演・攝影・32-bit 現場收音・影視燈光</p>
-    </div>
+  <!-- 核心團隊 -->
+  <section class="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 sm:py-24">
+    <h2 class="font-editorial text-3xl sm:text-4xl text-[#edeae4] pb-10 border-b border-[#edeae4]/12">
+      製作團隊
+    </h2>
 
     <div class="grid gap-10 md:grid-cols-3 pt-12">
       {TEAM_MEMBERS.map((member) => (
@@ -82,12 +68,9 @@ import { SITE, TEAM_MEMBERS } from '../data/site';
             />
           </div>
           <div class="pt-5">
-            <div class="flex items-baseline justify-between">
-              <h3 class="font-editorial text-2xl text-[#edeae4]">{member.name}</h3>
-              <span class="font-editorial text-xs italic tracking-wider text-[#7d7972]">{member.enName}</span>
-            </div>
-            <p class="mt-1 text-xs tracking-[0.14em] text-[#bfa06a]">{member.role}</p>
-            <p class="mt-3 text-[13px] font-light leading-[1.85] text-[#949089]">{member.bio}</p>
+            <h3 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">{member.name}</h3>
+            <p class="mt-1.5 text-base text-[#bfa06a]">{member.role}</p>
+            <p class="mt-3 text-base leading-relaxed text-[#a39e95]">{member.bio}</p>
           </div>
         </article>
       ))}
