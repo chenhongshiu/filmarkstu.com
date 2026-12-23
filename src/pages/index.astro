@@ -89,22 +89,22 @@ const quickFinder = [
       <source src={SHOWREEL.videoMobile} type="video/mp4" />
     </video>
 
-    <!-- 僅於最底部保留輕柔過渡，讓上方與主體畫面維持原片明亮清透 -->
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#09090a]/90 via-[#09090a]/42 to-transparent" />
+    <!-- 僅於最底部保留輕柔過渡，讓主體畫面維持原片明亮清透 -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#09090a]/85 via-[#09090a]/30 to-transparent" />
 
-    <!-- 首屏主文案與行動按鈕 -->
-    <div class="relative z-10 mx-auto w-full max-w-[1340px] px-5 pb-12 pt-36 sm:px-10 sm:pb-16">
-      <div class="max-w-3xl">
-        <h1 class="font-editorial text-4xl leading-[1.26] text-white sm:text-6xl [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
-          用電影的光影，<br />
-          拍出您的專業與故事。
-        </h1>
+    <!-- 首屏：不放口號標語，只留品牌名、服務範圍與俐落行動按鈕 -->
+    <div class="relative z-10 mx-auto w-full max-w-[1340px] px-5 pb-10 pt-36 sm:px-10 sm:pb-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <h1 class="font-editorial text-3xl sm:text-5xl text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.6)]">
+            山峰傳媒工作室
+          </h1>
+          <p class="mt-2.5 text-lg text-[#f4f2ec] [text-shadow:0_1px_12px_rgba(0,0,0,0.7)]">
+            臺北・臺中・嘉義・全臺｜影片企劃製作・音樂會攝影錄影・平面攝影
+          </p>
+        </div>
 
-        <p class="mt-4 text-lg sm:text-xl text-[#f4f2ec] [text-shadow:0_1px_12px_rgba(0,0,0,0.65)]">
-          臺北・臺中・嘉義・全臺皆可製作｜影片企劃製作・音樂會攝影錄影・平面攝影
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
           <a href="#quick-finder" class="btn-primary">
             <span>依需求找方案</span>
             <svg class="btn-arrow h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
