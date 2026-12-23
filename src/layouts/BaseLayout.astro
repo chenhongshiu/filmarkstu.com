@@ -59,7 +59,10 @@ const professionalServiceLd: Record<string, unknown> = {
     '@type': 'Person',
     name: '陳泓旭',
     jobTitle: '創辦人・導演・攝影師',
-    alumniOf: { '@type': 'CollegeOrUniversity', name: '國立嘉義大學音樂學系' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: '國立嘉義大學音樂學系' },
+      { '@type': 'CollegeOrUniversity', name: '世新大學廣播電視電影學系研究所' },
+    ],
   },
   address: {
     '@type': 'PostalAddress',

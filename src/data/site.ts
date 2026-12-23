@@ -165,7 +165,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   },
   {
     id: 'iq87F95knHo',
-    title: '2025 人生創客大專青年營紀錄',
+    title: '慈濟大專青年營｜營隊活動紀錄',
     category: '公部門與公益紀錄',
     year: '2025',
     uploadDate: '2025-02-05',
@@ -216,8 +216,12 @@ export const PROCESS_STEPS = [
 
 export const EQUIPMENT_CATEGORIES = [
   {
-    category: '專業錄影機',
-    items: ['SONY FX5', 'SONY A7S III', 'SONY A7 IV'],
+    category: '電影攝影機與錄影機身',
+    items: [
+      'SONY FX5 電影攝影機（Netflix 認證電影機，支援 RAW 格式錄製，具高動態範圍與豐富後期調色空間）',
+      'SONY A7S III',
+      'SONY A7 IV',
+    ],
   },
   {
     category: 'SONY 原廠鏡頭群',
@@ -257,12 +261,6 @@ export const EQUIPMENT_CATEGORIES = [
 ];
 
 export const TEAM_MEMBERS = [
-  {
-    name: '陳泓旭',
-    role: '創辦人｜導演・攝影・剪輯',
-    image: '/images/founder.jpg',
-    bio: '山峰傳媒工作室創辦人，專職導演、攝影與剪輯。畢業於國立嘉義大學音樂學系，深耕大學計畫紀實、企業形象、音樂會攝錄與劇情短片製作；2024 年榮獲臺中市「水湳藝術拍拍走」微影片比賽首獎。',
-  },
   {
     name: '廖語芊',
     role: '攝影｜燈光',
