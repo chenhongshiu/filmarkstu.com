@@ -4,8 +4,8 @@ import { SITE } from '../data/site';
 ---
 
 <BaseLayout
-  title="聯絡我們與報價諮詢｜臺中・嘉義影片製作與音樂會錄影｜山峰傳媒"
-  description="大學研究計畫成果影片、企業形象宣傳、活動紀錄或音樂會攝錄音需求，歡迎透過 LINE 官方帳號（@326ifdrz）、電話或線上表單聯絡山峰傳媒工作室取得報價。"
+  title="聯絡我們與報價諮詢｜臺北・臺中・嘉義影片製作與音樂會攝影｜山峰傳媒"
+  description="大學研究計畫成果影片、企業形象宣傳、活動紀錄或音樂會攝影錄影需求，歡迎透過 LINE 官方帳號（@326ifdrz）、電話或線上表單聯絡山峰傳媒工作室。臺北、臺中、嘉義及全臺皆可拍攝。"
   canonicalPath="/contact"
 >
   <section class="mx-auto max-w-[1340px] px-5 py-16 sm:px-10 sm:py-24">
@@ -16,7 +16,7 @@ import { SITE } from '../data/site';
           聯絡與報價諮詢
         </h1>
         <p class="mt-5 text-lg leading-relaxed text-[#a39e95]">
-          直接加入 LINE 官方帳號回覆最快；亦可填寫右側需求單，我們將於 24 小時內與您聯繫。
+          團隊常駐臺北與臺中，臺北、臺中、嘉義及全臺皆可拍攝。直接加入 LINE 官方帳號回覆最快，亦可填寫右側表單與我們聯繫。
         </p>
 
         <div class="mt-8">
@@ -54,7 +54,7 @@ import { SITE } from '../data/site';
       <!-- 右側表單 -->
       <div class="lg:col-span-7 lg:pl-8">
         <form id="contact-form" class="space-y-8 border border-[#edeae4]/15 bg-[#0c0c0f] p-7 sm:p-10">
-          <h2 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">線上詢價需求單</h2>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">線上詢價單</h2>
 
           <div class="grid gap-8 sm:grid-cols-2">
             <div>
@@ -101,7 +101,7 @@ import { SITE } from '../data/site';
                 class="w-full border-b border-[#edeae4]/30 bg-[#0c0c0f] py-3 text-lg text-[#edeae4] focus:border-[#bfa06a] focus:outline-none"
               >
                 <option value="影片製作（研究計畫／企業形象／活動紀錄）">影片製作（研究計畫／企業形象／活動紀錄）</option>
-                <option value="音樂會攝影・錄影・錄音">音樂會攝影・錄影・錄音</option>
+                <option value="音樂會攝影・4K 錄影">音樂會攝影・4K 錄影</option>
                 <option value="商業與活動平面攝影">商業與活動平面攝影</option>
                 <option value="其他客製合作">其他客製合作</option>
               </select>
@@ -137,7 +137,7 @@ import { SITE } from '../data/site';
     const params = new URLSearchParams(window.location.search);
     const type = params.get('type');
     if (select && type) {
-      if (type === 'concert') select.value = '音樂會攝影・錄影・錄音';
+      if (type === 'concert') select.value = '音樂會攝影・4K 錄影';
       if (type === 'photo') select.value = '商業與活動平面攝影';
       if (type === 'video') select.value = '影片製作（研究計畫／企業形象／活動紀錄）';
     }

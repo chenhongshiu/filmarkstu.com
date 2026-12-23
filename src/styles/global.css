@@ -42,14 +42,11 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.024;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ==========================================================================
-   專業片廠級按鈕與互動元件系統（俐落直角、精準字距、滑順微動態）
-   ========================================================================== */
-
+/* 專業按鈕與互動系統 */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -90,7 +87,7 @@
   background-color: rgba(14, 14, 17, 0.55);
   backdrop-filter: blur(8px);
   color: #edeae4;
-  border: 1px solid rgba(237, 234, 228, 0.36);
+  border: 1px solid rgba(237, 234, 228, 0.38);
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -103,7 +100,7 @@
 
 .btn-outline:hover {
   border-color: #bfa06a;
-  background-color: rgba(191, 160, 106, 0.12);
+  background-color: rgba(191, 160, 106, 0.14);
   color: #ffffff;
 }
 
@@ -147,7 +144,7 @@
   align-items: center;
   gap: 0.5rem;
   padding-bottom: 0.3rem;
-  border-bottom: 1px solid rgba(237, 234, 228, 0.3);
+  border-bottom: 1px solid rgba(237, 234, 228, 0.32);
   color: #edeae4;
   font-size: 1rem;
   font-weight: 400;
@@ -165,18 +162,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  border: 1px solid rgba(237, 234, 228, 0.18);
+  padding: 0.625rem 1.35rem;
+  border: 1px solid rgba(237, 234, 228, 0.2);
   background-color: rgba(255, 255, 255, 0.02);
   color: #b5b0a6;
-  font-size: 0.95rem;
+  font-size: 1rem;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: all 0.22s ease;
 }
 
 .filter-tab:hover {
-  border-color: rgba(237, 234, 228, 0.45);
+  border-color: rgba(237, 234, 228, 0.48);
   color: #edeae4;
 }
 
@@ -184,102 +181,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
+  padding: 0.625rem 1.35rem;
   border: 1px solid #edeae4;
   background-color: #edeae4;
   color: #09090a;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   cursor: pointer;
-}
-
-/* Showreel 聲波動畫 */
-@keyframes soundPulse {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
-}
-
-.sound-bar {
-  width: 2px;
-  height: 14px;
-  background-color: #bfa06a;
-  transform-origin: bottom;
-}
-
-.is-unmuted .sound-bar:nth-child(1) { animation: soundPulse 0.8s ease-in-out infinite; }
-.is-unmuted .sound-bar:nth-child(2) { animation: soundPulse 0.6s ease-in-out 0.15s infinite; }
-.is-unmuted .sound-bar:nth-child(3) { animation: soundPulse 0.9s ease-in-out 0.3s infinite; }
-
-/* 專欄文章排版：大字好讀 */
-.article-prose {
-  color: #dcd8d0;
-  line-height: 2;
-  font-size: 1.125rem;
-}
-
-.article-prose h2 {
-  font-family: var(--font-serif);
-  color: var(--color-ivory);
-  font-size: 1.65rem;
-  font-weight: 500;
-  margin-top: 3rem;
-  margin-bottom: 1.1rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-rule);
-}
-
-.article-prose h3 {
-  font-family: var(--font-serif);
-  color: var(--color-ivory);
-  font-size: 1.3rem;
-  font-weight: 500;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-}
-
-.article-prose p {
-  margin-bottom: 1.5rem;
-}
-
-.article-prose a {
-  color: #edeae4;
-  border-bottom: 1px solid #bfa06a;
-  padding-bottom: 1px;
-  transition: color 0.2s ease;
-}
-
-.article-prose a:hover {
-  color: #bfa06a;
-}
-
-.article-prose ul, .article-prose ol {
-  margin-bottom: 1.6rem;
-  padding-left: 1.4rem;
-}
-
-.article-prose ul {
-  list-style-type: disc;
-}
-
-.article-prose ol {
-  list-style-type: decimal;
-}
-
-.article-prose li {
-  margin-bottom: 0.6rem;
-}
-
-.article-prose strong {
-  color: #ffffff;
-  font-weight: 500;
-}
-
-.article-prose blockquote {
-  border-left: 2px solid var(--color-brass);
-  padding: 0.5rem 0 0.5rem 1.4rem;
-  margin: 2rem 0;
-  color: #edeae4;
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
 }

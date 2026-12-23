@@ -6,48 +6,39 @@ import { SITE, VIDEO_PROJECTS, SELECTED_INSTITUTIONS, type VideoCategory } from 
 const categoryNames: ('全部' | VideoCategory)[] = [
   '全部',
   '大學與研究計畫',
-  '醫療與公部門紀錄',
-  '企業與地方文化',
-  '獲獎與劇情創作',
+  '公部門與公益紀錄',
+  '劇情短片創作',
 ];
-
-const categoriesWithCount = categoryNames.map((name) => ({
-  name,
-  count:
-    name === '全部'
-      ? VIDEO_PROJECTS.length
-      : VIDEO_PROJECTS.filter((p) => p.category === name).length,
-}));
 
 const videoFaqs = [
   {
-    q: '可以配合大學、醫院或政府機關的請購與報帳核銷流程嗎？',
-    a: '可以。我們有豐富的國立大學（如嘉義大學）、醫療院所與縣市政府局處合作經驗，可完整配合正式報價單、合約與驗收核銷單據。',
+    q: '可以配合大學、企業或政府機關的請購與核銷流程嗎？',
+    a: '可以。我們具備豐富的國立大學、公部門與企業專案經驗，可提供正式報價單、合約與驗收核銷所需文件。',
   },
   {
-    q: '受訪教授或公司主管擔心面對鏡頭忘詞、講話卡頓怎麼辦？',
-    a: '拍攝現場我們皆可架設專業鏡頭前「分光提詞器」與「客戶同步無線監看螢幕」，受訪者不需背稿即可直視鏡頭自然表達，承辦同仁也能在旁即時確認畫面。',
+    q: '拍攝人物訪談時，有協助受訪者更順暢表達的設備嗎？',
+    a: '我們備有鏡頭前專業提詞器與客戶同步無線監看螢幕，協助受訪者自然直視鏡頭完成訪談，現場承辦人員也可同步確認畫面。',
   },
   {
-    q: '服務地區只限臺中與嘉義嗎？外縣市可以拍攝嗎？',
-    a: '我們常駐臺中與嘉義，臺南、彰化、南投、臺北等全臺各縣市專案皆可出班拍攝，歡迎提早詢問檔期。',
+    q: '服務地區涵蓋哪些縣市？',
+    a: '團隊常駐臺北與臺中，臺北、臺中、嘉義及全臺各地專案皆可安排拍攝。',
   },
 ];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: '影片企劃與製作服務（研究計畫成果影片・企業形象片・活動紀錄）',
+  name: '影片企劃與製作服務（大學研究計畫成果影片・企業形象片・公部門紀錄）',
   provider: { '@id': `${SITE.url}/#organization` },
   areaServed: '臺灣',
   description:
-    '提供大學及研究計畫成果影片、USR 計畫紀錄、企業形象宣傳影片、人物專訪、醫療院所與公部門活動紀錄及微電影製作。',
+    '提供大學及研究計畫成果影片、企業形象宣傳影片、人物專訪、公部門與公益活動紀錄及劇情短片製作。',
 };
 
 const videoListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: '山峰傳媒工作室影像作品集',
+  name: '山峰傳媒工作室影片作品集',
   itemListElement: VIDEO_PROJECTS.slice(0, 10).map((v, idx) => ({
     '@type': 'ListItem',
     position: idx + 1,
@@ -78,8 +69,8 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="影片製作作品集｜大學研究計畫影片・企業形象・活動紀錄｜山峰傳媒"
-  description="瀏覽山峰傳媒工作室 24 部真實影片作品：涵蓋國立大學與 USR 研究計畫成果影片、醫療院所與公部門活動紀錄、企業形象宣傳與獲獎微電影。服務臺中、嘉義與全臺。"
+  title="影片作品｜大學研究計畫影片・公部門紀錄・劇情短片｜山峰傳媒"
+  description="瀏覽山峰傳媒工作室影片製作作品：大學與研究計畫成果影片、公部門與公益活動紀錄、劇情短片創作。常駐臺北與臺中，服務臺北、臺中、嘉義及全臺。"
   canonicalPath="/video"
   jsonLd={[serviceSchema, videoListSchema, faqSchema]}
 >
@@ -88,10 +79,10 @@ const faqSchema = {
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <h1 class="font-editorial text-4xl sm:text-5xl text-[#edeae4]">
-            影片製作作品集
+            影片作品
           </h1>
           <p class="mt-4 max-w-2xl text-lg text-[#a39e95]">
-            點選下方分類，快速篩選與您需求相近的實拍案例。
+            點選下方分類，瀏覽對應類型的實拍作品。
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
@@ -102,16 +93,15 @@ const faqSchema = {
         </div>
       </div>
 
-      <!-- 專業方框分類篩選鍵（含作品數量） -->
+      <!-- 分類篩選（簡潔不含數字） -->
       <div class="mt-10 flex flex-wrap gap-3" id="video-filters" role="tablist" aria-label="作品分類篩選">
-        {categoriesWithCount.map((cat, idx) => (
+        {categoryNames.map((cat, idx) => (
           <button
             type="button"
-            data-filter={cat.name}
+            data-filter={cat}
             class={`filter-btn ${idx === 0 ? 'filter-tab-active' : 'filter-tab'}`}
           >
-            <span>{cat.name}</span>
-            <span class="text-xs opacity-70">({cat.count})</span>
+            {cat}
           </button>
         ))}
       </div>
@@ -128,7 +118,7 @@ const faqSchema = {
     <!-- 合作單位 -->
     <div class="mt-24 border-t border-[#edeae4]/12 pt-16">
       <h2 class="font-editorial text-3xl text-[#edeae4] mb-8">合作客戶與機構</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-5">
         {SELECTED_INSTITUTIONS.map((name) => (
           <div class="border-b border-[#edeae4]/10 pb-3.5 text-lg text-[#d6d2c9]">
             {name}
@@ -138,12 +128,11 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 影片委託常見問題 -->
+  <!-- 常見問題 -->
   <section class="border-t border-[#edeae4]/12 bg-[#0c0c0f] py-20">
     <div class="mx-auto max-w-[1340px] px-5 sm:px-10 grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h2 class="font-editorial text-3xl text-[#edeae4]">影片委託常見問題</h2>
-        <p class="mt-3 text-base text-[#a39e95]">還有其他疑問？歡迎直接透過 LINE 與導演討論。</p>
+        <h2 class="font-editorial text-3xl text-[#edeae4]">常見問題</h2>
         <div class="mt-6">
           <a
             href={SITE.lineUrl}
