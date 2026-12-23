@@ -11,7 +11,7 @@ export const SITE = {
   instagramUrl: 'https://www.instagram.com/filmarkstu/',
   youtubeUrl: 'https://www.youtube.com/channel/UCLRBnemTMJPblmiH4HGPYcA',
   address: '407 臺中市西屯區福中里中工二路 190 號 13 樓',
-  taxId: '', // 提供統一編號後將顯示於頁尾並寫入結構化資料
+  taxId: '95322311',
   ogImage: '/images/showreel-poster.jpg',
   description:
     '山峰傳媒工作室常駐臺北與臺中，服務臺北、臺中、嘉義及全臺各地。提供大學研究計畫與企業形象影片製作、公部門活動紀錄、音樂會攝影錄影與平面攝影。',
@@ -217,7 +217,7 @@ export const PROCESS_STEPS = [
 export const EQUIPMENT_CATEGORIES = [
   {
     category: '專業錄影機',
-    items: ['FX5', 'SONY A7S III', 'SONY A7 IV'],
+    items: ['SONY FX5', 'SONY A7S III', 'SONY A7 IV'],
   },
   {
     category: 'SONY 原廠鏡頭群',
