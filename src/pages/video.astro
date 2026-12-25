@@ -4,7 +4,6 @@ import YouTubeCard from '../components/YouTubeCard.astro';
 import { SITE, VIDEO_PROJECTS, SELECTED_INSTITUTIONS, type VideoCategory } from '../data/site';
 
 const featuredVideos = VIDEO_PROJECTS.filter((v) => v.featured);
-const archiveVideos = VIDEO_PROJECTS.filter((v) => !v.featured);
 
 const categoryNames: ('全部' | VideoCategory)[] = [
   '全部',
@@ -162,16 +161,16 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 最下方：歷年完整專案作品庫（含分類篩選） -->
+  <!-- 最下方：全部影片作品集（含首頁精選作品與分類篩選） -->
   <section id="archive" class="border-t border-white/10 bg-[#0d0d10] py-20 sm:py-24">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
         <div>
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7]">
-            歷年專案作品
+            全部影片作品
           </h2>
           <p class="mt-2 text-base text-[#86868b]">
-            點選分類瀏覽更多大學課程計畫、公部門與公益活動紀錄及短片作品。
+            點選分類瀏覽完整大學研究計畫、公部門與公益紀錄及劇情短片作品。
           </p>
         </div>
 
@@ -190,7 +189,7 @@ const faqSchema = {
       </div>
 
       <div class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" id="video-grid">
-        {archiveVideos.map((project) => (
+        {VIDEO_PROJECTS.map((project) => (
           <YouTubeCard project={project} compact />
         ))}
       </div>
