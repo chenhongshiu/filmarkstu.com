@@ -231,12 +231,12 @@ export const SELECTED_INSTITUTIONS = [
 ];
 
 export const PROCESS_STEPS = [
-  { step: '01', title: '需求討論與報價', desc: '了解拍攝目的、日期與預算，提供清楚報價。' },
-  { step: '02', title: '簽約與拍攝規劃', desc: '確認腳本方向、拍攝時程與交付規格。' },
-  { step: '03', title: '現場專業拍攝', desc: '多機 4K 攝錄、現場燈光、提詞器與即時無線監看。' },
+  { step: '01', title: '需求討論與報價', desc: '確認拍攝主題、日期、地點與預算，提供正式報價。' },
+  { step: '02', title: '企劃與拍攝規劃', desc: '確認腳本方向、拍攝時程與交付規格。' },
+  { step: '03', title: '現場多機拍攝', desc: '依專案編制執行 4K 攝錄、平面拍攝與現場燈光。' },
   { step: '04', title: '初剪線上審片', desc: '提供雲端審片連結，方便團隊檢視討論。' },
-  { step: '05', title: '細部修改調色', desc: '依回饋精修字幕、節奏、色彩與聲音平衡。' },
-  { step: '06', title: '成品交付與核銷', desc: '交付高畫質成片，配合學校、公部門與企業核銷流程。' },
+  { step: '05', title: '細部修改調色', desc: '依回饋精修剪輯節奏、字幕、色彩與聲音平衡。' },
+  { step: '06', title: '成品高畫質交付', desc: '雲端交付完整高畫質成片，完成專案結案。' },
 ];
 
 export const EQUIPMENT_CATEGORIES = [

@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 
 const photos = [
-  { src: '/images/gallery/photo-05.jpg', alt: '大提琴獨奏音樂會舞台紀實' },
-  { src: '/images/gallery/photo-08.jpg', alt: '音樂會現場演出平面攝影' },
-  { src: '/images/gallery/photo-02.jpg', alt: 'Steinway 鋼琴演奏家形象照' },
   { src: '/images/gallery/photo-06.jpg', alt: '鋼琴獨奏舞台平面攝影' },
   { src: '/images/gallery/photo-01.jpg', alt: '演藝廳長笛獨奏舞台攝影' },
+  { src: '/images/gallery/photo-02.jpg', alt: 'Steinway 鋼琴演奏家形象照' },
+  { src: '/images/gallery/photo-08.jpg', alt: '音樂會現場演出平面攝影' },
+  { src: '/images/gallery/photo-05.jpg', alt: '大提琴獨奏音樂會舞台紀實' },
   { src: '/images/gallery/photo-07.jpg', alt: '長笛演奏特寫攝影' },
   { src: '/images/gallery/photo-04.jpg', alt: '演藝廳小提琴獨奏全景攝影' },
   { src: '/images/gallery/photo-10.jpg', alt: '鋼琴獨奏側光攝影' },
@@ -22,13 +22,13 @@ const photos = [
   title="平面攝影作品｜活動紀錄・企業與演奏家形象照｜山峰傳媒工作室"
   description="山峰傳媒工作室提供商業活動攝影、研討會紀錄、企業與演奏家個人形象照及音樂會藝文演出平面攝影。服務臺北、臺中、嘉義及全臺。"
   canonicalPath="/photography"
-  ogImage="/images/gallery/photo-05.jpg"
+  ogImage="/images/gallery/photo-06.jpg"
 >
-  <section class="border-b border-[#1d1d1f]/10 bg-white pt-14 pb-12 sm:pt-20 sm:pb-14">
+  <section class="border-b border-white/10 bg-black pt-14 pb-12 sm:pt-20 sm:pb-14">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div>
-        <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1d1d1f]">平面攝影作品</h1>
-        <p class="mt-3.5 text-base sm:text-lg text-[#515154]">
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">平面攝影作品</h1>
+        <p class="mt-3.5 text-base sm:text-lg text-[#86868b]">
           活動與研討會紀實・個人與企業形象照・音樂會與藝文演出拍攝
         </p>
       </div>
@@ -41,18 +41,18 @@ const photos = [
     </div>
   </section>
 
-  <!-- 大圖展示畫廊 -->
-  <section class="bg-[#f5f5f7] py-14 sm:py-20">
+  <!-- 完整原比例大圖展示畫廊 -->
+  <section class="bg-[#0d0d10] py-14 sm:py-20">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
       <div class="columns-1 gap-6 sm:columns-2 lg:columns-3 space-y-6">
         {photos.map((photo) => (
-          <figure class="break-inside-avoid overflow-hidden border border-[#1d1d1f]/10 bg-white group">
+          <figure class="break-inside-avoid overflow-hidden border border-white/10 bg-black group">
             <img
               src={photo.src}
               alt={photo.alt}
               loading="lazy"
               decoding="async"
-              class="gallery-img w-full cursor-zoom-in object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              class="gallery-img w-full h-auto cursor-zoom-in block transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           </figure>
         ))}
@@ -61,11 +61,11 @@ const photos = [
   </section>
 
   <!-- 底部行動呼籲 -->
-  <section class="border-t border-[#1d1d1f]/10 bg-white py-16 sm:py-20">
+  <section class="border-t border-white/10 bg-black py-16 sm:py-20">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">洽詢平面攝影檔期與報價</h2>
-        <p class="mt-1.5 text-base text-[#6e6e73]">依拍攝時數、地點與用途提供客製報價。</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-white">洽詢平面攝影檔期與報價</h2>
+        <p class="mt-1.5 text-base text-[#86868b]">依拍攝時數、地點與用途提供客製報價。</p>
       </div>
       <div class="flex flex-wrap gap-3.5">
         <a
@@ -84,8 +84,8 @@ const photos = [
     </div>
   </section>
 
-  <!-- 藝廊放大預覽 -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-white/95 backdrop-blur-xl p-6">
+  <!-- 放大預覽 -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-xl p-6">
     <button
       id="lightbox-close"
       type="button"
@@ -94,7 +94,7 @@ const photos = [
     >
       關閉 ✕
     </button>
-    <img id="lightbox-img" src="" alt="" class="max-h-[88vh] max-w-[92vw] object-contain shadow-[0_24px_64px_rgba(0,0,0,0.18)]" />
+    <img id="lightbox-img" src="" alt="" class="max-h-[88vh] max-w-[92vw] object-contain" />
   </div>
 
   <script>

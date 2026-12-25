@@ -15,12 +15,12 @@ const categoryNames: ('全部' | VideoCategory)[] = [
 
 const videoFaqs = [
   {
-    q: '可以配合大學、企業或政府機關的請購與核銷流程嗎？',
-    a: '可以。我們具備豐富的國立大學、公部門與企業專案經驗，可提供正式報價單、合約與驗收核銷所需文件。',
+    q: '可以承接哪些類型的影片拍攝專案？',
+    a: '提供大學與研究計畫成果影片、企業形象宣傳、公部門與公益活動紀錄，以及劇情短片製作與後期調色。',
   },
   {
-    q: '拍攝人物訪談時，有協助受訪者更順暢表達的設備嗎？',
-    a: '我們備有鏡頭前專業提詞器與客戶同步無線監看螢幕，協助受訪者自然直視鏡頭完成訪談，現場承辦人員也可同步確認畫面。',
+    q: '拍攝完成後如何審片與交付成品？',
+    a: '初剪完成後會提供雲端審片連結讓您檢視與回饋，調整定稿後交付完整高畫質成片檔案。',
   },
   {
     q: '服務地區涵蓋哪些縣市？',
@@ -78,14 +78,14 @@ const faqSchema = {
   jsonLd={[serviceSchema, videoListSchema, faqSchema]}
 >
   <!-- 頁首 -->
-  <section class="border-b border-[#1d1d1f]/10 bg-white pt-14 pb-12 sm:pt-20 sm:pb-14">
+  <section class="border-b border-white/10 bg-black pt-14 pb-12 sm:pt-20 sm:pb-14">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
-          <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1d1d1f]">
+          <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
             影片作品
           </h1>
-          <p class="mt-3.5 max-w-2xl text-base sm:text-lg text-[#515154]">
+          <p class="mt-3.5 max-w-2xl text-base sm:text-lg text-[#86868b]">
             涵蓋大學與研究計畫成果影片、企業與公部門紀錄及劇情短片創作。
           </p>
         </div>
@@ -100,10 +100,10 @@ const faqSchema = {
   </section>
 
   <!-- 頂部：精選代表作品 -->
-  <section class="bg-white py-16 sm:py-24">
+  <section class="bg-black py-16 sm:py-24">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
-      <div class="pb-10 border-b border-[#1d1d1f]/10">
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+      <div class="pb-10 border-b border-white/10">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7]">
           精選代表作品
         </h2>
       </div>
@@ -116,14 +116,14 @@ const faqSchema = {
   </section>
 
   <!-- 合作單位 -->
-  <section class="border-t border-[#1d1d1f]/8 bg-[#f5f5f7] py-16 sm:py-20">
+  <section class="border-t border-white/10 bg-[#0d0d10] py-16 sm:py-20">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
-      <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f] mb-8">
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7] mb-8">
         合作客戶與機構
       </h2>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-5">
         {SELECTED_INSTITUTIONS.map((name) => (
-          <div class="border-b border-[#1d1d1f]/12 pb-3.5 text-base sm:text-lg font-medium text-[#1d1d1f]">
+          <div class="border-b border-white/10 pb-3.5 text-base sm:text-lg font-medium text-[#e5e5ea]">
             {name}
           </div>
         ))}
@@ -132,10 +132,10 @@ const faqSchema = {
   </section>
 
   <!-- 常見問題 -->
-  <section class="border-t border-[#1d1d1f]/10 bg-white py-20">
+  <section class="border-t border-white/10 bg-black py-20">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10 grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">常見問題</h2>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7]">常見問題</h2>
         <div class="mt-6">
           <a
             href={SITE.lineUrl}
@@ -148,14 +148,14 @@ const faqSchema = {
           </a>
         </div>
       </div>
-      <div class="lg:col-span-8 divide-y divide-[#1d1d1f]/10 border-t border-[#1d1d1f]/10">
+      <div class="lg:col-span-8 divide-y divide-white/10 border-t border-white/10">
         {videoFaqs.map((item) => (
           <details class="py-6 group" open>
-            <summary class="cursor-pointer list-none text-lg sm:text-xl font-semibold text-[#1d1d1f] flex items-center justify-between gap-4">
+            <summary class="cursor-pointer list-none text-lg sm:text-xl font-semibold text-[#f5f5f7] flex items-center justify-between gap-4">
               <span>{item.q}</span>
-              <span class="text-lg text-[#6e6e73] group-open:rotate-45 transition-transform">+</span>
+              <span class="text-lg text-[#86868b] group-open:rotate-45 transition-transform">+</span>
             </summary>
-            <p class="mt-3 text-base sm:text-lg leading-relaxed text-[#515154]">{item.a}</p>
+            <p class="mt-3 text-base sm:text-lg leading-relaxed text-[#a1a1a6]">{item.a}</p>
           </details>
         ))}
       </div>
@@ -163,14 +163,14 @@ const faqSchema = {
   </section>
 
   <!-- 最下方：歷年完整專案作品庫（含分類篩選） -->
-  <section id="archive" class="border-t border-[#1d1d1f]/10 bg-[#f5f5f7] py-20 sm:py-24">
+  <section id="archive" class="border-t border-white/10 bg-[#0d0d10] py-20 sm:py-24">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#1d1d1f]/10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7]">
             歷年專案作品
           </h2>
-          <p class="mt-2 text-base text-[#6e6e73]">
+          <p class="mt-2 text-base text-[#86868b]">
             點選分類瀏覽更多大學課程計畫、公部門與公益活動紀錄及短片作品。
           </p>
         </div>

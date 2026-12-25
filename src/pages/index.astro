@@ -24,15 +24,16 @@ const showreelSchema = {
   },
 };
 
-const quickFinder = [
+const services = [
   {
     num: '01',
-    tag: '大學計畫・企業・公部門',
-    title: '影片企劃與活動紀錄',
+    tag: '大學計畫・企業・公部門・短片',
+    title: '影片製作',
     points: [
-      '大學研究計畫成果影片、企業形象、公部門與公益紀錄',
-      '現場配置提詞器與客戶同步無線監看螢幕',
-      '熟悉大學與公部門合約及核銷流程',
+      '大學研究計畫與成果影片',
+      '企業形象與品牌宣傳影片',
+      '公部門、公益與研討會活動紀錄',
+      '劇情短片企劃、拍攝與後期調色',
     ],
     cta: '影片作品',
     href: '/video',
@@ -40,12 +41,13 @@ const quickFinder = [
   },
   {
     num: '02',
-    tag: '獨奏會・畢業音樂會・樂團',
+    tag: '獨奏會・畢業音樂會・室內樂',
     title: '音樂會攝影・4K 錄影',
     points: [
-      '創辦人具音樂學系背景，熟悉彩排與舞台節奏',
-      '全程靜音快門，完整留存演出畫面與現場聲音',
-      '平面攝影 NT$5,000 起・錄影 NT$5,000 起',
+      '彩排與演出全程靜音平面攝影（NT$5,000 起）',
+      '多機 4K 高畫質錄影與現場收音（NT$5,000 起）',
+      '拍照與錄影合購享專案優惠',
+      '演奏家海報與節目單個人形象照',
     ],
     cta: '音樂會方案與報價',
     href: '/concert',
@@ -53,35 +55,17 @@ const quickFinder = [
   },
   {
     num: '03',
-    tag: '活動紀錄・形象照・藝文演出',
-    title: '商業與活動平面攝影',
+    tag: '活動紀實・形象照・藝文演出',
+    title: '平面攝影',
     points: [
-      '演奏家形象照、企業主管與團隊肖像',
-      '研討會、活動與藝文演出全程平面紀錄',
-      '專業燈光拍攝與精選逐張調色交付',
+      '商業活動、研討會與論壇紀實',
+      '演奏家與企業人物形象肖像',
+      '音樂會與藝文舞台演出拍攝',
+      '全片精選逐張調色交付',
     ],
     cta: '平面攝影作品',
     href: '/photography',
     primary: false,
-  },
-];
-
-const studioHighlights = [
-  {
-    title: '電影機製作規格',
-    desc: '配備 SONY FX5（Netflix 認證電影機），支援 RAW 格式錄製與寬廣調色動態範圍。',
-  },
-  {
-    title: '訪談與即時監看',
-    desc: '配置鏡頭前專業提詞器與無線監看螢幕，協助受訪者自然表達並讓現場同步確認畫面。',
-  },
-  {
-    title: '音樂廳靜音紀實',
-    desc: '結合音樂學專業與全片幅靜音電子快門，準確掌握彩排與正式演出每一處關鍵瞬間。',
-  },
-  {
-    title: '完整專案與核銷配合',
-    desc: '長期合作大學研究計畫、公部門與企業單位，提供清楚報價單、合約與驗收交付。',
   },
 ];
 ---
@@ -93,23 +77,39 @@ const studioHighlights = [
   preloadPoster={SHOWREEL.poster}
   jsonLd={showreelSchema}
 >
-  <!-- 第一屏：潔白建築感開場與 100% 明亮原色自動播放 Showreel -->
-  <section class="bg-white pt-10 pb-14 sm:pt-14 sm:pb-20">
-    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
-      <!-- 品牌識別與主導覽行動列 -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10">
+  <!-- 第一屏：滿版流暢自動播放 Showreel（原片明亮清透、無跳秒卡頓、不重複寫工作室名稱） -->
+  <section class="relative h-[74vh] lg:h-[84vh] min-h-[520px] max-h-[860px] w-full flex items-end overflow-hidden border-b border-white/10 bg-black">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster={SHOWREEL.poster}
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    >
+      <source media="(min-width: 768px)" src={SHOWREEL.videoDesktop} type="video/mp4" />
+      <source src={SHOWREEL.videoMobile} type="video/mp4" />
+    </video>
+
+    <!-- 僅於最底部留輕柔暗漸層讓底部文字清晰，主畫面維持原片 100% 亮度 -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+
+    <!-- 首屏直接呈現我們提供的核心服務與服務地區（導覽列已有工作室名稱，此處不再重複） -->
+    <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-10 pt-36 sm:px-10 sm:pb-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] leading-[1.12] text-[#1d1d1f]">
-            山峰傳媒工作室
+          <h1 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.18] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.65)]">
+            影片製作・音樂會攝影錄影・平面攝影
           </h1>
-          <p class="mt-3 text-base sm:text-lg text-[#515154]">
-            臺北・臺中・嘉義・全臺｜影片企劃製作・音樂會攝影錄影・平面攝影
+          <p class="mt-3 text-base sm:text-lg text-[#f5f5f7] [text-shadow:0_1px_12px_rgba(0,0,0,0.75)]">
+            大學研究計畫・企業形象・活動紀實・獨奏會拍攝｜臺北・臺中・嘉義・全臺
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a href="#quick-finder" class="btn-primary">
-            <span>依需求找方案</span>
+        <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+          <a href="#services" class="btn-primary">
+            <span>服務項目</span>
             <svg class="btn-arrow h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="square" d="M12 5v14m5-5-5 5-5-5" />
             </svg>
@@ -118,7 +118,7 @@ const studioHighlights = [
             href={SITE.lineUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-outline"
+            class="btn-outline !bg-black/45"
           >
             <span>LINE 諮詢報價</span>
             <svg class="btn-arrow h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -127,115 +127,44 @@ const studioHighlights = [
           </a>
         </div>
       </div>
-
-      <!-- 無遮罩明亮原色 Showreel 寬銀幕畫框（無聲循環、純淨不加控制列；首幀自海景與山峰空拍片段開場） -->
-      <div class="relative aspect-[16/9] max-h-[70vh] w-full overflow-hidden border border-[#1d1d1f]/10 bg-[#f5f5f7]">
-        <img
-          src={SHOWREEL.poster}
-          alt="山峰傳媒工作室年度短片作品集錦封面"
-          width="1600"
-          height="900"
-          class="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <video
-          id="hero-showreel"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster={SHOWREEL.poster}
-          class="relative z-10 h-full w-full object-cover object-center opacity-0 transition-opacity duration-500"
-        >
-          <source media="(min-width: 768px)" src={SHOWREEL.videoDesktop} type="video/mp4" />
-          <source src={SHOWREEL.videoMobile} type="video/mp4" />
-        </video>
-      </div>
-
-      <script is:inline>
-        (() => {
-          const v = document.getElementById('hero-showreel');
-          if (!v) return;
-          let initialized = false;
-          const reveal = () => {
-            v.classList.remove('opacity-0');
-          };
-          const seekOpening = () => {
-            if (initialized) return;
-            initialized = true;
-            try {
-              if (v.duration && v.duration > 14) {
-                v.currentTime = 13.3;
-              } else {
-                reveal();
-              }
-            } catch {
-              reveal();
-            }
-          };
-          v.addEventListener('seeked', reveal, { once: true });
-          if (v.readyState >= 1) {
-            seekOpening();
-          } else {
-            v.addEventListener('loadedmetadata', seekOpening, { once: true });
-          }
-          setTimeout(reveal, 1200);
-        })();
-      </script>
-
-      <!-- 精品規格摘要列 -->
-      <div class="mt-8 grid gap-6 border-t border-[#1d1d1f]/10 pt-7 sm:grid-cols-3">
-        <div>
-          <div class="text-xs font-medium tracking-[0.04em] text-[#6e6e73]">電影級攝影機</div>
-          <p class="mt-1 text-base font-medium text-[#1d1d1f]">SONY FX5（Netflix 認證・支援 RAW）</p>
-        </div>
-        <div>
-          <div class="text-xs font-medium tracking-[0.04em] text-[#6e6e73]">音樂與影視雙專業</div>
-          <p class="mt-1 text-base font-medium text-[#1d1d1f]">國立嘉義大學音樂學系・世新大學廣電所</p>
-        </div>
-        <div>
-          <div class="text-xs font-medium tracking-[0.04em] text-[#6e6e73]">全臺製作支援</div>
-          <p class="mt-1 text-base font-medium text-[#1d1d1f]">常駐臺北與臺中・服務嘉義與全臺各地</p>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 第二屏：首訪客群快速分流 -->
-  <section id="quick-finder" class="border-y border-[#1d1d1f]/8 bg-[#f5f5f7] py-20 sm:py-28">
+  <!-- 第二屏：我們提供的服務（直接明瞭、無多餘廢話） -->
+  <section id="services" class="border-b border-white/10 bg-[#0d0d10] py-20 sm:py-28">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
       <div class="mb-12 sm:mb-14">
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#1d1d1f]">
-          您需要哪一種拍攝服務？
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
+          服務項目
         </h2>
-        <p class="mt-2.5 text-base sm:text-lg text-[#6e6e73]">
-          依您的需求選擇對應項目，快速查看作品與方案。
+        <p class="mt-2.5 text-base sm:text-lg text-[#86868b]">
+          從影片企劃拍攝、音樂會靜音攝影錄影到商業平面攝影，直接依需求選擇對應服務。
         </p>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-3">
-        {quickFinder.map((item) => (
+        {services.map((item) => (
           <div
-            class={`flex flex-col justify-between bg-white p-8 sm:p-9 transition-all duration-300 ${
+            class={`flex flex-col justify-between p-8 sm:p-9 transition-all duration-300 ${
               item.primary
-                ? 'border border-[#1d1d1f] shadow-[0_24px_48px_-30px_rgba(29,29,31,0.22)]'
-                : 'border border-[#1d1d1f]/10 hover:border-[#1d1d1f]/30 hover:shadow-[0_20px_44px_-28px_rgba(29,29,31,0.14)]'
+                ? 'border border-white/45 bg-[#141418]'
+                : 'border border-white/10 bg-black hover:border-white/28'
             }`}
           >
             <div>
-              <div class="flex items-center justify-between border-b border-[#1d1d1f]/10 pb-4">
-                <span class="text-sm font-semibold tracking-[0.04em] text-[#1d1d1f]">{item.num}</span>
-                <span class="text-xs font-medium text-[#6e6e73]">{item.tag}</span>
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="text-sm font-semibold tracking-[0.04em] text-[#f5f5f7]">{item.num}</span>
+                <span class="text-xs font-medium text-[#86868b]">{item.tag}</span>
               </div>
 
-              <h3 class="mt-6 text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+              <h3 class="mt-6 text-2xl font-semibold tracking-[-0.02em] text-white">
                 {item.title}
               </h3>
 
-              <ul class="mt-5 space-y-3 text-[0.9375rem] leading-relaxed text-[#424245]">
+              <ul class="mt-5 space-y-3 text-[0.9375rem] leading-relaxed text-[#c7c7cc]">
                 {item.points.map((pt) => (
                   <li class="flex items-start gap-2.5">
-                    <span class="mt-2.5 h-1 w-1 shrink-0 bg-[#1d1d1f]" aria-hidden="true"></span>
+                    <span class="mt-2.5 h-1 w-1 shrink-0 bg-white/70" aria-hidden="true"></span>
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -259,16 +188,16 @@ const studioHighlights = [
     </div>
   </section>
 
-  <!-- 第三屏：精選影片作品（僅陳列最具視覺代表性的精選作） -->
-  <section class="bg-white py-20 sm:py-28">
+  <!-- 第三屏：精選影片作品（僅放 4 部最具代表性的高畫質作品） -->
+  <section class="bg-black py-20 sm:py-28">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
-      <div class="flex flex-wrap items-end justify-between gap-4 pb-10 border-b border-[#1d1d1f]/10">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-10 border-b border-white/10">
         <div>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#1d1d1f]">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
             精選影片作品
           </h2>
-          <p class="mt-2 text-base text-[#6e6e73]">
-            精選獲獎短片與大型大學研討會、永續校園實拍代表作。
+          <p class="mt-2 text-base text-[#86868b]">
+            獲獎短片、大學永續校園形象與大型國際研討會實拍代表作。
           </p>
         </div>
         <a href="/video" class="btn-outline">
@@ -287,16 +216,16 @@ const studioHighlights = [
     </div>
   </section>
 
-  <!-- 第四屏：音樂會與平面攝影精選畫廊 -->
-  <section class="border-y border-[#1d1d1f]/8 bg-[#f5f5f7] py-20 sm:py-28">
+  <!-- 第四屏：平面攝影精選（100% 依各照片原始長寬比呈現，絕不誤裁構圖） -->
+  <section class="border-y border-white/10 bg-[#0d0d10] py-20 sm:py-28">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
-      <div class="flex flex-wrap items-end justify-between gap-4 pb-10 border-b border-[#1d1d1f]/10">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-10 border-b border-white/10">
         <div>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#1d1d1f]">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
             平面攝影精選
           </h2>
-          <p class="mt-2 text-base text-[#6e6e73]">
-            音樂會舞台紀實、演奏家形象肖像與藝文活動實拍。
+          <p class="mt-2 text-base text-[#86868b]">
+            音樂會舞台紀實、演奏家形象肖像與藝文演出實拍。
           </p>
         </div>
         <a href="/photography" class="btn-outline">
@@ -307,59 +236,61 @@ const studioHighlights = [
         </a>
       </div>
 
-      <div class="mt-12 space-y-5">
-        <div class="grid gap-5 md:grid-cols-12">
-          <a href="/photography" class="group md:col-span-7 overflow-hidden border border-[#1d1d1f]/10 bg-white block">
+      <div class="mt-12 space-y-6">
+        <!-- 上排：2 張 3:2 橫幅原比例呈現（零裁切） -->
+        <div class="grid gap-6 md:grid-cols-2">
+          <a href="/photography" class="group overflow-hidden border border-white/10 bg-black block">
             <img
-              src="/images/concert-2.jpg"
-              alt="Steinway 鋼琴音樂會舞台實拍"
-              width="1280"
-              height="800"
+              src="/images/gallery/photo-01.jpg"
+              alt="音樂廳長笛獨奏演出紀錄"
+              width="1600"
+              height="1066"
               loading="lazy"
-              class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              class="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           </a>
-          <a href="/photography" class="group md:col-span-5 overflow-hidden border border-[#1d1d1f]/10 bg-white block">
+          <a href="/photography" class="group overflow-hidden border border-white/10 bg-black block">
             <img
-              src="/images/gallery/photo-05.jpg"
-              alt="演藝廳大提琴獨奏平面攝影"
-              width="900"
-              height="1000"
+              src="/images/gallery/photo-08.jpg"
+              alt="鋼琴獨奏會舞台現場攝影"
+              width="1600"
+              height="1066"
               loading="lazy"
-              class="aspect-[16/10] md:aspect-auto md:h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              class="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           </a>
         </div>
 
-        <div class="grid gap-5 md:grid-cols-3">
-          <a href="/photography" class="group overflow-hidden border border-[#1d1d1f]/10 bg-white block">
+        <!-- 下排：3 張 2:3 直幅原比例呈現（完整保留鋼琴、大提琴與構圖，零裁切） -->
+        <div class="grid gap-6 sm:grid-cols-3">
+          <a href="/photography" class="group overflow-hidden border border-white/10 bg-black block">
             <img
               src="/images/gallery/photo-02.jpg"
               alt="Steinway 鋼琴演奏家個人形象肖像"
-              width="800"
-              height="600"
+              width="1019"
+              height="1600"
               loading="lazy"
-              class="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              class="aspect-[2/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           </a>
-          <a href="/photography" class="group overflow-hidden border border-[#1d1d1f]/10 bg-white block">
+          <a href="/photography" class="group overflow-hidden border border-white/10 bg-black block">
             <img
-              src="/images/gallery/photo-08.jpg"
-              alt="鋼琴獨奏會舞台現場攝影"
-              width="800"
-              height="600"
+              src="/images/gallery/photo-05.jpg"
+              alt="演藝廳大提琴獨奏平面攝影"
+              width="1066"
+              height="1600"
               loading="lazy"
-              class="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              class="aspect-[2/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           </a>
-          <a href="/photography" class="group overflow-hidden border border-[#1d1d1f]/10 bg-white block">
+          <a href="/photography" class="group overflow-hidden border border-white/10 bg-black block">
             <img
-              src="/images/gallery/photo-01.jpg"
-              alt="音樂廳長笛獨奏演出紀錄"
-              width="800"
-              height="600"
+              src="/images/gallery/photo-06.jpg"
+              alt="鋼琴獨奏舞台光影側寫"
+              width="1066"
+              height="1600"
               loading="lazy"
-              class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              class="aspect-[2/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           </a>
         </div>
@@ -367,68 +298,73 @@ const studioHighlights = [
     </div>
   </section>
 
-  <!-- 第五屏：團隊背景與製作規格 -->
-  <section class="bg-white py-20 sm:py-28">
-    <div class="mx-auto max-w-[1320px] px-5 sm:px-10 grid gap-14 lg:grid-cols-12 lg:items-start">
-      <div class="lg:col-span-5">
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.2] text-[#1d1d1f]">
-          音樂素養與影像敘事
-        </h2>
-        <p class="mt-5 text-base sm:text-lg leading-relaxed text-[#424245]">
-          創辦人陳泓旭具國立嘉義大學音樂學系與世新大學廣播電視電影學系研究所背景，結合音樂演出理解與影視敘事專業，搭配 SONY FX5（Netflix 認證電影機，支援 RAW 錄製）與完整多機燈光設備，由核心團隊全程執行拍攝與後期調色。
-        </p>
-        <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#424245]">
-          團隊常駐臺北與臺中，臺北、臺中、嘉義及全臺各地皆可安排拍攝。
-        </p>
-        <div class="mt-8 flex flex-wrap items-center gap-7">
-          <a href="/about" class="link-arrow">
-            <span>關於山峰傳媒</span>
-            <span class="btn-arrow">→</span>
-          </a>
-          <a href="/equipment" class="link-arrow">
-            <span>專業器材清單</span>
-            <span class="btn-arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 grid gap-5 sm:grid-cols-2">
-        {studioHighlights.map((item) => (
-          <div class="border border-[#1d1d1f]/10 bg-[#f5f5f7] p-7">
-            <h3 class="text-lg font-semibold text-[#1d1d1f]">{item.title}</h3>
-            <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-[#515154]">{item.desc}</p>
+  <!-- 第五屏：團隊背景與電影機規格（完整 2.35:1 寬銀幕實拍無裁切呈現） -->
+  <section class="bg-black py-20 sm:py-28">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.2] text-[#f5f5f7]">
+            音樂素養與影像敘事
+          </h2>
+          <p class="mt-5 text-base sm:text-lg leading-relaxed text-[#c7c7cc]">
+            創辦人陳泓旭具國立嘉義大學音樂學系與世新大學廣播電視電影學系研究所背景，結合音樂理解與影視敘事專業，配備 SONY FX5（Netflix 認證電影機，支援 RAW 格式錄製）與完整多機燈光設備，全程由核心團隊執行拍攝與後期調色。
+          </p>
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#86868b]">
+            團隊常駐臺北與臺中，臺北、臺中、嘉義及全臺各地皆可安排拍攝。
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-7">
+            <a href="/about" class="link-arrow">
+              <span>關於山峰傳媒</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <a href="/equipment" class="link-arrow">
+              <span>專業器材清單</span>
+              <span class="btn-arrow">→</span>
+            </a>
           </div>
-        ))}
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="overflow-hidden border border-white/10 bg-[#0d0d10]">
+            <img
+              src="/images/concert-2.jpg"
+              alt="Steinway 鋼琴音樂會 4K 寬銀幕實拍畫面"
+              width="1600"
+              height="681"
+              class="w-full h-auto block"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 第六屏：合作客戶與合作流程 -->
-  <section class="border-t border-[#1d1d1f]/8 bg-[#f5f5f7] py-20 sm:py-28">
+  <section class="border-t border-white/10 bg-[#0d0d10] py-20 sm:py-28">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
       <div>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f] mb-10">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7] mb-10">
           合作客戶與機構
         </h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-5">
           {SELECTED_INSTITUTIONS.map((client) => (
-            <div class="text-base sm:text-lg font-medium text-[#1d1d1f] border-b border-[#1d1d1f]/12 pb-3.5">
+            <div class="text-base sm:text-lg font-medium text-[#e5e5ea] border-b border-white/10 pb-3.5">
               {client}
             </div>
           ))}
         </div>
       </div>
 
-      <div class="mt-20 border-t border-[#1d1d1f]/10 pt-16">
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f] pb-10">
+      <div class="mt-20 border-t border-white/10 pt-16">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7] pb-10">
           合作流程
         </h2>
         <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {PROCESS_STEPS.map((item) => (
-            <div class="border-t border-[#1d1d1f]/18 pt-5">
-              <span class="text-xs font-semibold tracking-[0.06em] text-[#6e6e73]">{item.step}</span>
-              <h3 class="mt-2 text-xl font-semibold text-[#1d1d1f]">{item.title}</h3>
-              <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#515154]">{item.desc}</p>
+            <div class="border-t border-white/15 pt-5">
+              <span class="text-xs font-semibold tracking-[0.06em] text-[#86868b]">{item.step}</span>
+              <h3 class="mt-2 text-xl font-semibold text-[#f5f5f7]">{item.title}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#86868b]">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -437,13 +373,13 @@ const studioHighlights = [
   </section>
 
   <!-- 底部行動呼籲 -->
-  <section class="border-t border-[#1d1d1f]/10 bg-white py-24 sm:py-28">
+  <section class="border-t border-white/10 bg-black py-24 sm:py-28">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
       <div>
-        <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] text-[#1d1d1f]">
+        <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] text-white">
           有拍攝需求，歡迎與我們討論。
         </h2>
-        <p class="mt-3 text-base sm:text-lg text-[#515154]">
+        <p class="mt-3 text-base sm:text-lg text-[#86868b]">
           告知預計拍攝日期、地點與需求，我們將盡快提供拍攝建議與報價。
         </p>
       </div>
