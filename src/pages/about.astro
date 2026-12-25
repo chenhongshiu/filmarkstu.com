@@ -8,35 +8,35 @@ import { SITE, TEAM_MEMBERS } from '../data/site';
   description="認識山峰傳媒工作室與創辦人陳泓旭：國立嘉義大學音樂學系、世新大學廣播電視電影學系研究所，2024 臺中市水湳藝術拍拍走微影片比賽首獎。常駐臺北與臺中，服務臺北、臺中、嘉義及全臺影像製作。"
   canonicalPath="/about"
 >
-  <section class="border-b border-[#edeae4]/12 pt-14 pb-16 sm:pt-20 sm:pb-24">
-    <div class="mx-auto max-w-[1340px] px-5 sm:px-10 grid gap-12 lg:grid-cols-12 lg:items-center">
+  <section class="border-b border-[#1d1d1f]/10 bg-white pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10 grid gap-12 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7">
-        <h1 class="font-editorial text-4xl sm:text-5xl text-[#edeae4]">
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1d1d1f]">
           關於山峰傳媒工作室
         </h1>
-        <p class="mt-6 text-lg leading-relaxed text-[#c4bfb6]">
+        <p class="mt-6 text-base sm:text-lg leading-relaxed text-[#424245]">
           由導演兼攝影師陳泓旭創立，結合音樂學背景與影視製作專業，專注於大學研究計畫成果影片、企業形象、公部門活動紀錄與音樂會攝影錄影。團隊常駐臺北與臺中，承接臺北、臺中、嘉義及全臺各地委託。
         </p>
 
-        <div class="mt-10 grid gap-8 sm:grid-cols-2 border-t border-[#edeae4]/12 pt-8">
+        <div class="mt-10 grid gap-8 sm:grid-cols-2 border-t border-[#1d1d1f]/10 pt-8">
           <div>
-            <h2 class="font-editorial text-2xl text-[#bfa06a]">創辦人背景</h2>
-            <ul class="mt-3 space-y-2.5 text-lg text-[#dcd8d0]">
+            <h2 class="text-lg font-semibold text-[#1d1d1f]">創辦人背景</h2>
+            <ul class="mt-3 space-y-2.5 text-base text-[#424245]">
               <li>陳泓旭｜創辦人・導演・攝影・剪輯</li>
               <li>世新大學 廣播電視電影學系研究所</li>
               <li>國立嘉義大學 音樂學系</li>
             </ul>
           </div>
           <div>
-            <h2 class="font-editorial text-2xl text-[#bfa06a]">獲獎與入圍紀錄</h2>
-            <ul class="mt-3 space-y-2.5 text-lg text-[#dcd8d0]">
+            <h2 class="text-lg font-semibold text-[#1d1d1f]">獲獎與入圍紀錄</h2>
+            <ul class="mt-3 space-y-2.5 text-base text-[#424245]">
               <li>2024 臺中市「水湳藝術拍拍走」微影片比賽 — 首獎</li>
               <li>2024 第四屆有事青年節「36 小時影像不停拍」— 入圍</li>
             </ul>
           </div>
         </div>
 
-        <div class="mt-10 flex flex-wrap gap-4">
+        <div class="mt-10 flex flex-wrap gap-3.5">
           <a href="/video" class="btn-primary">
             <span>影片作品</span>
             <span class="btn-arrow">→</span>
@@ -54,7 +54,7 @@ import { SITE, TEAM_MEMBERS } from '../data/site';
       </div>
 
       <div class="lg:col-span-5">
-        <div class="overflow-hidden border border-[#edeae4]/15 bg-[#121214]">
+        <div class="overflow-hidden border border-[#1d1d1f]/10 bg-[#f5f5f7]">
           <img
             src="/images/founder.jpg"
             alt="山峰傳媒工作室創辦人陳泓旭"
@@ -67,32 +67,34 @@ import { SITE, TEAM_MEMBERS } from '../data/site';
     </div>
   </section>
 
-  <!-- 核心團隊（全彩呈現） -->
-  <section class="mx-auto max-w-[1340px] px-5 py-20 sm:px-10 sm:py-24">
-    <h2 class="font-editorial text-3xl sm:text-4xl text-[#edeae4] pb-10 border-b border-[#edeae4]/12">
-      製作團隊
-    </h2>
+  <!-- 製作團隊（全彩呈現） -->
+  <section class="bg-[#f5f5f7] py-20 sm:py-24">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#1d1d1f] pb-10 border-b border-[#1d1d1f]/10">
+        製作團隊
+      </h2>
 
-    <div class="grid gap-10 md:grid-cols-3 pt-12">
-      {TEAM_MEMBERS.map((member) => (
-        <article>
-          <div class="overflow-hidden border border-[#edeae4]/15 bg-[#121214]">
-            <img
-              src={member.image}
-              alt={`${member.name} — ${member.role}`}
-              width="640"
-              height="800"
-              loading="lazy"
-              class="aspect-[4/5] w-full object-cover object-top"
-            />
-          </div>
-          <div class="pt-5">
-            <h3 class="font-editorial text-2xl sm:text-3xl text-[#edeae4]">{member.name}</h3>
-            <p class="mt-1.5 text-base text-[#bfa06a]">{member.role}</p>
-            <p class="mt-3 text-base leading-relaxed text-[#a39e95]">{member.bio}</p>
-          </div>
-        </article>
-      ))}
+      <div class="grid gap-10 md:grid-cols-3 pt-12">
+        {TEAM_MEMBERS.map((member) => (
+          <article class="bg-white border border-[#1d1d1f]/10">
+            <div class="overflow-hidden bg-[#f5f5f7]">
+              <img
+                src={member.image}
+                alt={`${member.name} — ${member.role}`}
+                width="640"
+                height="800"
+                loading="lazy"
+                class="aspect-[4/5] w-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold text-[#1d1d1f]">{member.name}</h3>
+              <p class="mt-1 text-sm font-medium text-[#6e6e73]">{member.role}</p>
+              <p class="mt-3 text-[0.9375rem] leading-relaxed text-[#424245]">{member.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -40,17 +40,12 @@ export interface VideoProject {
   year: string;
   uploadDate: string;
   featured?: boolean;
+  thumbQuality?: 'maxresdefault' | 'hqdefault';
+  cropStyle?: 'none' | 'mild' | 'cinema';
 }
 
 export const VIDEO_PROJECTS: VideoProject[] = [
-  {
-    id: 'jHmpVzPk-Gg',
-    title: '國立嘉義大學 UI GreenMetric 永續校園形象片',
-    category: '大學與研究計畫',
-    year: '2026',
-    uploadDate: '2026-07-08',
-    featured: true,
-  },
+  // 首頁與作品頁頂部精選代表作（僅收錄畫面最精緻、具代表性的作品）
   {
     id: '9pj2l4OzmXE',
     title: '水湳藝術公園｜公園裡的美麗情懷',
@@ -59,6 +54,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     year: '2024',
     uploadDate: '2024-02-26',
     featured: true,
+    thumbQuality: 'maxresdefault',
   },
   {
     id: '5F_rt7kPKI8',
@@ -67,6 +63,16 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     year: '2026',
     uploadDate: '2026-03-15',
     featured: true,
+    thumbQuality: 'maxresdefault',
+  },
+  {
+    id: 'jHmpVzPk-Gg',
+    title: '國立嘉義大學 UI GreenMetric 永續校園形象片',
+    category: '大學與研究計畫',
+    year: '2026',
+    uploadDate: '2026-07-08',
+    featured: true,
+    thumbQuality: 'maxresdefault',
   },
   {
     id: 'y_rbaTEu7Fc',
@@ -76,36 +82,19 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     year: '2024',
     uploadDate: '2025-02-19',
     featured: true,
+    thumbQuality: 'maxresdefault',
+    cropStyle: 'mild',
   },
+
+  // 歷年完整專案作品（收錄於影片作品頁下方專區）
   {
-    id: 'id9q_QvKGOo',
-    title: '嘉義巡禮｜綠色能源',
-    category: '大學與研究計畫',
-    year: '2025',
-    uploadDate: '2025-02-13',
-    featured: true,
-  },
-  {
-    id: 'H0fXh41fGoE',
-    title: '36 技走為上策｜工藝手路之旅',
-    category: '大學與研究計畫',
-    year: '2025',
-    uploadDate: '2025-03-18',
-    featured: true,
-  },
-  {
-    id: 'y7-AKBxnkeY',
-    title: '咖啡後製困境及解決方法',
-    category: '大學與研究計畫',
-    year: '2025',
-    uploadDate: '2025-03-05',
-  },
-  {
-    id: 'd8BKqMPvMpA',
-    title: '嘉義巡禮｜民雄歷史文化與產業',
-    category: '大學與研究計畫',
-    year: '2025',
-    uploadDate: '2025-02-13',
+    id: 'jRM3Cs1rW0E',
+    title: '微電影《追尋回聲》',
+    category: '劇情短片創作',
+    year: '2024',
+    uploadDate: '2024-06-13',
+    thumbQuality: 'maxresdefault',
+    cropStyle: 'cinema',
   },
   {
     id: 'kZ4_FSWjYEo',
@@ -113,6 +102,39 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     category: '大學與研究計畫',
     year: '2025',
     uploadDate: '2025-02-13',
+    thumbQuality: 'maxresdefault',
+  },
+  {
+    id: 'id9q_QvKGOo',
+    title: '嘉義巡禮｜綠色能源',
+    category: '大學與研究計畫',
+    year: '2025',
+    uploadDate: '2025-02-13',
+    thumbQuality: 'maxresdefault',
+  },
+  {
+    id: 'H0fXh41fGoE',
+    title: '36 技走為上策｜工藝手路之旅',
+    category: '大學與研究計畫',
+    year: '2025',
+    uploadDate: '2025-03-18',
+    thumbQuality: 'maxresdefault',
+  },
+  {
+    id: 'y7-AKBxnkeY',
+    title: '咖啡後製困境及解決方法',
+    category: '大學與研究計畫',
+    year: '2025',
+    uploadDate: '2025-03-05',
+    thumbQuality: 'maxresdefault',
+  },
+  {
+    id: 'd8BKqMPvMpA',
+    title: '嘉義巡禮｜民雄歷史文化與產業',
+    category: '大學與研究計畫',
+    year: '2025',
+    uploadDate: '2025-02-13',
+    thumbQuality: 'maxresdefault',
   },
   {
     id: 'iLowcQ-yloc',
@@ -120,6 +142,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     category: '大學與研究計畫',
     year: '2025',
     uploadDate: '2025-02-10',
+    thumbQuality: 'maxresdefault',
   },
   {
     id: 'lNmcpGh19XI',
@@ -127,6 +150,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     category: '大學與研究計畫',
     year: '2025',
     uploadDate: '2025-02-01',
+    thumbQuality: 'maxresdefault',
   },
   {
     id: '0KxIn2CHf_A',
@@ -134,6 +158,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     category: '大學與研究計畫',
     year: '2025',
     uploadDate: '2025-01-28',
+    thumbQuality: 'maxresdefault',
   },
   {
     id: 'drqkRJItBLM',
@@ -141,27 +166,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     category: '大學與研究計畫',
     year: '2025',
     uploadDate: '2025-01-26',
-  },
-  {
-    id: 'oEqyv6oiFyA',
-    title: '嘉義市家庭教育中心｜新婚教育工作坊',
-    category: '公部門與公益紀錄',
-    year: '2024',
-    uploadDate: '2024-02-21',
-  },
-  {
-    id: 's4RFzfWPnkA',
-    title: '嘉義市家庭教育中心｜多元社區女力圈',
-    category: '公部門與公益紀錄',
-    year: '2024',
-    uploadDate: '2024-02-21',
-  },
-  {
-    id: 'Cai_fz5KW74',
-    title: '台北市和平扶輪社｜嘉義腦麻協會公益紀錄',
-    category: '公部門與公益紀錄',
-    year: '2024',
-    uploadDate: '2024-02-21',
+    thumbQuality: 'maxresdefault',
   },
   {
     id: 'iq87F95knHo',
@@ -169,6 +174,31 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     category: '公部門與公益紀錄',
     year: '2025',
     uploadDate: '2025-02-05',
+    thumbQuality: 'maxresdefault',
+  },
+  {
+    id: 'oEqyv6oiFyA',
+    title: '嘉義市家庭教育中心｜新婚教育工作坊',
+    category: '公部門與公益紀錄',
+    year: '2024',
+    uploadDate: '2024-02-21',
+    thumbQuality: 'hqdefault',
+  },
+  {
+    id: 's4RFzfWPnkA',
+    title: '嘉義市家庭教育中心｜多元社區女力圈',
+    category: '公部門與公益紀錄',
+    year: '2024',
+    uploadDate: '2024-02-21',
+    thumbQuality: 'hqdefault',
+  },
+  {
+    id: 'Cai_fz5KW74',
+    title: '台北市和平扶輪社｜嘉義腦麻協會公益紀錄',
+    category: '公部門與公益紀錄',
+    year: '2024',
+    uploadDate: '2024-02-21',
+    thumbQuality: 'hqdefault',
   },
   {
     id: '3esWl3u7zGI',
@@ -176,13 +206,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     category: '劇情短片創作',
     year: '2025',
     uploadDate: '2025-01-25',
-  },
-  {
-    id: 'jRM3Cs1rW0E',
-    title: '微電影《追尋回聲》',
-    category: '劇情短片創作',
-    year: '2024',
-    uploadDate: '2024-06-13',
+    thumbQuality: 'maxresdefault',
   },
   {
     id: 'UvGWrSoF4kA',
@@ -190,6 +214,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     category: '劇情短片創作',
     year: '2025',
     uploadDate: '2025-02-18',
+    thumbQuality: 'maxresdefault',
   },
 ];
 

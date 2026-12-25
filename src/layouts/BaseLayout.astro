@@ -178,7 +178,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" href="/images/logo-favicon.png" />
     <link rel="apple-touch-icon" href="/images/logo-favicon.png" />
-    <meta name="theme-color" content="#09090a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="google-site-verification" content="LURyN5jeNYrftvDRG6jmAF0VleD_kCTJU_CaKDkwwUw" />
 
     {preloadPoster && <link rel="preload" as="image" href={preloadPoster} />}
@@ -198,11 +198,11 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImage} />
 
-    <!-- Google Fonts: Noto Serif TC + Noto Sans TC -->
+    <!-- Google Fonts: Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -218,21 +218,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
   </head>
-  <body class="min-h-screen flex flex-col bg-[#09090a] text-[#edeae4] selection:bg-[#bfa06a]/25 selection:text-white">
-    <div class="film-grain" aria-hidden="true"></div>
-
-    <!-- 頂部導覽列 -->
-    <header class="sticky top-0 z-50 border-b border-[#edeae4]/12 bg-[#09090a]/92 backdrop-blur-md">
-      <div class="mx-auto flex max-w-[1340px] items-center justify-between px-5 py-3.5 sm:px-10">
-        <a href="/" class="flex items-center gap-3.5 group">
+  <body class="min-h-screen flex flex-col bg-white text-[#1d1d1f] selection:bg-[#1d1d1f] selection:text-white">
+    <!-- 頂部毛玻璃導覽列 -->
+    <header class="sticky top-0 z-50 border-b border-[#1d1d1f]/10 bg-white/88 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-[1320px] items-center justify-between px-5 py-3 sm:px-10">
+        <a href="/" class="flex items-center gap-3 group">
           <img
             src="/images/logo.png"
             alt="山峰傳媒工作室商標"
-            width="46"
-            height="38"
-            class="h-10 w-auto border border-[#edeae4]/20 bg-white object-contain"
+            width="44"
+            height="36"
+            class="h-9 w-auto object-contain mix-blend-multiply"
           />
-          <span class="font-editorial text-xl tracking-[0.1em] text-[#edeae4]">
+          <span class="text-lg font-semibold tracking-[0.02em] text-[#1d1d1f]">
             山峰傳媒工作室
           </span>
         </a>
@@ -244,17 +242,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
             return (
               <a
                 href={item.href}
-                class={`text-base tracking-[0.05em] py-1 transition-colors ${
-                  active ? 'text-[#edeae4] border-b-2 border-[#bfa06a] font-medium' : 'text-[#a39e95] hover:text-[#edeae4]'
+                class={`text-[0.9375rem] tracking-[0.02em] py-1.5 transition-colors ${
+                  active
+                    ? 'text-[#1d1d1f] border-b-[1.5px] border-[#1d1d1f] font-medium'
+                    : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                 }`}
               >
                 {item.label}
               </a>
             );
           })}
-          <a href="/contact" class="btn-nav ml-1">
+          <a href="/contact" class="btn-nav ml-2">
             <span>立即詢價</span>
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
             </svg>
           </a>
@@ -264,7 +264,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         <button
           id="mobile-menu-btn"
           type="button"
-          class="lg:hidden inline-flex items-center gap-2 text-base tracking-[0.08em] text-[#edeae4] border border-[#edeae4]/30 px-4 py-2 cursor-pointer"
+          class="lg:hidden inline-flex items-center gap-2 text-sm font-medium tracking-[0.04em] text-[#1d1d1f] border border-[#1d1d1f]/20 px-3.5 py-2 cursor-pointer bg-white"
           aria-label="開啟選單"
           aria-expanded="false"
         >
@@ -276,19 +276,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
 
       <!-- 手機版選單內容 -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-[#edeae4]/12 bg-[#0c0c0e] px-6 py-6">
-        <nav class="flex flex-col divide-y divide-[#edeae4]/10" aria-label="行動版導覽列">
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-[#1d1d1f]/10 bg-white px-6 py-6 shadow-xl">
+        <nav class="flex flex-col divide-y divide-[#1d1d1f]/8" aria-label="行動版導覽列">
           {navLinks.map((item) => {
             const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
             return (
               <a
                 href={item.href}
-                class={`py-3.5 text-lg flex items-center justify-between ${
-                  active ? 'text-[#bfa06a] font-medium' : 'text-[#dcd8d0]'
+                class={`py-3.5 text-base flex items-center justify-between ${
+                  active ? 'text-[#1d1d1f] font-semibold' : 'text-[#515154]'
                 }`}
               >
                 <span>{item.label}</span>
-                <span class="text-sm text-[#7d7972]">→</span>
+                <span class="text-sm text-[#86868b]">→</span>
               </a>
             );
           })}
@@ -297,13 +297,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
               href={SITE.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-outline !min-h-[46px] !px-4 !text-base"
+              class="btn-outline !min-h-[44px] !px-4 !text-sm"
             >
               LINE 洽詢
             </a>
             <a
               href="/contact"
-              class="btn-primary !min-h-[46px] !px-4 !text-base"
+              class="btn-primary !min-h-[44px] !px-4 !text-sm"
             >
               立即詢價
             </a>
@@ -318,73 +318,73 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </main>
 
     <!-- 頁尾 -->
-    <footer class="border-t border-[#edeae4]/12 bg-[#070708] pt-16 pb-28 lg:pb-16">
-      <div class="mx-auto max-w-[1340px] px-5 sm:px-10">
-        <div class="grid gap-12 lg:grid-cols-12 pb-12 border-b border-[#edeae4]/10">
+    <footer class="border-t border-[#1d1d1f]/10 bg-[#f5f5f7] pt-16 pb-28 lg:pb-16">
+      <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+        <div class="grid gap-12 lg:grid-cols-12 pb-12 border-b border-[#1d1d1f]/10">
           <div class="lg:col-span-5">
             <img
               src="/images/logo.png"
               alt="山峰傳媒工作室商標"
-              width="67"
-              height="56"
+              width="62"
+              height="52"
               loading="lazy"
-              class="h-14 w-auto border border-[#edeae4]/20 bg-white object-contain mb-4"
+              class="h-12 w-auto object-contain mix-blend-multiply mb-4"
             />
-            <h2 class="font-editorial text-2xl text-[#edeae4]">
+            <h2 class="text-xl font-semibold text-[#1d1d1f]">
               山峰傳媒工作室
             </h2>
-            <p class="mt-3 max-w-md text-base leading-relaxed text-[#a39e95]">
+            <p class="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-[#515154]">
               常駐臺北與臺中，服務臺北、臺中、嘉義及全臺各地。提供影片企劃製作、音樂會攝影錄影與平面攝影。
             </p>
             {SITE.taxId && (
-              <p class="mt-2 text-base text-[#a39e95]">
+              <p class="mt-2.5 text-sm text-[#6e6e73]">
                 統一編號：{SITE.taxId}
               </p>
             )}
           </div>
 
           <div class="lg:col-span-3">
-            <div class="text-base font-medium text-[#edeae4] mb-4">快速導覽</div>
-            <ul class="space-y-2.5 text-base text-[#a39e95]">
-              <li><a href="/video" class="hover:text-[#edeae4] transition-colors">影片作品</a></li>
-              <li><a href="/concert" class="hover:text-[#edeae4] transition-colors">音樂會報價</a></li>
-              <li><a href="/photography" class="hover:text-[#edeae4] transition-colors">平面攝影</a></li>
-              <li><a href="/equipment" class="hover:text-[#edeae4] transition-colors">器材清單</a></li>
-              <li><a href="/about" class="hover:text-[#edeae4] transition-colors">關於我們</a></li>
-              <li><a href="/contact" class="hover:text-[#edeae4] transition-colors">聯絡報價</a></li>
+            <div class="text-sm font-semibold text-[#1d1d1f] mb-4">快速導覽</div>
+            <ul class="space-y-2.5 text-[0.9375rem] text-[#515154]">
+              <li><a href="/video" class="hover:text-[#1d1d1f] transition-colors">影片作品</a></li>
+              <li><a href="/concert" class="hover:text-[#1d1d1f] transition-colors">音樂會報價</a></li>
+              <li><a href="/photography" class="hover:text-[#1d1d1f] transition-colors">平面攝影</a></li>
+              <li><a href="/equipment" class="hover:text-[#1d1d1f] transition-colors">器材清單</a></li>
+              <li><a href="/about" class="hover:text-[#1d1d1f] transition-colors">關於我們</a></li>
+              <li><a href="/contact" class="hover:text-[#1d1d1f] transition-colors">聯絡報價</a></li>
             </ul>
           </div>
 
-          <div class="lg:col-span-4 space-y-3 text-base text-[#d6d2c9]">
-            <div class="text-base font-medium text-[#edeae4] mb-4">聯絡我們</div>
+          <div class="lg:col-span-4 space-y-2.5 text-[0.9375rem] text-[#424245]">
+            <div class="text-sm font-semibold text-[#1d1d1f] mb-4">聯絡我們</div>
             <div>
-              <span class="text-[#a39e95]">LINE 官方：</span>
-              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" class="text-[#edeae4] border-b border-[#bfa06a]/50 hover:text-[#bfa06a]">
+              <span class="text-[#6e6e73]">LINE 官方：</span>
+              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" class="text-[#1d1d1f] font-medium border-b border-[#1d1d1f]/30 hover:border-[#1d1d1f]">
                 {SITE.lineId}
               </a>
             </div>
             <div>
-              <span class="text-[#a39e95]">行動電話：</span>
-              <a href={`tel:${SITE.phoneRaw}`} class="hover:text-[#bfa06a]">{SITE.phone}</a>
+              <span class="text-[#6e6e73]">行動電話：</span>
+              <a href={`tel:${SITE.phoneRaw}`} class="hover:text-[#1d1d1f]">{SITE.phone}</a>
             </div>
             <div>
-              <span class="text-[#a39e95]">電子信箱：</span>
-              <a href={`mailto:${SITE.email}`} class="hover:text-[#bfa06a]">{SITE.email}</a>
+              <span class="text-[#6e6e73]">電子信箱：</span>
+              <a href={`mailto:${SITE.email}`} class="hover:text-[#1d1d1f]">{SITE.email}</a>
             </div>
-            <div class="text-[#a39e95]">
+            <div class="text-[#6e6e73] pt-1 text-sm">
               {SITE.address}
             </div>
 
             <!-- 彩色官方社群圖示（YouTube & Instagram） -->
-            <div class="pt-4 flex items-center gap-5">
+            <div class="pt-4 flex items-center gap-6">
               <a
                 href={SITE.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="山峰傳媒工作室 YouTube 頻道"
-                class="inline-flex items-center gap-2.5 text-base text-[#d6d2c9] hover:text-white transition-opacity hover:opacity-90"
+                class="inline-flex items-center gap-2 text-sm font-medium text-[#1d1d1f] hover:opacity-75 transition-opacity"
               >
-                <svg class="h-7 w-7 shrink-0" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                <svg class="h-6 w-6 shrink-0" viewBox="0 0 28 20" fill="none" aria-hidden="true">
                   <path
                     d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z"
                     fill="#FF0000"
@@ -399,9 +399,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="山峰傳媒工作室 Instagram"
-                class="inline-flex items-center gap-2.5 text-base text-[#d6d2c9] hover:text-white transition-opacity hover:opacity-90"
+                class="inline-flex items-center gap-2 text-sm font-medium text-[#1d1d1f] hover:opacity-75 transition-opacity"
               >
-                <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <defs>
                     <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
                       <stop offset="0%" stop-color="#FDF497" />
@@ -422,7 +422,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           </div>
         </div>
 
-        <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-[#7d7972]">
+        <div class="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6e6e73]">
           <p>© {new Date().getFullYear()} 山峰傳媒工作室{SITE.taxId ? `｜統一編號 ${SITE.taxId}` : ''}</p>
           <p>臺北・臺中・嘉義・全臺影像製作・音樂會攝影錄影・平面攝影</p>
         </div>
@@ -435,29 +435,27 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       target="_blank"
       rel="noopener noreferrer"
       aria-label="透過 LINE 官方帳號洽詢山峰傳媒"
-      class="hidden lg:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 border border-[#edeae4]/30 bg-[#0d0d10]/95 px-5 py-3 text-base text-[#edeae4] shadow-2xl backdrop-blur-md hover:border-[#bfa06a] hover:bg-[#151519] transition-all"
+      class="hidden lg:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 border border-[#1d1d1f]/18 bg-white/95 px-5 py-3 text-sm font-medium text-[#1d1d1f] shadow-[0_12px_32px_rgba(0,0,0,0.10)] backdrop-blur-xl hover:bg-[#1d1d1f] hover:text-white hover:border-[#1d1d1f] transition-all"
     >
-      <span class="h-2 w-2 bg-[#bfa06a]" aria-hidden="true"></span>
       <span>LINE 線上諮詢</span>
-      <svg class="h-4 w-4 text-[#bfa06a]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="square" d="M7 17 17 7M9 7h8v8" />
       </svg>
     </a>
 
     <!-- 手機版底部固定快捷雙鍵列 -->
-    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 border-t border-[#edeae4]/20 bg-[#09090a]/95 backdrop-blur-md">
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 border-t border-[#1d1d1f]/12 bg-white/95 backdrop-blur-xl">
       <a
         href={SITE.lineUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center justify-center gap-2 py-3.5 text-base font-medium text-[#edeae4] border-r border-[#edeae4]/15 active:bg-white/5"
+        class="flex items-center justify-center gap-2 py-3.5 text-sm font-medium text-[#1d1d1f] border-r border-[#1d1d1f]/10 active:bg-[#f5f5f7]"
       >
-        <span class="h-2 w-2 bg-[#bfa06a]" aria-hidden="true"></span>
         <span>LINE 即時問</span>
       </a>
       <a
         href="/contact"
-        class="flex items-center justify-center gap-1.5 py-3.5 text-base font-medium bg-[#edeae4] text-[#09090a] active:bg-white"
+        class="flex items-center justify-center gap-1.5 py-3.5 text-sm font-medium bg-[#1d1d1f] text-white active:bg-black"
       >
         <span>預約詢價</span>
         <span>→</span>

@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import YouTubeCard from '../components/YouTubeCard.astro';
 import { SITE, VIDEO_PROJECTS, SELECTED_INSTITUTIONS, type VideoCategory } from '../data/site';
 
+const featuredVideos = VIDEO_PROJECTS.filter((v) => v.featured);
+const archiveVideos = VIDEO_PROJECTS.filter((v) => !v.featured);
+
 const categoryNames: ('全部' | VideoCategory)[] = [
   '全部',
   '大學與研究計畫',
@@ -46,7 +49,7 @@ const videoListSchema = {
       '@type': 'VideoObject',
       name: v.title,
       description: `${SITE.name}影像製作作品：${v.title}（${v.category}）`,
-      thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
+      thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/${v.thumbQuality ?? 'maxresdefault'}.jpg`],
       uploadDate: `${v.uploadDate}T08:00:00+08:00`,
       embedUrl: `https://www.youtube.com/embed/${v.id}`,
       contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
@@ -74,53 +77,53 @@ const faqSchema = {
   canonicalPath="/video"
   jsonLd={[serviceSchema, videoListSchema, faqSchema]}
 >
-  <section class="border-b border-[#edeae4]/12 pt-14 pb-12 sm:pt-20 sm:pb-14">
-    <div class="mx-auto max-w-[1340px] px-5 sm:px-10">
+  <!-- 頁首 -->
+  <section class="border-b border-[#1d1d1f]/10 bg-white pt-14 pb-12 sm:pt-20 sm:pb-14">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
-          <h1 class="font-editorial text-4xl sm:text-5xl text-[#edeae4]">
+          <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1d1d1f]">
             影片作品
           </h1>
-          <p class="mt-4 max-w-2xl text-lg text-[#a39e95]">
-            點選下方分類，瀏覽對應類型的實拍作品。
+          <p class="mt-3.5 max-w-2xl text-base sm:text-lg text-[#515154]">
+            涵蓋大學與研究計畫成果影片、企業與公部門紀錄及劇情短片創作。
           </p>
         </div>
-        <div class="flex flex-wrap gap-3">
+        <div class="flex flex-wrap gap-3 shrink-0">
           <a href="/contact?type=video" class="btn-primary">
             <span>詢問影片拍攝報價</span>
             <span class="btn-arrow">→</span>
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- 分類篩選（簡潔不含數字） -->
-      <div class="mt-10 flex flex-wrap gap-3" id="video-filters" role="tablist" aria-label="作品分類篩選">
-        {categoryNames.map((cat, idx) => (
-          <button
-            type="button"
-            data-filter={cat}
-            class={`filter-btn ${idx === 0 ? 'filter-tab-active' : 'filter-tab'}`}
-          >
-            {cat}
-          </button>
+  <!-- 頂部：精選代表作品 -->
+  <section class="bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <div class="pb-10 border-b border-[#1d1d1f]/10">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+          精選代表作品
+        </h2>
+      </div>
+      <div class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
+        {featuredVideos.map((project) => (
+          <YouTubeCard project={project} />
         ))}
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1340px] px-5 py-16 sm:px-10 sm:py-24">
-    <div class="grid gap-x-10 gap-y-14 md:grid-cols-2" id="video-grid">
-      {VIDEO_PROJECTS.map((project) => (
-        <YouTubeCard project={project} />
-      ))}
-    </div>
-
-    <!-- 合作單位 -->
-    <div class="mt-24 border-t border-[#edeae4]/12 pt-16">
-      <h2 class="font-editorial text-3xl text-[#edeae4] mb-8">合作客戶與機構</h2>
+  <!-- 合作單位 -->
+  <section class="border-t border-[#1d1d1f]/8 bg-[#f5f5f7] py-16 sm:py-20">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f] mb-8">
+        合作客戶與機構
+      </h2>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-5">
         {SELECTED_INSTITUTIONS.map((name) => (
-          <div class="border-b border-[#edeae4]/10 pb-3.5 text-lg text-[#d6d2c9]">
+          <div class="border-b border-[#1d1d1f]/12 pb-3.5 text-base sm:text-lg font-medium text-[#1d1d1f]">
             {name}
           </div>
         ))}
@@ -129,10 +132,10 @@ const faqSchema = {
   </section>
 
   <!-- 常見問題 -->
-  <section class="border-t border-[#edeae4]/12 bg-[#0c0c0f] py-20">
-    <div class="mx-auto max-w-[1340px] px-5 sm:px-10 grid gap-10 lg:grid-cols-12">
+  <section class="border-t border-[#1d1d1f]/10 bg-white py-20">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10 grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h2 class="font-editorial text-3xl text-[#edeae4]">常見問題</h2>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">常見問題</h2>
         <div class="mt-6">
           <a
             href={SITE.lineUrl}
@@ -145,15 +148,50 @@ const faqSchema = {
           </a>
         </div>
       </div>
-      <div class="lg:col-span-8 divide-y divide-[#edeae4]/12 border-t border-[#edeae4]/12">
+      <div class="lg:col-span-8 divide-y divide-[#1d1d1f]/10 border-t border-[#1d1d1f]/10">
         {videoFaqs.map((item) => (
           <details class="py-6 group" open>
-            <summary class="cursor-pointer list-none font-editorial text-xl sm:text-2xl text-[#edeae4] flex items-center justify-between gap-4">
+            <summary class="cursor-pointer list-none text-lg sm:text-xl font-semibold text-[#1d1d1f] flex items-center justify-between gap-4">
               <span>{item.q}</span>
-              <span class="text-lg text-[#bfa06a] group-open:rotate-45 transition-transform">+</span>
+              <span class="text-lg text-[#6e6e73] group-open:rotate-45 transition-transform">+</span>
             </summary>
-            <p class="mt-3 text-lg leading-relaxed text-[#a39e95]">{item.a}</p>
+            <p class="mt-3 text-base sm:text-lg leading-relaxed text-[#515154]">{item.a}</p>
           </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 最下方：歷年完整專案作品庫（含分類篩選） -->
+  <section id="archive" class="border-t border-[#1d1d1f]/10 bg-[#f5f5f7] py-20 sm:py-24">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#1d1d1f]/10">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+            歷年專案作品
+          </h2>
+          <p class="mt-2 text-base text-[#6e6e73]">
+            點選分類瀏覽更多大學課程計畫、公部門與公益活動紀錄及短片作品。
+          </p>
+        </div>
+
+        <!-- 分類篩選（簡潔不含數字） -->
+        <div class="flex flex-wrap gap-2.5" id="video-filters" role="tablist" aria-label="作品分類篩選">
+          {categoryNames.map((cat, idx) => (
+            <button
+              type="button"
+              data-filter={cat}
+              class={`filter-btn ${idx === 0 ? 'filter-tab-active' : 'filter-tab'}`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" id="video-grid">
+        {archiveVideos.map((project) => (
+          <YouTubeCard project={project} compact />
         ))}
       </div>
     </div>
