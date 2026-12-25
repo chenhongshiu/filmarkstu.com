@@ -257,12 +257,12 @@ export const EQUIPMENT_CATEGORIES = [
     ],
   },
   {
-    category: '特色輔助設備（訪談與即時監看）',
+    category: '空拍與輔助設備',
     items: [
-      'Desview T12S 鏡頭前專業提詞器（讓受訪者從容表達、自然看鏡頭）',
-      'HOLLYLAND Mars M1 無線監看螢幕（客戶現場同步確認構圖與畫面）',
-      'IFOOTAGE Shark Slider Nano 精密電動滑軌',
       'DJI Mavic 3 專業空拍機',
+      'IFOOTAGE Shark Slider Nano 精密電動滑軌',
+      'Desview T12S 鏡頭前專業提詞器',
+      'HOLLYLAND Mars M1 無線監看螢幕',
     ],
   },
   {
@@ -288,8 +288,8 @@ export const EQUIPMENT_CATEGORIES = [
 export const TEAM_MEMBERS = [
   {
     name: '廖語芊',
-    role: '攝影｜燈光',
+    role: '攝影師',
     image: '/images/about-3.jpg',
-    bio: '負責多機位攝影與現場光線調度，捕捉活動與演出的自然瞬間。',
+    bio: '負責多機位攝影與現場拍攝執行，捕捉活動與演出的自然瞬間。',
   },
 ];
