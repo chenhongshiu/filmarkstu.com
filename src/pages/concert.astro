@@ -21,6 +21,59 @@ const faqs = [
   },
 ];
 
+const concertServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: '音樂會平面攝影與 4K 錄影服務',
+  serviceType: '音樂會攝影・音樂會 4K 錄影',
+  provider: { '@id': `${SITE.url}/#organization` },
+  areaServed: [
+    { '@type': 'City', name: '臺北市' },
+    { '@type': 'City', name: '臺中市' },
+    { '@type': 'City', name: '嘉義市' },
+    { '@type': 'Country', name: '臺灣' },
+  ],
+  description:
+    '提供獨奏會、畢業音樂會、室內樂及演藝廳演出之全程靜音平面攝影（NT$5,000 起）與 SONY FX5 / A7S III 高感光 4K 錄影服務（NT$5,000 起），合購享優惠。',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: '音樂會拍攝方案與報價',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        name: '音樂會平面攝影（含彩排與正式演出靜音拍攝）',
+        priceCurrency: 'TWD',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: 5000,
+          priceCurrency: 'TWD',
+        },
+        availability: 'https://schema.org/InStock',
+        url: `${SITE.url}/concert#pricing`,
+      },
+      {
+        '@type': 'Offer',
+        name: '音樂會 4K 錄影（含現場指向型收音、曲目標題與調色）',
+        priceCurrency: 'TWD',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: 5000,
+          priceCurrency: 'TWD',
+        },
+        availability: 'https://schema.org/InStock',
+        url: `${SITE.url}/concert#pricing`,
+      },
+      {
+        '@type': 'Offer',
+        name: '音樂會拍照＋4K 錄影合購方案（專案優惠價）',
+        priceCurrency: 'TWD',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE.url}/concert#pricing`,
+      },
+    ],
+  },
+};
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -40,7 +93,7 @@ const faqSchema = {
   description="提供獨奏會、畢業音樂會及室內樂演出的靜音平面攝影與 4K 錄影服務，拍照 NT$5,000 起、錄影 NT$5,000 起，合購享優惠。創辦人具國立嘉義大學音樂學系與世新大學廣播電視電影學系研究所背景，臺北、臺中、嘉義及全臺皆可拍攝。"
   canonicalPath="/concert"
   ogImage="/images/concert-2.jpg"
-  jsonLd={faqSchema}
+  jsonLd={[concertServiceSchema, faqSchema]}
 >
   <section class="border-b border-white/10 bg-black pt-14 pb-16 sm:pt-20 sm:pb-20">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">

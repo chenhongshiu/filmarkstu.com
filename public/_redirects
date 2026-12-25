@@ -1,4 +1,5 @@
-# 301 Permanent Redirects from legacy Wix & retired URLs
+# 301 Permanent Redirects: Apex to www canonical + legacy Wix & retired URLs
+https://filmarkstu.com/* https://www.filmarkstu.com/:splat 301
 /blank-6 /about 301
 /blank-7 /equipment 301
 /portfolio /video 301

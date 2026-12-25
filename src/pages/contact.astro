@@ -1,12 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: '聯絡山峰傳媒工作室與報價諮詢',
+  url: `${SITE.url}/contact`,
+  mainEntity: { '@id': `${SITE.url}/#organization` },
+};
 ---
 
 <BaseLayout
   title="聯絡我們與報價諮詢｜臺北・臺中・嘉義影片製作與音樂會攝影｜山峰傳媒"
   description="大學研究計畫成果影片、企業形象宣傳、活動紀錄或音樂會攝影錄影需求，歡迎透過 LINE 官方帳號（@326ifdrz）、電話或線上表單聯絡山峰傳媒工作室。臺北、臺中、嘉義及全臺皆可拍攝。"
   canonicalPath="/contact"
+  jsonLd={contactSchema}
 >
   <section class="bg-black py-16 sm:py-24">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">

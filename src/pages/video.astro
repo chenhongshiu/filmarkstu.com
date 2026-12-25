@@ -39,7 +39,8 @@ const videoListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: '山峰傳媒工作室影片作品集',
-  itemListElement: VIDEO_PROJECTS.slice(0, 10).map((v, idx) => ({
+  numberOfItems: VIDEO_PROJECTS.length,
+  itemListElement: VIDEO_PROJECTS.map((v, idx) => ({
     '@type': 'ListItem',
     position: idx + 1,
     item: {
@@ -50,6 +51,7 @@ const videoListSchema = {
       uploadDate: `${v.uploadDate}T08:00:00+08:00`,
       embedUrl: `https://www.youtube.com/embed/${v.id}`,
       contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+      publisher: { '@id': `${SITE.url}/#organization` },
     },
   })),
 };

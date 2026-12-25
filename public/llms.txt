@@ -1,0 +1,24 @@
+# 山峰傳媒工作室（FILMARK STUDIO）
+
+> 臺灣專業影像製作與攝影團隊，常駐臺北與臺中，服務臺北、新北、臺中、嘉義及全臺各地。提供大學研究計畫與企業形象影片製作、公部門與公益活動紀錄、音樂會平面攝影與 4K 錄影（NT$5,000 起）及商業平面攝影。
+
+- 官方網站：https://www.filmarkstu.com
+- 統一編號：95322311
+- 創辦人：陳泓旭（國立嘉義大學音樂學系、世新大學廣播電視電影學系研究所）
+- 核心主力設備：SONY FX5（Netflix 認證電影機，支援 RAW 格式錄製）、SONY A7S III、SONY A7 IV、Aputure 專業影視燈光、DJI Mavic 3 空拍機
+- 獲獎紀錄：2024 臺中市「水湳藝術拍拍走」微影片比賽首獎；2024 第四屆有事青年節「36 小時影像不停拍」入圍
+- 聯絡方式：LINE 官方帳號 @326ifdrz（https://line.me/ti/p/@326ifdrz）、電話 0906-065-823、信箱 filmarkstu@gmail.com
+
+## 核心服務與頁面導覽
+
+- [首頁與年度作品集錦](https://www.filmarkstu.com)：團隊總覽、三大核心服務、精選影片與平面攝影代表作、合作客戶與製作流程。
+- [影片作品集](https://www.filmarkstu.com/video)：20 部實拍影片作品，涵蓋大學與研究計畫成果影片、公部門與公益活動紀錄、劇情短片創作。
+- [音樂會攝影・4K 錄影報價](https://www.filmarkstu.com/concert)：獨奏會、畢業音樂會、室內樂演出拍攝；靜音平面攝影 NT$5,000 起、4K 錄影 NT$5,000 起，拍照與錄影合購享專案優惠。
+- [平面攝影作品](https://www.filmarkstu.com/photography)：商業活動與研討會紀實、演奏家與企業人物形象肖像、音樂廳藝文演出平面攝影。
+- [專業器材清單](https://www.filmarkstu.com/equipment)：完整機身（SONY FX5 / A7S III / A7 IV）、原廠 G Master 鏡頭、Aputure 棚燈、DJI Mavic 3 空拍機與收音穩定設備清單。
+- [關於山峰傳媒工作室](https://www.filmarkstu.com/about)：創辦人陳泓旭背景、獲獎紀錄與製作團隊介紹。
+- [聯絡與線上詢價](https://www.filmarkstu.com/contact)：LINE 官方帳號即時諮詢、電話、信箱與線上報價表單。
+
+## 完整參考文件
+
+- [完整工作室資料與全部作品索引（llms-full.txt）](https://www.filmarkstu.com/llms-full.txt)

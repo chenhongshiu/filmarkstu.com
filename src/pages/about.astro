@@ -1,12 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, TEAM_MEMBERS } from '../data/site';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: '關於山峰傳媒工作室',
+  url: `${SITE.url}/about`,
+  mainEntity: {
+    '@type': 'Person',
+    name: '陳泓旭',
+    jobTitle: '創辦人・導演・攝影・剪輯',
+    image: `${SITE.url}/images/founder.jpg`,
+    worksFor: { '@id': `${SITE.url}/#organization` },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: '世新大學廣播電視電影學系研究所' },
+      { '@type': 'CollegeOrUniversity', name: '國立嘉義大學音樂學系' },
+    ],
+    award: [
+      '2024 臺中市「水湳藝術拍拍走」微影片比賽首獎',
+      '2024 第四屆有事青年節「36 小時影像不停拍」入圍',
+    ],
+    knowsAbout: ['影像導演', '商業攝影', '音樂會攝影錄影', '劇情短片創作', '後期剪輯調色'],
+  },
+};
 ---
 
 <BaseLayout
   title="關於山峰傳媒工作室｜創辦人陳泓旭與製作團隊"
   description="認識山峰傳媒工作室與創辦人陳泓旭：國立嘉義大學音樂學系、世新大學廣播電視電影學系研究所，2024 臺中市水湳藝術拍拍走微影片比賽首獎。常駐臺北與臺中，服務臺北、臺中、嘉義及全臺影像製作。"
   canonicalPath="/about"
+  ogImage="/images/founder.jpg"
+  jsonLd={aboutSchema}
 >
   <section class="border-b border-white/10 bg-black pt-14 pb-16 sm:pt-20 sm:pb-24">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10 grid gap-12 lg:grid-cols-12 lg:items-center">

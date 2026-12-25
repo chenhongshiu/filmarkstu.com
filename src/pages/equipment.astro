@@ -19,12 +19,34 @@ const flagshipSpecs = [
     desc: '高畫質空拍影像，適用於校園全景、企業場域、戶外活動與劇情長鏡拍攝。',
   },
 ];
+
+const allGearItems = EQUIPMENT_CATEGORIES.flatMap((g) =>
+  g.items.map((name) => ({ category: g.category, name }))
+);
+
+const equipmentListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '山峰傳媒工作室專業攝影、燈光與空拍器材清單',
+  description: '包含 SONY FX5（Netflix 認證電影機，支援 RAW）、SONY A7S III、A7 IV、原廠鏡頭、Aputure 專業影視燈光、DJI Mavic 3 空拍機與收音穩定設備。',
+  numberOfItems: allGearItems.length,
+  itemListElement: allGearItems.map((gear, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'Thing',
+      name: gear.name,
+      description: gear.category,
+    },
+  })),
+};
 ---
 
 <BaseLayout
   title="專業攝影・燈光與空拍器材清單｜山峰傳媒工作室"
   description="山峰傳媒工作室攝影器材清單：SONY FX5（Netflix 認證電影機、支援 RAW 格式錄製）、SONY A7S III、A7 IV、原廠 G Master 鏡頭、Aputure 專業影視燈光、DJI Mavic 3 空拍機與收音穩定設備。"
   canonicalPath="/equipment"
+  jsonLd={equipmentListSchema}
 >
   <section class="border-b border-white/10 bg-black pt-14 pb-12 sm:pt-20 sm:pb-14">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">

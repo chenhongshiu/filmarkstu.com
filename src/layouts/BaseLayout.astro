@@ -81,10 +81,44 @@ const professionalServiceLd: Record<string, unknown> = {
   },
   areaServed: [
     { '@type': 'City', name: '臺北市' },
+    { '@type': 'City', name: '新北市' },
+    { '@type': 'City', name: '桃園市' },
+    { '@type': 'City', name: '新竹市' },
     { '@type': 'City', name: '臺中市' },
+    { '@type': 'AdministrativeArea', name: '彰化縣' },
+    { '@type': 'AdministrativeArea', name: '南投縣' },
     { '@type': 'City', name: '嘉義市' },
     { '@type': 'AdministrativeArea', name: '嘉義縣' },
+    { '@type': 'City', name: '臺南市' },
+    { '@type': 'City', name: '高雄市' },
     { '@type': 'Country', name: '臺灣' },
+  ],
+  knowsAbout: [
+    '影片製作',
+    '大學研究計畫成果影片',
+    '企業形象影片',
+    '公部門與公益活動紀錄',
+    '劇情短片製作',
+    '音樂會平面攝影',
+    '音樂會 4K 錄影',
+    '獨奏會與畢業音樂會錄影',
+    '商業活動平面攝影',
+    '演奏家與企業形象照',
+    'SONY FX5 電影攝影機拍攝',
+  ],
+  award: [
+    '2024 臺中市「水湳藝術拍拍走」微影片比賽首獎',
+    '2024 第四屆有事青年節「36 小時影像不停拍」入圍',
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: SITE.phoneRaw,
+      email: SITE.email,
+      contactType: 'customer service',
+      areaServed: 'TW',
+      availableLanguage: ['zh-Hant', 'zh-TW'],
+    },
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -185,9 +219,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       }
     />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href={`${SITE.url}/llms.txt`} />
     <link rel="icon" type="image/png" href="/images/logo-favicon.png" />
     <link rel="apple-touch-icon" href="/images/logo-favicon.png" />
     <meta name="theme-color" content="#000000" />
+    <meta name="geo.region" content="TW" />
+    <meta name="geo.placename" content="臺中市, 臺北市, 嘉義市" />
     <meta name="google-site-verification" content="LURyN5jeNYrftvDRG6jmAF0VleD_kCTJU_CaKDkwwUw" />
 
     {preloadPoster && <link rel="preload" as="image" href={preloadPoster} />}
@@ -200,6 +237,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:alt" content={title} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

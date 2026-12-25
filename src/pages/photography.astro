@@ -16,6 +16,31 @@ const photos = [
   { src: '/images/gallery/photo-11.jpg', alt: '演出人物側寫' },
   { src: '/images/gallery/photo-12.jpg', alt: '音樂廳舞台逆光長笛獨奏攝影' },
 ];
+
+const gallerySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: '山峰傳媒工作室平面攝影作品集',
+  url: `${SITE.url}/photography`,
+  description:
+    '山峰傳媒工作室平面攝影作品集，涵蓋商業活動紀實、研討會紀錄、企業與演奏家形象肖像及音樂會藝文演出攝影。',
+  creator: { '@id': `${SITE.url}/#organization` },
+  associatedMedia: photos.map((p) => ({
+    '@type': 'ImageObject',
+    contentUrl: `${SITE.url}${p.src}`,
+    description: p.alt,
+    creator: { '@id': `${SITE.url}/#organization` },
+  })),
+};
+
+const photoServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: '商業活動、研討會與人物形象平面攝影',
+  provider: { '@id': `${SITE.url}/#organization` },
+  areaServed: '臺灣',
+  description: '提供商業活動與研討會紀實、演奏家與企業形象肖像、音樂會與藝文演出平面攝影與逐張調色交付。',
+};
 ---
 
 <BaseLayout
@@ -23,6 +48,7 @@ const photos = [
   description="山峰傳媒工作室提供商業活動攝影、研討會紀錄、企業與演奏家個人形象照及音樂會藝文演出平面攝影。服務臺北、臺中、嘉義及全臺。"
   canonicalPath="/photography"
   ogImage="/images/gallery/photo-06.jpg"
+  jsonLd={[gallerySchema, photoServiceSchema]}
 >
   <section class="border-b border-white/10 bg-black pt-14 pb-12 sm:pt-20 sm:pb-14">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">

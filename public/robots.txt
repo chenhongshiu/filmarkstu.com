@@ -1,4 +1,42 @@
+# 開放所有主流搜尋引擎與 AI 搜尋引擎（GEO）收錄
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://www.filmarkstu.com/sitemap-index.xml
+
+# AI 搜尋引擎官方索引文件
+# https://www.filmarkstu.com/llms.txt
+# https://www.filmarkstu.com/llms-full.txt
