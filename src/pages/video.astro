@@ -3,8 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import YouTubeCard from '../components/YouTubeCard.astro';
 import { SITE, VIDEO_PROJECTS, SELECTED_INSTITUTIONS, type VideoCategory } from '../data/site';
 
-const featuredVideos = VIDEO_PROJECTS.filter((v) => v.featured);
-
 const categoryNames: ('全部' | VideoCategory)[] = [
   '全部',
   '大學與研究計畫',
@@ -76,7 +74,7 @@ const faqSchema = {
   canonicalPath="/video"
   jsonLd={[serviceSchema, videoListSchema, faqSchema]}
 >
-  <!-- 頁首 -->
+  <!-- 頁首與頂部分類篩選 -->
   <section class="border-b border-white/10 bg-black pt-14 pb-12 sm:pt-20 sm:pb-14">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -85,7 +83,7 @@ const faqSchema = {
             影片作品
           </h1>
           <p class="mt-3.5 max-w-2xl text-base sm:text-lg text-[#86868b]">
-            涵蓋大學與研究計畫成果影片、企業與公部門紀錄及劇情短片創作。
+            點選下方分類，瀏覽對應類型的實拍作品。
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
@@ -95,19 +93,27 @@ const faqSchema = {
           </a>
         </div>
       </div>
+
+      <!-- 分類篩選（簡潔不含數字） -->
+      <div class="mt-10 flex flex-wrap gap-2.5" id="video-filters" role="tablist" aria-label="作品分類篩選">
+        {categoryNames.map((cat, idx) => (
+          <button
+            type="button"
+            data-filter={cat}
+            class={`filter-btn ${idx === 0 ? 'filter-tab-active' : 'filter-tab'}`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- 頂部：精選代表作品 -->
+  <!-- 完整全部影片作品（精選代表作置頂，其餘全部作品連續呈現） -->
   <section class="bg-black py-16 sm:py-24">
     <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
-      <div class="pb-10 border-b border-white/10">
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7]">
-          精選代表作品
-        </h2>
-      </div>
-      <div class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
-        {featuredVideos.map((project) => (
+      <div class="grid gap-x-10 gap-y-14 md:grid-cols-2" id="video-grid">
+        {VIDEO_PROJECTS.map((project) => (
           <YouTubeCard project={project} />
         ))}
       </div>
@@ -156,41 +162,6 @@ const faqSchema = {
             </summary>
             <p class="mt-3 text-base sm:text-lg leading-relaxed text-[#a1a1a6]">{item.a}</p>
           </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 最下方：全部影片作品集（含首頁精選作品與分類篩選） -->
-  <section id="archive" class="border-t border-white/10 bg-[#0d0d10] py-20 sm:py-24">
-    <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7]">
-            全部影片作品
-          </h2>
-          <p class="mt-2 text-base text-[#86868b]">
-            點選分類瀏覽完整大學研究計畫、公部門與公益紀錄及劇情短片作品。
-          </p>
-        </div>
-
-        <!-- 分類篩選（簡潔不含數字） -->
-        <div class="flex flex-wrap gap-2.5" id="video-filters" role="tablist" aria-label="作品分類篩選">
-          {categoryNames.map((cat, idx) => (
-            <button
-              type="button"
-              data-filter={cat}
-              class={`filter-btn ${idx === 0 ? 'filter-tab-active' : 'filter-tab'}`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" id="video-grid">
-        {VIDEO_PROJECTS.map((project) => (
-          <YouTubeCard project={project} compact />
         ))}
       </div>
     </div>
