@@ -16,6 +16,7 @@ interface Props {
   preloadPoster?: string;
   breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   preloadPoster,
   breadcrumbs,
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const cleanPath = canonicalPath === '/' ? '' : canonicalPath.replace(/\/$/, '');
@@ -174,8 +176,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta
+      name="robots"
+      content={
+        noindex
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      }
+    />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/png" href="/images/logo-favicon.png" />
     <link rel="apple-touch-icon" href="/images/logo-favicon.png" />
     <meta name="theme-color" content="#000000" />
