@@ -1,5 +1,5 @@
-# 301 Permanent Redirects: Apex to www canonical + legacy Wix & retired URLs
-https://filmarkstu.com/* https://www.filmarkstu.com/:splat 301
+# 301 Permanent Redirects from legacy Wix & retired URLs
+# (Note: apex filmarkstu.com -> https://www.filmarkstu.com 301 is handled by Cloudflare Zone Redirect Rules; Workers _redirects only allows relative paths.)
 /blank-6 /about 301
 /blank-7 /equipment 301
 /portfolio /video 301
