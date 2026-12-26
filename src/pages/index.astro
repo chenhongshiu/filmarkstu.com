@@ -73,10 +73,10 @@ const services = [
 >
   <!-- 第一＋二屏整合電影舞台：影片固定原地，透過獨立純黑漸層幕在 iOS／Android／桌機 100% 絲滑淡出 -->
   <section id="hero-cinema" class="relative bg-black border-b border-white/10">
-    <!-- 背景層：sticky top-[61px] 精準貼齊導覽列下方固定不動，影片絕不跟著滑上去 -->
+    <!-- 背景層：sticky top-[69px] 精準貼齊導覽列下方固定不動，影片絕不跟著滑上去 -->
     <div
       id="hero-sticky-bg"
-      class="sticky top-[61px] z-0 h-[calc(100svh-61px)] w-full overflow-hidden pointer-events-none bg-black"
+      class="sticky top-[69px] z-0 h-[calc(100svh-69px)] w-full overflow-hidden pointer-events-none bg-black"
     >
       <div
         id="hero-video-layer"
@@ -115,68 +115,68 @@ const services = [
       />
     </div>
 
-    <!-- 前景透明層：重疊於固定影片之上，背景完全透明，只有文字與深炭毛玻璃卡片往上滑過漸層覆蓋 -->
-    <div class="relative z-10 -mt-[calc(100svh-61px)]">
+    <!-- 前景透明層：重疊於固定影片之上，背景完全透明，只有大字與深炭毛玻璃卡片往上滑過漸層覆蓋 -->
+    <div class="relative z-10 -mt-[calc(100svh-69px)]">
       <!-- 封面標題區：直式精準銜接於 16:9 影片正下方；橫式寬螢幕停靠於畫面下緣 -->
       <div class="hero-title-anchor">
-        <div class="mx-auto w-full max-w-[1320px] px-7 sm:px-10">
-          <h1 class="text-[1.875rem] sm:text-[2.75rem] lg:text-[3.375rem] font-semibold tracking-[-0.03em] leading-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
+        <div class="mx-auto w-full max-w-[1320px] px-6 sm:px-10">
+          <h1 class="text-[clamp(1.875rem,8vw,2.25rem)] sm:text-[3.25rem] lg:text-[4rem] font-semibold tracking-[-0.03em] leading-[1.15] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
             影片製作・音樂會攝影
           </h1>
-          <p class="mt-3 text-base sm:text-lg tracking-[0.02em] leading-relaxed text-[#d1d1d6] [text-shadow:0_1px_14px_rgba(0,0,0,0.65)]">
+          <p class="mt-3.5 text-[1.125rem] sm:text-[1.375rem] tracking-[0.02em] leading-relaxed text-[#e0e0e6] [text-shadow:0_1px_14px_rgba(0,0,0,0.65)]">
             <span>大學研究計畫・企業形象・活動紀實</span><span class="hidden sm:inline">｜</span><br class="sm:hidden" /><span>臺北・臺中・嘉義・全臺</span>
           </p>
         </div>
       </div>
 
-      <!-- 服務項目：字數極簡、字體放大，在手機、直式 iPad 與電腦皆舒適好讀 -->
-      <div id="services" class="scroll-mt-20 pt-11 pb-20 sm:pt-14 sm:pb-24 lg:pt-14 lg:pb-28">
-        <div class="mx-auto max-w-[1320px] px-7 md:px-6 lg:px-10">
-          <div class="mb-8 sm:mb-10 lg:mb-12 reveal-up max-w-[460px] mx-auto md:max-w-none">
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#f5f5f7]">
+      <!-- 服務項目：真正大字版（20px 內文、28–30px 標題、18px 按鈕）；直式置中舒適寬度、橫式寬平板與桌機三欄並列 -->
+      <div id="services" class="scroll-mt-20 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-16 lg:pb-28">
+        <div class="mx-auto max-w-[1320px] px-6 sm:px-10">
+          <div class="mb-9 sm:mb-12 reveal-up max-w-[560px] mx-auto lg:max-w-none">
+            <h2 class="text-4xl sm:text-[2.75rem] font-semibold tracking-[-0.03em] text-[#f5f5f7]">
               服務項目
             </h2>
           </div>
 
-          <!-- 全寬度零死角大字網格：手機單欄鎖定 460px；768px+ 平板直橫向與桌機三欄並列且全維持 16px–18px 大字 -->
-          <div class="max-w-[460px] mx-auto md:max-w-none grid gap-5 md:grid-cols-3 md:gap-4 lg:gap-6">
+          <!-- 手機與直式平板：置中 560px 精選單欄（大字 20px 絕不縮水、絕不拉寬）；橫式平板與桌機 (>=1024px)：三欄大字並列 -->
+          <div class="max-w-[560px] mx-auto lg:max-w-none grid gap-6 lg:grid-cols-3 lg:gap-6">
             {services.map((item, idx) => (
               <div
                 style={`--reveal-delay: ${idx * 85}ms;`}
-                class={`reveal-up flex flex-col justify-between p-7 md:p-5 lg:p-8 xl:p-9 backdrop-blur-xl ${
+                class={`reveal-up flex flex-col justify-between p-8 sm:p-9 backdrop-blur-xl ${
                   item.primary ? 'studio-card-featured' : 'studio-card'
                 }`}
               >
                 <div>
-                  <div class="border-b border-white/12 pb-3.5">
-                    <span class="text-sm lg:text-base font-semibold tabular-nums tracking-[0.06em] text-[#a8a8b0]">{item.num}</span>
+                  <div class="border-b border-white/14 pb-4">
+                    <span class="text-base font-semibold tabular-nums tracking-[0.06em] text-[#b4b4bb]">{item.num}</span>
                   </div>
 
-                  <h3 class="mt-5 text-2xl md:text-[1.35rem] lg:text-[1.625rem] font-semibold tracking-[-0.025em] text-white leading-snug">
+                  <h3 class="mt-6 text-[1.75rem] lg:text-[1.875rem] font-semibold tracking-[-0.025em] text-white leading-snug">
                     {item.title}
                   </h3>
 
-                  <ul class="mt-5 space-y-3 text-[1.0625rem] md:text-base lg:text-lg leading-relaxed text-[#e5e5ea]">
+                  <ul class="mt-6 space-y-3.5 text-xl lg:text-[1.2rem] xl:text-xl leading-relaxed text-[#f0f0f5]">
                     {item.points.map((pt) => (
-                      <li class="flex items-start gap-2.5">
-                        <span class="mt-3 h-1.5 w-1.5 shrink-0 bg-white/75" aria-hidden="true"></span>
+                      <li class="flex items-start gap-3">
+                        <span class="mt-3.5 h-1.5 w-1.5 shrink-0 bg-white/80" aria-hidden="true"></span>
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div class="mt-8 lg:mt-10 pt-2">
+                <div class="mt-9 pt-2">
                   <a
                     href={item.href}
                     class={
                       item.primary
-                        ? 'btn-primary w-full !justify-between md:!px-4 lg:!px-7'
-                        : 'btn-outline w-full !justify-between md:!px-4 lg:!px-7'
+                        ? 'btn-primary w-full !justify-between'
+                        : 'btn-outline w-full !justify-between'
                     }
                   >
                     <span>{item.cta}</span>
-                    <svg class="btn-arrow h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg class="btn-arrow h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
                     </svg>
                   </a>
@@ -189,47 +189,49 @@ const services = [
     </div>
   </section>
 
-  <!-- 第三屏：精選影片作品（僅放 4 部最具代表性的高畫質作品） -->
-  <section class="bg-black py-20 sm:py-28">
-    <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
+  <!-- 第三屏：精選影片作品（Apple 章節感：大字標題＋充裕黑場留白＋緩出進場） -->
+  <section class="bg-black py-24 sm:py-32">
+    <div class="mx-auto max-w-[1320px] px-6 sm:px-10">
+      <div class="reveal-up flex flex-wrap items-center justify-between gap-4 pb-10 border-b border-white/10">
+        <h2 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#f5f5f7]">
           精選影片作品
         </h2>
         <a href="/video" class="btn-outline">
           <span>更多影片</span>
-          <svg class="btn-arrow h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="btn-arrow h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
           </svg>
         </a>
       </div>
 
-      <div class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
-        {featuredVideos.map((project) => (
-          <YouTubeCard project={project} />
+      <div class="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
+        {featuredVideos.map((project, idx) => (
+          <div class="reveal-up" style={`--reveal-delay: ${(idx % 2) * 90}ms;`}>
+            <YouTubeCard project={project} />
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 第四屏：平面攝影精選（100% 依各照片原始長寬比呈現，絕不誤裁構圖） -->
-  <section class="border-y border-white/10 bg-[#0d0d10] py-20 sm:py-28">
-    <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
+  <!-- 第四屏：平面攝影精選（純黑與深炭層次交錯，原比例零裁切呈現） -->
+  <section class="bg-[#0a0a0d] py-24 sm:py-32">
+    <div class="mx-auto max-w-[1320px] px-6 sm:px-10">
+      <div class="reveal-up flex flex-wrap items-center justify-between gap-4 pb-10 border-b border-white/10">
+        <h2 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#f5f5f7]">
           平面攝影精選
         </h2>
         <a href="/photography" class="btn-outline">
           <span>更多照片</span>
-          <svg class="btn-arrow h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="btn-arrow h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
           </svg>
         </a>
       </div>
 
-      <div class="mt-12 space-y-6">
+      <div class="mt-14 space-y-6">
         <!-- 上排：2 張 3:2 橫幅原比例呈現（零裁切） -->
-        <div class="grid gap-6 md:grid-cols-2">
+        <div class="reveal-up grid gap-6 md:grid-cols-2">
           <a href="/photography" class="group overflow-hidden border border-white/10 bg-black block">
             <img
               src="/images/gallery/photo-01.jpg"
@@ -253,7 +255,7 @@ const services = [
         </div>
 
         <!-- 下排：3 張 2:3 直幅原比例呈現（完整保留鋼琴、大提琴與構圖，零裁切） -->
-        <div class="grid gap-6 sm:grid-cols-3">
+        <div class="reveal-up grid gap-6 sm:grid-cols-3" style="--reveal-delay: 80ms;">
           <a href="/photography" class="group overflow-hidden border border-white/10 bg-black block">
             <img
               src="/images/gallery/photo-02.jpg"
@@ -289,73 +291,85 @@ const services = [
     </div>
   </section>
 
-  <!-- 第五屏：團隊與拍攝規格（完整 2.35:1 寬銀幕實拍無裁切呈現） -->
-  <section class="bg-black py-20 sm:py-28">
-    <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-      <div class="grid gap-10 md:grid-cols-12 md:items-center lg:gap-12">
-        <div class="md:col-span-5">
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.2] text-[#f5f5f7]">
-            團隊與拍攝規格
-          </h2>
-          <p class="mt-5 text-lg sm:text-xl leading-relaxed text-[#e0e0e6]">
-            配備 SONY FX5（Netflix 認證電影機，支援 RAW 錄製）與完整燈光收音器材，從企劃拍攝到調色皆由核心團隊執行。
-          </p>
-          <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#a8a8b0]">
-            常駐臺北與臺中，服務全臺各地拍攝。
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-7">
-            <a href="/about" class="link-arrow">
-              <span>關於我們</span>
-              <span class="btn-arrow">→</span>
-            </a>
-            <a href="/equipment" class="link-arrow">
-              <span>器材清單</span>
-              <span class="btn-arrow">→</span>
-            </a>
-          </div>
-        </div>
+  <!-- 第五屏：團隊與拍攝規格（Apple 寬銀幕隨捲動展開過場 ＋ 三欄大字規格條） -->
+  <section class="bg-black py-24 sm:py-36 overflow-x-clip">
+    <div class="mx-auto max-w-[1320px] px-6 sm:px-10">
+      <div class="reveal-up max-w-3xl">
+        <h2 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] leading-[1.15] text-white">
+          團隊與拍攝規格
+        </h2>
+        <p class="mt-6 text-xl sm:text-2xl leading-relaxed text-[#a8a8b0]">
+          配備 <strong class="font-semibold text-white">SONY FX5 電影機</strong>（Netflix 認證、支援 RAW 錄製）與完整燈光收音器材，從現場拍攝到後期調色，全程由<strong class="font-semibold text-white">核心團隊執行</strong>。
+        </p>
+      </div>
 
-        <div class="md:col-span-7">
-          <div class="overflow-hidden border border-white/10 bg-[#0d0d10]">
-            <img
-              src="/images/concert-2.jpg"
-              alt="Steinway 鋼琴音樂會 4K 寬銀幕實拍畫面"
-              width="1600"
-              height="681"
-              class="w-full h-auto block"
-            />
-          </div>
+      <!-- 2.35:1 寬銀幕實拍畫面：隨捲動平滑展開放大，零裁切展現電影感 -->
+      <div id="cinema-scale-frame" class="mt-12 sm:mt-16 overflow-hidden bg-[#0a0a0d] will-change-transform">
+        <img
+          src="/images/concert-2.jpg"
+          alt="Steinway 鋼琴音樂會 4K 寬銀幕實拍畫面"
+          width="1600"
+          height="681"
+          loading="lazy"
+          class="w-full h-auto block"
+        />
+      </div>
+
+      <!-- Apple 經典三欄大字規格重點條 -->
+      <div class="reveal-up mt-14 sm:mt-16 grid gap-10 md:grid-cols-3 border-t border-white/12 pt-10">
+        <div>
+          <div class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-white">SONY FX5</div>
+          <p class="mt-2.5 text-lg sm:text-xl text-[#b4b4bb]">Netflix 認證電影機・支援 RAW</p>
         </div>
+        <div>
+          <div class="text-3xl sm:text-4xl font-semibold tabular-nums tracking-[-0.025em] text-white">NT$5,000 起</div>
+          <p class="mt-2.5 text-lg sm:text-xl text-[#b4b4bb]">音樂會靜音攝影與 4K 錄影</p>
+        </div>
+        <div>
+          <div class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-white">全臺拍攝</div>
+          <p class="mt-2.5 text-lg sm:text-xl text-[#b4b4bb]">常駐臺北與臺中・全臺服務</p>
+        </div>
+      </div>
+
+      <div class="reveal-up mt-12 flex flex-wrap items-center gap-8">
+        <a href="/about" class="link-arrow">
+          <span>關於我們</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="/equipment" class="link-arrow">
+          <span>器材清單</span>
+          <span class="btn-arrow">→</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- 第六屏：合作客戶與合作流程 -->
-  <section class="border-t border-white/10 bg-[#0d0d10] py-20 sm:py-28">
-    <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-      <div>
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#f5f5f7] mb-10">
+  <section class="bg-[#0a0a0d] py-24 sm:py-32">
+    <div class="mx-auto max-w-[1320px] px-6 sm:px-10">
+      <div class="reveal-up">
+        <h2 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#f5f5f7] mb-12">
           合作客戶與機構
         </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-6">
           {SELECTED_INSTITUTIONS.map((client) => (
-            <div class="text-lg sm:text-xl font-medium text-[#e5e5ea] border-b border-white/10 pb-3.5">
+            <div class="text-xl sm:text-2xl font-medium text-[#f0f0f5] border-b border-white/12 pb-4">
               {client}
             </div>
           ))}
         </div>
       </div>
 
-      <div class="mt-20 border-t border-white/10 pt-16">
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#f5f5f7] pb-10">
+      <div class="reveal-up mt-24 border-t border-white/10 pt-20">
+        <h2 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#f5f5f7] pb-12">
           合作流程
         </h2>
-        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {PROCESS_STEPS.map((item) => (
-            <div class="border-t border-white/15 pt-5">
-              <span class="text-sm font-semibold tabular-nums tracking-[0.08em] text-[#a8a8b0]">{item.step}</span>
-              <h3 class="mt-2 text-xl sm:text-2xl font-semibold text-[#f5f5f7]">{item.title}</h3>
-              <p class="mt-2.5 text-base sm:text-lg leading-relaxed text-[#b4b4bb]">{item.desc}</p>
+            <div class="border-t border-white/15 pt-6">
+              <span class="text-base font-semibold tabular-nums tracking-[0.08em] text-[#b4b4bb]">{item.step}</span>
+              <h3 class="mt-2.5 text-2xl font-semibold text-white">{item.title}</h3>
+              <p class="mt-3 text-lg sm:text-xl leading-relaxed text-[#c7c7cc]">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -364,13 +378,13 @@ const services = [
   </section>
 
   <!-- 底部行動呼籲 -->
-  <section class="border-t border-white/10 bg-black py-20 sm:py-24 lg:py-28">
-    <div class="mx-auto max-w-[1320px] px-7 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+  <section class="bg-black py-24 sm:py-32">
+    <div class="reveal-up mx-auto max-w-[1320px] px-6 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
       <div>
-        <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] text-white">
+        <h2 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
           有拍攝需求，歡迎聯繫。
         </h2>
-        <p class="mt-3 text-lg text-[#b4b4bb]">
+        <p class="mt-4 text-xl text-[#c7c7cc]">
           告知日期、地點與需求，快速為您報價。
         </p>
       </div>
@@ -421,7 +435,8 @@ const services = [
       }
     }
 
-    // 2. 影片原地固定不動，由獨立純黑遮幕（opacity 0 -> 1）平滑淡出；支援即時手指觸控追蹤與所有 iOS / Android / 桌機瀏覽器
+    // 2. 首頁影片固定原地平滑淡出 ＋ 第五屏寬銀幕隨捲動展開放大（Apple 電影頁手感）
+    const cinemaScaleFrame = document.getElementById('cinema-scale-frame');
     if (videoLayer && blackout) {
       let ticking = false;
       const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
@@ -445,6 +460,15 @@ const services = [
         videoLayer.style.opacity = String((1 - smooth).toFixed(4));
         if (!reducedMotion) {
           videoLayer.style.transform = `translate3d(0, 0, 0) scale(${(1 - smooth * 0.035).toFixed(4)})`;
+
+          // Apple 寬銀幕畫面隨進入視口平滑展開至 100%
+          if (cinemaScaleFrame) {
+            const rect = cinemaScaleFrame.getBoundingClientRect();
+            const progress = clamp((vh - rect.top) / (vh * 0.65), 0, 1);
+            const eased = 1 - Math.pow(1 - progress, 2.4);
+            const scale = 0.93 + eased * 0.07;
+            cinemaScaleFrame.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
+          }
         }
         videoLayer.style.visibility = smooth >= 0.995 ? 'hidden' : 'visible';
       };

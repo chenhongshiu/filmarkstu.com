@@ -31,7 +31,7 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     overflow-x: clip;
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
     font-weight: 400;
     line-height: 1.75;
   }
@@ -44,18 +44,18 @@
   }
 }
 
-/* Apple Pro 深色精品按鈕系統（純粹黑白銀高對比、大字好按、俐落直角） */
+/* Apple Pro 深色精品按鈕系統（高對比、大字好讀好按、俐落直角） */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  min-height: 3.375rem;
-  padding: 0.8rem 1.75rem;
+  min-height: 3.625rem;
+  padding: 0.9rem 1.85rem;
   background-color: #f5f5f7;
   color: #000000;
   border: 1px solid #f5f5f7;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -80,13 +80,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  min-height: 3.375rem;
-  padding: 0.8rem 1.75rem;
+  min-height: 3.625rem;
+  padding: 0.9rem 1.85rem;
   background-color: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
   color: #f5f5f7;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -97,7 +97,7 @@
 }
 
 .btn-outline:hover {
-  border-color: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.8);
   background-color: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
@@ -111,11 +111,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.56rem 1.3rem;
+  padding: 0.55rem 1.25rem;
   background-color: #f5f5f7;
   color: #000000;
   border: 1px solid #f5f5f7;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   transition: background-color 0.22s ease, border-color 0.22s ease;
@@ -139,11 +139,11 @@
 .link-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   padding-bottom: 0.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.36);
   color: #f5f5f7;
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   transition: border-color 0.24s ease, color 0.24s ease;
@@ -159,19 +159,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.7rem 1.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.78rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   background-color: rgba(255, 255, 255, 0.03);
-  color: #c7c7cc;
-  font-size: 1rem;
-  font-weight: 400;
+  color: #d1d1d6;
+  font-size: 1.125rem;
+  font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: all 0.22s ease;
 }
 
 .filter-tab:hover {
-  border-color: rgba(255, 255, 255, 0.56);
+  border-color: rgba(255, 255, 255, 0.6);
   color: #ffffff;
 }
 
@@ -179,11 +179,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.7rem 1.4rem;
+  padding: 0.78rem 1.5rem;
   border: 1px solid #f5f5f7;
   background-color: #f5f5f7;
   color: #000000;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -303,13 +303,13 @@
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.3), 0 32px 64px -22px rgba(0, 0, 0, 0.95);
 }
 
-/* Apple 風格平緩進場浮現動畫（僅在支援 JS 與非減少動態模式啟用） */
+/* Apple 風格平緩進場浮現動畫（含細微縮放展開，僅在支援 JS 與非減少動態模式啟用） */
 .reveal-up {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
     border-color 0.28s ease 0ms,
     box-shadow 0.28s ease 0ms;
   will-change: opacity, transform;
@@ -317,7 +317,7 @@
 
 html.js-reveal .reveal-up:not(.is-visible) {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 26px, 0) scale(0.985);
 }
 
 @media (prefers-reduced-motion: reduce) {

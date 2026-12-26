@@ -53,8 +53,8 @@ const photoServiceSchema = {
   <section class="border-b border-white/10 bg-black pt-14 pb-12 sm:pt-20 sm:pb-14">
     <div class="mx-auto max-w-[1320px] px-7 sm:px-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
       <div>
-        <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">平面攝影作品</h1>
-        <p class="mt-3 text-lg text-[#b4b4bb]">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-white">平面攝影作品</h1>
+        <p class="mt-3.5 text-xl text-[#c7c7cc]">
           活動紀實・人物形象・音樂會舞台
         </p>
       </div>
@@ -90,8 +90,8 @@ const photoServiceSchema = {
   <section class="border-t border-white/10 bg-black py-16 sm:py-20">
     <div class="mx-auto max-w-[1320px] px-7 sm:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-white">洽詢平面攝影報價</h2>
-        <p class="mt-2 text-lg text-[#b4b4bb]">依拍攝時數與地點提供報價。</p>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-white">洽詢平面攝影報價</h2>
+        <p class="mt-2.5 text-xl text-[#c7c7cc]">依拍攝時數與地點提供報價。</p>
       </div>
       <div class="flex flex-wrap gap-3.5">
         <a
@@ -119,12 +119,12 @@ const photoServiceSchema = {
     class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/96 backdrop-blur-2xl px-4 py-16 sm:px-14"
   >
     <div class="absolute top-0 inset-x-0 flex items-center justify-between px-6 py-5 sm:px-10">
-      <div id="lightbox-counter" class="text-sm sm:text-base font-medium tabular-nums tracking-[0.08em] text-[#b4b4bb]"></div>
+      <div id="lightbox-counter" class="text-base sm:text-lg font-medium tabular-nums tracking-[0.08em] text-[#c7c7cc]"></div>
       <button
         id="lightbox-close"
         type="button"
         aria-label="關閉預覽"
-        class="btn-outline !min-h-[40px] !px-4 !py-1.5 !text-sm"
+        class="btn-outline !min-h-[44px] !px-5 !py-2 !text-base"
       >
         關閉 ✕
       </button>
@@ -134,7 +134,7 @@ const photoServiceSchema = {
       id="lightbox-prev"
       type="button"
       aria-label="上一張作品"
-      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-black/70 text-[#f5f5f7] backdrop-blur-md hover:border-white hover:bg-white hover:text-black transition-all cursor-pointer"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 inline-flex h-12 w-12 items-center justify-center border border-white/25 bg-black/75 text-xl text-[#f5f5f7] backdrop-blur-md hover:border-white hover:bg-white hover:text-black transition-all cursor-pointer"
     >
       ←
     </button>
@@ -145,12 +145,12 @@ const photoServiceSchema = {
       id="lightbox-next"
       type="button"
       aria-label="下一張作品"
-      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-black/70 text-[#f5f5f7] backdrop-blur-md hover:border-white hover:bg-white hover:text-black transition-all cursor-pointer"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 inline-flex h-12 w-12 items-center justify-center border border-white/25 bg-black/75 text-xl text-[#f5f5f7] backdrop-blur-md hover:border-white hover:bg-white hover:text-black transition-all cursor-pointer"
     >
       →
     </button>
 
-    <p id="lightbox-caption" class="mt-5 text-center text-base text-[#d1d1d6] tracking-[0.02em]"></p>
+    <p id="lightbox-caption" class="mt-5 text-center text-lg text-[#e0e0e6] tracking-[0.02em]"></p>
   </div>
 
   <script>

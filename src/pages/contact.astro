@@ -22,10 +22,10 @@ const contactSchema = {
       <div class="grid gap-12 md:grid-cols-12 lg:gap-14">
         <!-- 左側聯絡資訊 -->
         <div class="md:col-span-5">
-          <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-white">
             聯絡與報價
           </h1>
-          <p class="mt-5 text-lg sm:text-xl leading-relaxed text-[#c7c7cc]">
+          <p class="mt-5 text-xl leading-relaxed text-[#d1d1d6]">
             常駐臺北與臺中，全臺皆可拍攝。加 LINE 回覆最快，也可填寫表單。
           </p>
 
@@ -41,15 +41,15 @@ const contactSchema = {
             </a>
           </div>
 
-          <dl class="mt-10 divide-y divide-white/10 border-y border-white/10 text-lg">
+          <dl class="mt-10 divide-y divide-white/10 border-y border-white/10 text-xl">
             <div class="py-4 flex items-baseline justify-between gap-4">
-              <dt class="text-[#a8a8b0]">行動電話</dt>
+              <dt class="text-[#b4b4bb]">行動電話</dt>
               <dd>
                 <a href={`tel:${SITE.phoneRaw}`} class="font-medium text-white hover:underline">{SITE.phone}</a>
               </dd>
             </div>
             <div class="py-4 flex items-baseline justify-between gap-4">
-              <dt class="text-[#a8a8b0]">電子信箱</dt>
+              <dt class="text-[#b4b4bb]">電子信箱</dt>
               <dd>
                 <a href={`mailto:${SITE.email}`} class="font-medium text-white hover:underline break-all">{SITE.email}</a>
               </dd>
@@ -60,52 +60,52 @@ const contactSchema = {
         <!-- 右側表單 -->
         <div class="md:col-span-7 lg:pl-6">
           <form id="contact-form" class="studio-card space-y-8 p-7 sm:p-10">
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-white">線上詢價單</h2>
+            <h2 class="text-3xl font-semibold tracking-[-0.02em] text-white">線上詢價單</h2>
             <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
             <div class="grid gap-8 sm:grid-cols-2">
               <div>
-                <label for="name" class="block text-base font-medium text-[#e0e0e6] mb-2">聯絡人稱呼 *</label>
+                <label for="name" class="block text-lg font-medium text-[#e5e5ea] mb-2">聯絡人稱呼 *</label>
                 <input
                   id="name"
                   name="name"
                   type="text"
                   required
                   placeholder="例如：林小姐 / 陳教授"
-                  class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 text-lg text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
+                  class="w-full h-[58px] border-b border-white/25 bg-transparent py-3 text-xl text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
                 />
               </div>
               <div>
-                <label for="phone" class="block text-base font-medium text-[#e0e0e6] mb-2">聯絡電話或 LINE *</label>
+                <label for="phone" class="block text-lg font-medium text-[#e5e5ea] mb-2">聯絡電話或 LINE *</label>
                 <input
                   id="phone"
                   name="phone"
                   type="text"
                   required
                   placeholder="09xx-xxx-xxx"
-                  class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 text-lg text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
+                  class="w-full h-[58px] border-b border-white/25 bg-transparent py-3 text-xl text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div class="grid gap-8 sm:grid-cols-2">
               <div>
-                <label for="email" class="block text-base font-medium text-[#e0e0e6] mb-2">電子信箱</label>
+                <label for="email" class="block text-lg font-medium text-[#e5e5ea] mb-2">電子信箱</label>
                 <input
                   id="email"
                   name="email"
                   type="email"
                   placeholder="選填（寄報價單用）"
-                  class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 text-lg text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
+                  class="w-full h-[58px] border-b border-white/25 bg-transparent py-3 text-xl text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
                 />
               </div>
               <div>
-                <label for="service" class="block text-base font-medium text-[#e0e0e6] mb-2">需求項目 *</label>
+                <label for="service" class="block text-lg font-medium text-[#e5e5ea] mb-2">需求項目 *</label>
                 <select
                   id="service"
                   name="service"
                   required
-                  class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 text-lg text-white focus:border-white focus:outline-none cursor-pointer"
+                  class="w-full h-[58px] border-b border-white/25 bg-transparent py-3 text-xl text-white focus:border-white focus:outline-none cursor-pointer"
                 >
                   <option class="bg-[#0d0d10] text-white" value="影片製作・形象紀錄">影片製作・形象紀錄</option>
                   <option class="bg-[#0d0d10] text-white" value="音樂會攝影・4K 錄影">音樂會攝影・4K 錄影</option>
@@ -116,14 +116,14 @@ const contactSchema = {
             </div>
 
             <div>
-              <label for="message" class="block text-base font-medium text-[#e0e0e6] mb-2">日期、地點與需求說明 *</label>
+              <label for="message" class="block text-lg font-medium text-[#e5e5ea] mb-2">日期、地點與需求說明 *</label>
               <textarea
                 id="message"
                 name="message"
                 rows="4"
                 required
                 placeholder="請簡述拍攝日期、縣市地點與需求..."
-                class="w-full border-b border-white/25 bg-transparent py-3 text-lg text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
+                class="w-full border-b border-white/25 bg-transparent py-3 text-xl text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
               ></textarea>
             </div>
 
