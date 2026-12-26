@@ -39,24 +39,24 @@ const aboutSchema = {
         <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
           關於山峰傳媒工作室
         </h1>
-        <p class="mt-6 text-base sm:text-lg leading-relaxed text-[#c7c7cc]">
-          由導演兼攝影師陳泓旭創立，結合音樂學背景與影視製作專業，專注於大學研究計畫成果影片、企業形象、公部門活動紀錄與音樂會攝影錄影。團隊常駐臺北與臺中，承接臺北、臺中、嘉義及全臺各地委託。
+        <p class="mt-6 text-lg sm:text-xl leading-relaxed text-[#e0e0e6]">
+          專注於大學研究計畫、企業形象、活動紀錄與音樂會拍攝。常駐臺北與臺中，服務全臺各地。
         </p>
 
         <div class="mt-10 grid gap-8 sm:grid-cols-2 border-t border-white/10 pt-8">
           <div>
-            <h2 class="text-lg font-semibold text-white">創辦人背景</h2>
-            <ul class="mt-3 space-y-2.5 text-base text-[#c7c7cc]">
-              <li>陳泓旭｜創辦人・導演・攝影・剪輯</li>
+            <h2 class="text-xl font-semibold text-white">創辦人</h2>
+            <ul class="mt-3 space-y-2.5 text-base sm:text-lg text-[#e0e0e6]">
+              <li>陳泓旭｜導演・攝影・剪輯</li>
               <li>世新大學 廣播電視電影學系研究所</li>
               <li>國立嘉義大學 音樂學系</li>
             </ul>
           </div>
           <div>
-            <h2 class="text-lg font-semibold text-white">獲獎與入圍紀錄</h2>
-            <ul class="mt-3 space-y-2.5 text-base text-[#c7c7cc]">
-              <li>2024 臺中市「水湳藝術拍拍走」微影片比賽 — 首獎</li>
-              <li>2024 第四屆有事青年節「36 小時影像不停拍」— 入圍</li>
+            <h2 class="text-xl font-semibold text-white">獲獎與入圍</h2>
+            <ul class="mt-3 space-y-2.5 text-base sm:text-lg text-[#e0e0e6]">
+              <li>2024 臺中市「水湳藝術拍拍走」首獎</li>
+              <li>2024 有事青年節「36 小時影像不停拍」入圍</li>
             </ul>
           </div>
         </div>
@@ -114,8 +114,8 @@ const aboutSchema = {
             </div>
             <div class="p-6">
               <h3 class="text-2xl font-semibold text-white">{member.name}</h3>
-              <p class="mt-1 text-sm font-medium text-[#86868b]">{member.role}</p>
-              <p class="mt-3 text-[0.9375rem] leading-relaxed text-[#a1a1a6]">{member.bio}</p>
+              <p class="mt-1 text-base font-medium text-[#a8a8b0]">{member.role}</p>
+              <p class="mt-3 text-base sm:text-lg leading-relaxed text-[#d1d1d6]">{member.bio}</p>
             </div>
           </article>
         ))}

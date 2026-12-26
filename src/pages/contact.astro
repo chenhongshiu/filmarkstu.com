@@ -23,10 +23,10 @@ const contactSchema = {
         <!-- 左側聯絡資訊 -->
         <div class="md:col-span-5">
           <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
-            聯絡與報價諮詢
+            聯絡與報價
           </h1>
-          <p class="mt-5 text-base sm:text-lg leading-relaxed text-[#a1a1a6]">
-            團隊常駐臺北與臺中，臺北、臺中、嘉義及全臺皆可拍攝。直接加入 LINE 官方帳號回覆最快，亦可填寫右側表單與我們聯繫。
+          <p class="mt-5 text-lg sm:text-xl leading-relaxed text-[#c7c7cc]">
+            常駐臺北與臺中，全臺皆可拍攝。加 LINE 回覆最快，也可填寫表單。
           </p>
 
           <div class="mt-8">
@@ -41,17 +41,17 @@ const contactSchema = {
             </a>
           </div>
 
-          <dl class="mt-10 divide-y divide-white/10 border-y border-white/10 text-base sm:text-lg">
-            <div class="py-4 flex items-baseline justify-between">
-              <dt class="text-[#86868b]">行動電話</dt>
+          <dl class="mt-10 divide-y divide-white/10 border-y border-white/10 text-lg">
+            <div class="py-4 flex items-baseline justify-between gap-4">
+              <dt class="text-[#a8a8b0]">行動電話</dt>
               <dd>
-                <a href={`tel:${SITE.phoneRaw}`} class="font-medium text-[#f5f5f7] hover:text-white transition-colors">{SITE.phone}</a>
+                <a href={`tel:${SITE.phoneRaw}`} class="font-medium text-white hover:underline">{SITE.phone}</a>
               </dd>
             </div>
-            <div class="py-4 flex items-baseline justify-between">
-              <dt class="text-[#86868b]">電子信箱</dt>
+            <div class="py-4 flex items-baseline justify-between gap-4">
+              <dt class="text-[#a8a8b0]">電子信箱</dt>
               <dd>
-                <a href={`mailto:${SITE.email}`} class="font-medium text-[#f5f5f7] hover:text-white transition-colors">{SITE.email}</a>
+                <a href={`mailto:${SITE.email}`} class="font-medium text-white hover:underline break-all">{SITE.email}</a>
               </dd>
             </div>
           </dl>
@@ -65,69 +65,69 @@ const contactSchema = {
 
             <div class="grid gap-8 sm:grid-cols-2">
               <div>
-                <label for="name" class="block text-sm font-medium text-[#c7c7cc] mb-2">聯絡人稱呼 *</label>
+                <label for="name" class="block text-base font-medium text-[#e0e0e6] mb-2">聯絡人稱呼 *</label>
                 <input
                   id="name"
                   name="name"
                   type="text"
                   required
                   placeholder="例如：林小姐 / 陳教授"
-                  class="w-full border-b border-white/25 bg-transparent py-3 text-base sm:text-lg text-white placeholder-[#6e6e73] focus:border-white focus:outline-none"
+                  class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 text-lg text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
                 />
               </div>
               <div>
-                <label for="phone" class="block text-sm font-medium text-[#c7c7cc] mb-2">聯絡電話或 LINE *</label>
+                <label for="phone" class="block text-base font-medium text-[#e0e0e6] mb-2">聯絡電話或 LINE *</label>
                 <input
                   id="phone"
                   name="phone"
                   type="text"
                   required
                   placeholder="09xx-xxx-xxx"
-                  class="w-full border-b border-white/25 bg-transparent py-3 text-base sm:text-lg text-white placeholder-[#6e6e73] focus:border-white focus:outline-none"
+                  class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 text-lg text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div class="grid gap-8 sm:grid-cols-2">
               <div>
-                <label for="email" class="block text-sm font-medium text-[#c7c7cc] mb-2">電子信箱</label>
+                <label for="email" class="block text-base font-medium text-[#e0e0e6] mb-2">電子信箱</label>
                 <input
                   id="email"
                   name="email"
                   type="email"
-                  placeholder="選填（寄送正式報價單用）"
-                  class="w-full h-[52px] border-b border-white/25 bg-transparent py-3 text-base sm:text-lg text-white placeholder-[#6e6e73] focus:border-white focus:outline-none"
+                  placeholder="選填（寄報價單用）"
+                  class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 text-lg text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
                 />
               </div>
               <div>
-                <label for="service" class="block text-sm font-medium text-[#c7c7cc] mb-2">需求項目 *</label>
+                <label for="service" class="block text-base font-medium text-[#e0e0e6] mb-2">需求項目 *</label>
                 <div class="relative">
                   <select
                     id="service"
                     name="service"
                     required
                     style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
-                    class="w-full h-[52px] border-b border-white/25 bg-transparent py-3 pr-8 text-base sm:text-lg text-white focus:border-white focus:outline-none cursor-pointer truncate"
+                    class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 pr-8 text-lg text-white focus:border-white focus:outline-none cursor-pointer truncate"
                   >
                     <option class="bg-[#0d0d10] text-white" value="影片製作・形象紀錄">影片製作・形象紀錄</option>
                     <option class="bg-[#0d0d10] text-white" value="音樂會攝影・4K 錄影">音樂會攝影・4K 錄影</option>
                     <option class="bg-[#0d0d10] text-white" value="商業與活動平面攝影">商業與活動平面攝影</option>
                     <option class="bg-[#0d0d10] text-white" value="其他客製合作">其他客製合作</option>
                   </select>
-                  <span class="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-xs text-[#a1a1a6]" aria-hidden="true">▾</span>
+                  <span class="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-sm text-[#c7c7cc]" aria-hidden="true">▾</span>
                 </div>
               </div>
             </div>
 
             <div>
-              <label for="message" class="block text-sm font-medium text-[#c7c7cc] mb-2">預計日期、地點與需求說明 *</label>
+              <label for="message" class="block text-base font-medium text-[#e0e0e6] mb-2">日期、地點與需求說明 *</label>
               <textarea
                 id="message"
                 name="message"
                 rows="4"
                 required
-                placeholder="請簡述拍攝日期、縣市地點與拍攝需求..."
-                class="w-full border-b border-white/25 bg-transparent py-3 text-base sm:text-lg text-white placeholder-[#6e6e73] focus:border-white focus:outline-none"
+                placeholder="請簡述拍攝日期、縣市地點與需求..."
+                class="w-full border-b border-white/25 bg-transparent py-3 text-lg text-white placeholder-[#8e8e96] focus:border-white focus:outline-none"
               ></textarea>
             </div>
 

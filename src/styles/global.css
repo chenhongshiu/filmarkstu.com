@@ -5,8 +5,8 @@
   --color-surface: #0d0d10;
   --color-surface-elevated: #141418;
   --color-ink: #f5f5f7;
-  --color-ink-secondary: #c7c7cc;
-  --color-muted: #86868b;
+  --color-ink-secondary: #e0e0e6;
+  --color-muted: #a8a8b0;
   --color-hairline: rgba(255, 255, 255, 0.1);
   --color-hairline-strong: rgba(255, 255, 255, 0.24);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro TC", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
@@ -20,6 +20,8 @@
     font-size: 16px;
     scroll-behavior: smooth;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -29,8 +31,9 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     overflow-x: clip;
+    font-size: 1.0625rem;
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.75;
   }
 
   h1, h2, h3, .font-editorial {
@@ -41,20 +44,20 @@
   }
 }
 
-/* Apple Pro 深色精品按鈕系統（純粹黑白銀高對比、零金邊、俐落直角） */
+/* Apple Pro 深色精品按鈕系統（純粹黑白銀高對比、大字好按、俐落直角） */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  min-height: 3.125rem;
-  padding: 0.75rem 1.85rem;
+  min-height: 3.375rem;
+  padding: 0.8rem 1.75rem;
   background-color: #f5f5f7;
   color: #000000;
   border: 1px solid #f5f5f7;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
@@ -77,15 +80,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  min-height: 3.125rem;
-  padding: 0.75rem 1.85rem;
-  background-color: rgba(255, 255, 255, 0.04);
+  min-height: 3.375rem;
+  padding: 0.8rem 1.75rem;
+  background-color: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
   color: #f5f5f7;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  font-size: 0.9375rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
@@ -94,8 +97,8 @@
 }
 
 .btn-outline:hover {
-  border-color: rgba(255, 255, 255, 0.72);
-  background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
 
@@ -108,13 +111,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.52rem 1.25rem;
+  padding: 0.56rem 1.3rem;
   background-color: #f5f5f7;
   color: #000000;
   border: 1px solid #f5f5f7;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
@@ -138,9 +141,9 @@
   align-items: center;
   gap: 0.45rem;
   padding-bottom: 0.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.34);
   color: #f5f5f7;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   transition: border-color 0.24s ease, color 0.24s ease;
@@ -156,11 +159,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: rgba(255, 255, 255, 0.02);
-  color: #a1a1a6;
-  font-size: 0.9375rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #c7c7cc;
+  font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -168,22 +171,106 @@
 }
 
 .filter-tab:hover {
-  border-color: rgba(255, 255, 255, 0.52);
-  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.56);
+  color: #ffffff;
 }
 
 .filter-tab-active {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.3rem;
+  padding: 0.7rem 1.4rem;
   border: 1px solid #f5f5f7;
   background-color: #f5f5f7;
   color: #000000;
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
+}
+
+/* 方向鎖定導覽列：所有直式裝置（手機與所有直式平板，含 iPad 第七代）一律顯示大字「選單」鈕；僅寬螢幕橫向 (>=1024px 且橫向) 顯示整排導覽列 */
+.nav-desktop-only {
+  display: none;
+}
+
+.nav-compact-only {
+  display: inline-flex;
+}
+
+@media (min-width: 1024px) and (orientation: landscape) {
+  .nav-desktop-only {
+    display: flex;
+  }
+
+  .nav-compact-only {
+    display: none !important;
+  }
+
+  .nav-drawer-container {
+    display: none !important;
+  }
+}
+
+/* 方向鎖定首頁電影舞台：直式一律上方 16:9 影片＋下方大標，橫式寬螢幕滿版放映，徹底防止 iPad 旋轉或重整跳版 */
+.hero-media-frame {
+  padding-top: 16px;
+}
+
+.hero-media-box {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.hero-title-anchor {
+  padding-top: calc(16px + 56.25vw + 24px);
+}
+
+.hero-portrait-grad {
+  display: block;
+}
+
+.hero-landscape-grad {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hero-media-frame {
+    padding-top: 20px;
+  }
+
+  .hero-title-anchor {
+    padding-top: calc(20px + 56.25vw + 28px);
+  }
+}
+
+@media (min-width: 1024px) and (orientation: landscape) {
+  .hero-media-frame {
+    padding-top: 0;
+    height: 100%;
+  }
+
+  .hero-media-box {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .hero-title-anchor {
+    padding-top: 0;
+    min-height: calc(100svh - 96px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 3rem;
+  }
+
+  .hero-portrait-grad {
+    display: none;
+  }
+
+  .hero-landscape-grad {
+    display: block;
+  }
 }
 
 /* 深炭鋁金屬精品卡片質感（微細頂部輪廓高光＋極致低調漸層深度，無俗氣金邊與發光） */

@@ -84,8 +84,8 @@ const faqSchema = {
           <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
             影片作品
           </h1>
-          <p class="mt-3.5 max-w-2xl text-base sm:text-lg text-[#86868b]">
-            點選下方分類，瀏覽對應類型的實拍作品。
+          <p class="mt-3 text-lg text-[#b4b4bb]">
+            依類型點選瀏覽實拍作品。
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
@@ -128,9 +128,9 @@ const faqSchema = {
       <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#f5f5f7] mb-8">
         合作客戶與機構
       </h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
         {SELECTED_INSTITUTIONS.map((name) => (
-          <div class="border-b border-white/10 pb-3.5 text-base sm:text-lg font-medium text-[#e5e5ea]">
+          <div class="border-b border-white/10 pb-3.5 text-lg sm:text-xl font-medium text-[#e5e5ea]">
             {name}
           </div>
         ))}
@@ -162,7 +162,7 @@ const faqSchema = {
               <span>{item.q}</span>
               <span class="text-lg text-[#86868b] group-open:rotate-45 transition-transform">+</span>
             </summary>
-            <p class="mt-3 text-base sm:text-lg leading-relaxed text-[#a1a1a6]">{item.a}</p>
+            <p class="mt-3 text-base sm:text-lg leading-relaxed text-[#c7c7cc]">{item.a}</p>
           </details>
         ))}
       </div>
