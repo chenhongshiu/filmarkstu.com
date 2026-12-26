@@ -185,3 +185,29 @@
   letter-spacing: 0.02em;
   cursor: pointer;
 }
+
+/* Apple 風格平緩進場浮現動畫（僅在支援 JS 與非減少動態模式啟用） */
+.reveal-up {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    border-color 0.25s ease 0ms;
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal-up:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .reveal-up:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-up {
+    transition: none;
+  }
+}
