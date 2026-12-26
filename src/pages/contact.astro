@@ -101,21 +101,17 @@ const contactSchema = {
               </div>
               <div>
                 <label for="service" class="block text-base font-medium text-[#e0e0e6] mb-2">需求項目 *</label>
-                <div class="relative">
-                  <select
-                    id="service"
-                    name="service"
-                    required
-                    style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
-                    class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 pr-8 text-lg text-white focus:border-white focus:outline-none cursor-pointer truncate"
-                  >
-                    <option class="bg-[#0d0d10] text-white" value="影片製作・形象紀錄">影片製作・形象紀錄</option>
-                    <option class="bg-[#0d0d10] text-white" value="音樂會攝影・4K 錄影">音樂會攝影・4K 錄影</option>
-                    <option class="bg-[#0d0d10] text-white" value="商業與活動平面攝影">商業與活動平面攝影</option>
-                    <option class="bg-[#0d0d10] text-white" value="其他客製合作">其他客製合作</option>
-                  </select>
-                  <span class="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-sm text-[#c7c7cc]" aria-hidden="true">▾</span>
-                </div>
+                <select
+                  id="service"
+                  name="service"
+                  required
+                  class="w-full h-[54px] border-b border-white/25 bg-transparent py-3 text-lg text-white focus:border-white focus:outline-none cursor-pointer"
+                >
+                  <option class="bg-[#0d0d10] text-white" value="影片製作・形象紀錄">影片製作・形象紀錄</option>
+                  <option class="bg-[#0d0d10] text-white" value="音樂會攝影・4K 錄影">音樂會攝影・4K 錄影</option>
+                  <option class="bg-[#0d0d10] text-white" value="商業與活動平面攝影">商業與活動平面攝影</option>
+                  <option class="bg-[#0d0d10] text-white" value="其他客製合作">其他客製合作</option>
+                </select>
               </div>
             </div>
 
