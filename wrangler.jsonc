@@ -1,6 +1,13 @@
 {
   "name": "filmarkstu-com",
   "compatibility_date": "2026-12-25",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "www.filmarkstu.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
