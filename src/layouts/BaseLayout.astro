@@ -268,7 +268,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   <body class="min-h-screen flex flex-col bg-black text-[#f5f5f7] selection:bg-white selection:text-black">
     <!-- 頂部 Apple Pro 深色毛玻璃導覽列 -->
     <header class="sticky top-0 z-50 border-b border-white/10 bg-black/82 backdrop-blur-xl">
-      <div class="mx-auto flex max-w-[1320px] items-center justify-between px-5 py-3 sm:px-10">
+      <div class="mx-auto flex max-w-[1320px] items-center justify-between px-6 py-3 sm:px-10">
         <a href="/" class="flex items-center gap-3 group">
           <img
             src="/images/logo.png"
@@ -323,7 +323,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
 
       <!-- 手機版選單內容 -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#0a0a0c] px-6 py-6">
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#0a0a0c] px-7 py-6">
         <nav class="flex flex-col divide-y divide-white/10" aria-label="行動版導覽列">
           {navLinks.map((item) => {
             const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
@@ -366,7 +366,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
     <!-- 頁尾 -->
     <footer class="border-t border-white/10 bg-[#08080a] pt-16 pb-28 lg:pb-16">
-      <div class="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
         <div class="grid gap-12 lg:grid-cols-12 pb-12 border-b border-white/10">
           <div class="lg:col-span-5">
             <img
@@ -476,6 +476,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
     </footer>
 
+    <!-- 回到頂部浮動按鈕（手機與桌面皆可一鍵平滑滑回最上方） -->
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="回到頁面最上方"
+      class="fixed right-5 bottom-[66px] lg:right-6 lg:bottom-[82px] z-40 inline-flex h-11 items-center gap-1.5 border border-white/25 bg-[#141418]/92 px-3.5 text-xs font-medium tracking-[0.04em] text-[#f5f5f7] shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-300 opacity-0 translate-y-2 pointer-events-none hover:bg-white hover:text-black hover:border-white cursor-pointer"
+    >
+      <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="square" d="M12 19V5m-5 5 5-5 5 5" />
+      </svg>
+      <span>頂部</span>
+    </button>
+
     <!-- 桌面版右下角懸浮按鈕 -->
     <a
       href={SITE.lineUrl}
@@ -518,6 +531,24 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         btn.setAttribute('aria-expanded', String(!isHidden));
         if (label) label.textContent = isHidden ? '選單' : '關閉';
       });
+
+      const backToTop = document.getElementById('back-to-top');
+      if (backToTop) {
+        const toggleTopBtn = () => {
+          const show = window.scrollY > 280;
+          backToTop.classList.toggle('opacity-0', !show);
+          backToTop.classList.toggle('translate-y-2', !show);
+          backToTop.classList.toggle('pointer-events-none', !show);
+          backToTop.classList.toggle('opacity-100', show);
+          backToTop.classList.toggle('translate-y-0', show);
+          backToTop.classList.toggle('pointer-events-auto', show);
+        };
+        toggleTopBtn();
+        window.addEventListener('scroll', toggleTopBtn, { passive: true });
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
     </script>
   </body>
 </html>
