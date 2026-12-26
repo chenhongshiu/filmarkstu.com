@@ -34,8 +34,8 @@ const aboutSchema = {
   jsonLd={aboutSchema}
 >
   <section class="border-b border-white/10 bg-black pt-14 pb-16 sm:pt-20 sm:pb-24">
-    <div class="mx-auto max-w-[1320px] px-7 sm:px-10 grid gap-12 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-7">
+    <div class="mx-auto max-w-[1320px] px-7 sm:px-10 grid gap-10 md:grid-cols-12 md:items-center lg:gap-12">
+      <div class="md:col-span-7">
         <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
           關於山峰傳媒工作室
         </h1>
@@ -78,7 +78,7 @@ const aboutSchema = {
         </div>
       </div>
 
-      <div class="lg:col-span-5">
+      <div class="md:col-span-5">
         <div class="overflow-hidden border border-white/10 bg-[#0d0d10]">
           <img
             src="/images/founder.jpg"
@@ -99,7 +99,7 @@ const aboutSchema = {
         製作團隊
       </h2>
 
-      <div class="grid gap-10 md:grid-cols-3 pt-12">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 pt-12">
         {TEAM_MEMBERS.map((member) => (
           <article class="bg-black border border-white/10">
             <div class="overflow-hidden bg-[#141418]">

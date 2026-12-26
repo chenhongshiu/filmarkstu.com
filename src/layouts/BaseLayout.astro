@@ -282,8 +282,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           </span>
         </a>
 
-        <!-- 桌面版選單 -->
-        <nav class="hidden lg:flex items-center gap-8" aria-label="主導覽列">
+        <!-- 桌面版與橫向平板選單 -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="主導覽列">
           {navLinks.map((item) => {
             const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
             return (
@@ -365,10 +365,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </main>
 
     <!-- 頁尾 -->
-    <footer class="border-t border-white/10 bg-[#08080a] pt-16 pb-28 lg:pb-16">
+    <footer class="border-t border-white/10 bg-[#08080a] pt-16 pb-28 md:pb-16">
       <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-        <div class="grid gap-12 lg:grid-cols-12 pb-12 border-b border-white/10">
-          <div class="lg:col-span-5">
+        <div class="grid gap-10 md:grid-cols-12 lg:gap-12 pb-12 border-b border-white/10">
+          <div class="md:col-span-5">
             <img
               src="/images/logo.png"
               alt="山峰傳媒工作室商標"
@@ -390,7 +390,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
             )}
           </div>
 
-          <div class="lg:col-span-3">
+          <div class="md:col-span-3">
             <div class="text-sm font-semibold text-[#f5f5f7] mb-4">快速導覽</div>
             <ul class="space-y-2.5 text-[0.9375rem] text-[#86868b]">
               <li><a href="/video" class="hover:text-white transition-colors">影片作品</a></li>
@@ -402,7 +402,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
             </ul>
           </div>
 
-          <div class="lg:col-span-4 space-y-2.5 text-[0.9375rem] text-[#c7c7cc]">
+          <div class="md:col-span-4 space-y-2.5 text-[0.9375rem] text-[#c7c7cc]">
             <div class="text-sm font-semibold text-[#f5f5f7] mb-4">聯絡我們</div>
             <div>
               <span class="text-[#86868b]">LINE 官方：</span>
@@ -476,12 +476,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
     </footer>
 
-    <!-- 回到頂部浮動按鈕（手機與桌面皆可一鍵平滑滑回最上方） -->
+    <!-- 回到頂部浮動按鈕（手機、平板與桌面皆可一鍵平滑滑回最上方） -->
     <button
       id="back-to-top"
       type="button"
       aria-label="回到頁面最上方"
-      class="fixed right-5 bottom-[66px] lg:right-6 lg:bottom-[82px] z-40 inline-flex h-11 items-center gap-1.5 border border-white/25 bg-[#141418]/92 px-3.5 text-xs font-medium tracking-[0.04em] text-[#f5f5f7] shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-300 opacity-0 translate-y-2 pointer-events-none hover:bg-white hover:text-black hover:border-white cursor-pointer"
+      class="fixed right-5 bottom-[66px] md:right-6 md:bottom-[82px] z-40 inline-flex h-11 items-center gap-1.5 border border-white/25 bg-[#141418]/92 px-3.5 text-xs font-medium tracking-[0.04em] text-[#f5f5f7] shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-300 opacity-0 translate-y-2 pointer-events-none hover:bg-white hover:text-black hover:border-white cursor-pointer"
     >
       <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="square" d="M12 19V5m-5 5 5-5 5 5" />
@@ -489,13 +489,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       <span>頂部</span>
     </button>
 
-    <!-- 桌面版右下角懸浮按鈕 -->
+    <!-- 平板與桌面版右下角懸浮按鈕 -->
     <a
       href={SITE.lineUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="透過 LINE 官方帳號洽詢山峰傳媒"
-      class="hidden lg:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 border border-white/20 bg-[#141418]/92 px-5 py-3 text-sm font-medium text-[#f5f5f7] shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl hover:bg-white hover:text-black hover:border-white transition-all"
+      class="hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 border border-white/20 bg-[#141418]/92 px-5 py-3 text-sm font-medium text-[#f5f5f7] shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl hover:bg-white hover:text-black hover:border-white transition-all"
     >
       <span>LINE 線上諮詢</span>
       <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -504,7 +504,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </a>
 
     <!-- 手機版底部固定快捷雙鍵列 -->
-    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 border-t border-white/15 bg-black/92 backdrop-blur-xl">
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 border-t border-white/15 bg-black/92 backdrop-blur-xl">
       <a
         href={SITE.lineUrl}
         target="_blank"

@@ -186,13 +186,26 @@
   cursor: pointer;
 }
 
+/* 直向螢幕（手機／直向平板）影片上下邊緣柔和羽化融入純黑，橫向平板與桌機滿版呈現 */
+.hero-video-feather {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 88%, transparent 100%);
+}
+
+@media (min-width: 1024px) {
+  .hero-video-feather {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* Apple 風格平緩進場浮現動畫（僅在支援 JS 與非減少動態模式啟用） */
 .reveal-up {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
     border-color 0.25s ease 0ms;
   will-change: opacity, transform;
 }

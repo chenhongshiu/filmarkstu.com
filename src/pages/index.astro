@@ -77,97 +77,121 @@ const services = [
   preloadPoster={SHOWREEL.poster}
   jsonLd={showreelSchema}
 >
-  <!-- 第一屏：無框純淨 16:9 Showreel 放映舞台，往上滑動平滑淡出融入純黑畫布 -->
-  <section id="hero-stage" class="relative bg-black pb-10 sm:pb-16">
+  <!-- 第一＋二屏整合電影舞台：影片固定原地淡出柔焦，前景透明文字與微透卡片向上滑過漸層覆蓋 -->
+  <section id="hero-cinema" class="relative bg-black border-b border-white/10">
+    <!-- 背景層：sticky top-[61px] 精準貼齊導覽列下方固定不動，影片絕不跟著滑上去 -->
     <div
-      id="hero-video-wrap"
-      class="sticky top-[61px] z-0 flex min-h-[calc(82svh-61px)] sm:min-h-[calc(88svh-61px)] lg:min-h-[calc(92svh-61px)] flex-col justify-center pt-6 pb-10 sm:pt-8 sm:pb-14"
+      id="hero-sticky-bg"
+      class="sticky top-[61px] z-0 h-[calc(100svh-61px)] w-full overflow-hidden pointer-events-none bg-black"
     >
       <div
-        id="hero-video-inner"
-        class="mx-auto w-full max-w-[1200px] px-7 sm:px-10 will-change-[transform,opacity]"
+        id="hero-video-layer"
+        class="relative h-full w-full will-change-[opacity,transform,filter]"
       >
-        <!-- 純淨無框 16:9 影片放映，完整構圖零裁切、零文字壓蓋 -->
-        <div class="relative mx-auto aspect-video w-full lg:max-w-[calc(64svh*16/9)] overflow-hidden bg-black">
-          <video
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-            poster={SHOWREEL.poster}
-            class="h-full w-full object-cover object-center"
-          >
-            <source media="(min-width: 768px)" src={SHOWREEL.videoDesktop} type="video/mp4" />
-            <source src={SHOWREEL.videoMobile} type="video/mp4" />
-          </video>
+        <!-- 手機／直向平板：滿寬 16:9 零裁切並上下柔邊融入黑幕；橫向平板／桌機：全螢幕寬銀幕放映 -->
+        <div class="hero-video-feather relative w-full pt-4 md:pt-5 lg:pt-0 lg:h-full">
+          <div class="relative aspect-video w-full lg:aspect-auto lg:h-full overflow-hidden bg-black">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster={SHOWREEL.poster}
+              class="h-full w-full object-cover object-center"
+            >
+              <source media="(min-width: 768px)" src={SHOWREEL.videoDesktop} type="video/mp4" />
+              <source src={SHOWREEL.videoMobile} type="video/mp4" />
+            </video>
+            <!-- 僅在橫向平板與桌機滿版模式下於底部加極柔和漸層，維持畫面主體 100% 明亮清透 -->
+            <div class="hidden lg:block absolute inset-0 bg-gradient-to-b from-black/20 via-transparent via-55% to-black/82" />
+          </div>
         </div>
+      </div>
 
-        <!-- 封面極簡標題與低調副標（桌面與手機一致、不拆開「音樂會攝影」） -->
-        <div class="mx-auto mt-8 sm:mt-10 lg:max-w-[calc(64svh*16/9)] text-center sm:text-left">
-          <h1 class="text-[1.75rem] sm:text-4xl lg:text-5xl font-semibold tracking-[-0.025em] leading-tight text-white">
+      <!-- 隨捲動漸進加深的大氣柔焦漸層（不是硬切黑塊，讓浮上來的文字永遠清晰高級） -->
+      <div
+        id="hero-ambient-scrim"
+        class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/65 to-black/95 opacity-0 will-change-[opacity]"
+      />
+    </div>
+
+    <!-- 前景透明層：精準重疊於固定影片之上，背景完全透明，只有文字與毛玻璃卡片向上滑過漸層覆蓋 -->
+    <div class="relative z-10 -mt-[calc(100svh-61px)]">
+      <!-- 封面標題區：手機與直向平板精準銜接於 16:9 影片正下方（零遮擋、零大塊黑空隙）；橫向平板與桌機停靠於畫面下緣 -->
+      <div class="pt-[calc(16px+56.25vw+20px)] md:pt-[calc(20px+56.25vw+28px)] lg:pt-0 lg:min-h-[calc(100svh-96px)] lg:flex lg:flex-col lg:justify-end lg:pb-12">
+        <div class="mx-auto w-full max-w-[1320px] px-7 sm:px-10">
+          <h1 class="text-[1.75rem] sm:text-4xl md:text-[2.625rem] lg:text-5xl font-semibold tracking-[-0.025em] leading-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
             影片製作・音樂會攝影
           </h1>
-          <p class="mt-3 text-xs sm:text-[0.9375rem] tracking-[0.02em] leading-relaxed text-[#86868b]">
+          <p class="mt-2.5 text-xs sm:text-sm md:text-[0.9375rem] tracking-[0.02em] leading-relaxed text-[#a1a1a6] [text-shadow:0_1px_14px_rgba(0,0,0,0.6)]">
             <span>大學研究計畫・企業形象・活動紀實</span><span class="hidden sm:inline">｜</span><br class="sm:hidden" /><span>臺北・臺中・嘉義・全臺</span>
           </p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 第二屏：服務項目（無縫融入純黑背景、平滑交錯浮現，直接呈現三項服務） -->
-  <section id="services" class="scroll-mt-16 relative z-10 border-b border-white/10 bg-gradient-to-b from-black via-[#0a0a0d] to-[#0d0d10] pt-16 pb-20 sm:pt-24 sm:pb-28">
-    <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-      <div class="mb-10 sm:mb-14 reveal-up">
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
-          服務項目
-        </h2>
-      </div>
-
-      <div class="grid gap-6 lg:grid-cols-3">
-        {services.map((item, idx) => (
-          <div
-            style={`--reveal-delay: ${idx * 110}ms;`}
-            class={`reveal-up flex flex-col justify-between p-6 sm:p-9 ${
-              item.primary
-                ? 'border border-white/45 bg-[#141418]'
-                : 'border border-white/10 bg-black hover:border-white/28'
-            }`}
-          >
-            <div>
-              <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                <span class="text-sm font-semibold tracking-[0.04em] text-[#f5f5f7]">{item.num}</span>
-                <span class="text-xs font-medium text-[#86868b]">{item.tag}</span>
-              </div>
-
-              <h3 class="mt-6 text-2xl font-semibold tracking-[-0.02em] text-white">
-                {item.title}
-              </h3>
-
-              <ul class="mt-5 space-y-3 text-[0.9375rem] leading-relaxed text-[#c7c7cc]">
-                {item.points.map((pt) => (
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2.5 h-1 w-1 shrink-0 bg-white/70" aria-hidden="true"></span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div class="mt-9 pt-2">
-              <a
-                href={item.href}
-                class={item.primary ? 'btn-primary w-full !justify-between' : 'btn-outline w-full !justify-between'}
-              >
-                <span>{item.cta}</span>
-                <svg class="btn-arrow h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
-                </svg>
-              </a>
-            </div>
+      <!-- 服務項目：背景完全透明，緊接於標題下方自然滑過仍在原地淡出的影片 -->
+      <div id="services" class="scroll-mt-20 pt-11 pb-20 sm:pt-14 sm:pb-24 lg:pt-12 lg:pb-28">
+        <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
+          <div class="mb-8 sm:mb-10 lg:mb-12 reveal-up">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
+              服務項目
+            </h2>
           </div>
-        ))}
+
+          <!-- 響應式網格：手機 1 欄｜平板直向 2+1 平衡 Bento（不拉成超寬單欄）｜平板橫向與桌機 3 欄並列 -->
+          <div class="grid gap-5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((item, idx) => {
+              const isThird = idx === 2;
+              return (
+                <div
+                  style={`--reveal-delay: ${idx * 100}ms;`}
+                  class={`reveal-up flex flex-col justify-between p-6 sm:p-8 lg:p-9 backdrop-blur-2xl ${
+                    isThird ? 'md:col-span-2 lg:col-span-1' : ''
+                  } ${
+                    item.primary
+                      ? 'border border-white/40 bg-[#16161c]/82 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.8)]'
+                      : 'border border-white/14 bg-[#0b0b0f]/76 hover:border-white/30'
+                  }`}
+                >
+                  <div class={isThird ? 'md:grid md:grid-cols-12 md:gap-8 md:items-center lg:block' : ''}>
+                    <div class={isThird ? 'md:col-span-5 lg:col-span-12' : ''}>
+                      <div class="flex items-center justify-between border-b border-white/12 pb-4">
+                        <span class="text-sm font-semibold tracking-[0.04em] text-[#f5f5f7]">{item.num}</span>
+                        <span class="text-xs font-medium text-[#86868b]">{item.tag}</span>
+                      </div>
+
+                      <h3 class="mt-5 sm:mt-6 text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-white">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    <ul class={`mt-5 space-y-2.5 sm:space-y-3 text-[0.9375rem] leading-relaxed text-[#d1d1d6] ${isThird ? 'md:col-span-7 md:mt-0 lg:mt-5' : ''}`}>
+                      {item.points.map((pt) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="mt-2.5 h-1 w-1 shrink-0 bg-white/75" aria-hidden="true"></span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class={`mt-8 pt-2 ${isThird ? 'md:mt-7 md:max-w-xs lg:max-w-none lg:mt-9' : 'lg:mt-9'}`}>
+                    <a
+                      href={item.href}
+                      class={item.primary ? 'btn-primary w-full !justify-between' : 'btn-outline w-full !justify-between'}
+                    >
+                      <span>{item.cta}</span>
+                      <svg class="btn-arrow h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -285,8 +309,8 @@ const services = [
   <!-- 第五屏：團隊與拍攝規格（完整 2.35:1 寬銀幕實拍無裁切呈現） -->
   <section class="bg-black py-20 sm:py-28">
     <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-5">
+      <div class="grid gap-10 md:grid-cols-12 md:items-center lg:gap-12">
+        <div class="md:col-span-5">
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.2] text-[#f5f5f7]">
             團隊與拍攝規格
           </h2>
@@ -308,7 +332,7 @@ const services = [
           </div>
         </div>
 
-        <div class="lg:col-span-7">
+        <div class="md:col-span-7">
           <div class="overflow-hidden border border-white/10 bg-[#0d0d10]">
             <img
               src="/images/concert-2.jpg"
@@ -357,8 +381,8 @@ const services = [
   </section>
 
   <!-- 底部行動呼籲 -->
-  <section class="border-t border-white/10 bg-black py-24 sm:py-28">
-    <div class="mx-auto max-w-[1320px] px-7 sm:px-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+  <section class="border-t border-white/10 bg-black py-20 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-[1320px] px-7 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
       <div>
         <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] text-white">
           有拍攝需求，歡迎與我們討論。
@@ -391,11 +415,11 @@ const services = [
 
   <script>
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const videoInner = document.getElementById('hero-video-inner');
-    const heroStage = document.getElementById('hero-stage');
+    const videoLayer = document.getElementById('hero-video-layer');
+    const ambientScrim = document.getElementById('hero-ambient-scrim');
 
     if (!reducedMotion) {
-      // 1. 服務項目區塊與卡片以 Apple 緩出曲線逐一浮現
+      // 1. 服務項目與卡片以 Apple 緩出曲線自然浮現（首屏已在視口內的元素會立刻呈現，絕不留白）
       const revealEls = document.querySelectorAll('.reveal-up');
       if (revealEls.length > 0 && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-reveal');
@@ -408,34 +432,39 @@ const services = [
               }
             });
           },
-          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+          { threshold: 0.05, rootMargin: '0px 0px -12px 0px' }
         );
         revealEls.forEach((el) => io.observe(el));
       }
 
-      // 2. 往上滑動時，Showreel 影片平滑緩出融入純黑背景
-      if (videoInner && heroStage) {
+      // 2. 影片原地固定不動，隨著前景文字與卡片滑上來，影片以 smoothstep 平滑淡出＋柔和柔焦
+      if (videoLayer && ambientScrim) {
         let ticking = false;
         const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-        const updateHeroFade = () => {
+        const updateCinemaBlend = () => {
           ticking = false;
-          const stageH = heroStage.offsetHeight || window.innerHeight || 800;
-          const raw = clamp(window.scrollY / (stageH * 0.72), 0, 1);
-          // 柔和緩出曲線，避免生硬線性跳動
-          const eased = 1 - Math.pow(1 - raw, 2.2);
-          videoInner.style.opacity = String((1 - eased).toFixed(4));
-          videoInner.style.transform = `translate3d(0, ${(-eased * 28).toFixed(1)}px, 0) scale(${(1 - eased * 0.05).toFixed(4)})`;
+          const vh = window.innerHeight || 800;
+          const isDesktop = window.innerWidth >= 1024;
+          const fadeDistance = isDesktop ? vh * 0.72 : vh * 0.56;
+          const t = clamp(window.scrollY / fadeDistance, 0, 1);
+          // Smoothstep 曲線：起步與收尾都絲滑柔和
+          const smooth = t * t * (3 - 2 * t);
+
+          videoLayer.style.opacity = String((1 - smooth).toFixed(4));
+          videoLayer.style.transform = `scale(${(1 - smooth * 0.045).toFixed(4)})`;
+          videoLayer.style.filter = smooth > 0.02 ? `blur(${(smooth * 7).toFixed(1)}px)` : 'none';
+          ambientScrim.style.opacity = String((smooth * 0.9).toFixed(4));
         };
 
         const onScroll = () => {
           if (!ticking) {
             ticking = true;
-            window.requestAnimationFrame(updateHeroFade);
+            window.requestAnimationFrame(updateCinemaBlend);
           }
         };
 
-        updateHeroFade();
+        updateCinemaBlend();
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll, { passive: true });
       }
