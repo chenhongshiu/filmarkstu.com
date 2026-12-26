@@ -109,14 +109,12 @@ const contactSchema = {
                     style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;"
                     class="w-full h-[52px] border-b border-white/25 bg-transparent py-3 pr-8 text-base sm:text-lg text-white focus:border-white focus:outline-none cursor-pointer truncate"
                   >
-                    <option class="bg-[#0d0d10] text-white" value="影片製作（研究計畫／企業／活動）">影片製作（研究計畫／企業／活動）</option>
+                    <option class="bg-[#0d0d10] text-white" value="影片製作・形象紀錄">影片製作・形象紀錄</option>
                     <option class="bg-[#0d0d10] text-white" value="音樂會攝影・4K 錄影">音樂會攝影・4K 錄影</option>
                     <option class="bg-[#0d0d10] text-white" value="商業與活動平面攝影">商業與活動平面攝影</option>
                     <option class="bg-[#0d0d10] text-white" value="其他客製合作">其他客製合作</option>
                   </select>
-                  <svg class="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 h-4 w-4 text-[#86868b]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="square" d="m6 9 6 6 6-6" />
-                  </svg>
+                  <span class="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-xs text-[#a1a1a6]" aria-hidden="true">▾</span>
                 </div>
               </div>
             </div>
@@ -153,7 +151,7 @@ const contactSchema = {
     if (select && type) {
       if (type === 'concert') select.value = '音樂會攝影・4K 錄影';
       if (type === 'photo') select.value = '商業與活動平面攝影';
-      if (type === 'video') select.value = '影片製作（研究計畫／企業／活動）';
+      if (type === 'video') select.value = '影片製作・形象紀錄';
     }
 
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
