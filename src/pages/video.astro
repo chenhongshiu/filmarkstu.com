@@ -114,7 +114,7 @@ const faqSchema = {
   <!-- 完整全部影片作品（精選代表作置頂，其餘全部作品連續呈現） -->
   <section class="bg-black py-16 sm:py-24">
     <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-      <div class="grid gap-x-10 gap-y-14 md:grid-cols-2" id="video-grid">
+      <div class="max-w-[500px] mx-auto sm:max-w-none grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:gap-x-10 lg:gap-y-14" id="video-grid">
         {VIDEO_PROJECTS.map((project) => (
           <YouTubeCard project={project} />
         ))}

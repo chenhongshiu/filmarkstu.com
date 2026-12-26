@@ -53,9 +53,9 @@ const services = [
     num: '03',
     title: '平面攝影',
     points: [
-      '音樂會與舞台紀實',
-      '活動與研討會攝影',
-      '演奏家與形象肖像',
+      '活動紀錄攝影',
+      '研討會攝影',
+      '形象照',
     ],
     cta: '攝影作品',
     href: '/photography',
@@ -129,50 +129,49 @@ const services = [
         </div>
       </div>
 
-      <!-- 服務項目：真正大字版（20px 內文、28–30px 標題、18px 按鈕）；直式置中舒適寬度、橫式寬平板與桌機三欄並列 -->
+      <!-- 服務項目：緊緻卡片比例與貼合按鈕（手機與縮放視窗鎖定 <=348px、直式平板 340px 雙排＋置中、橫式平板與桌機三欄並列） -->
       <div id="services" class="scroll-mt-20 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-16 lg:pb-28">
-        <div class="mx-auto max-w-[1320px] px-6 sm:px-10">
-          <div class="mb-9 sm:mb-12 reveal-up max-w-[560px] mx-auto lg:max-w-none">
+        <div class="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-10">
+          <div class="mb-8 sm:mb-10 reveal-up max-w-[348px] md:max-w-[700px] mx-auto lg:max-w-none">
             <h2 class="text-4xl sm:text-[2.75rem] font-semibold tracking-[-0.03em] text-[#f5f5f7]">
               服務項目
             </h2>
           </div>
 
-          <!-- 手機與直式平板：置中 560px 精選單欄（大字 20px 絕不縮水、絕不拉寬）；橫式平板與桌機 (>=1024px)：三欄大字並列 -->
-          <div class="max-w-[560px] mx-auto lg:max-w-none grid gap-6 lg:grid-cols-3 lg:gap-6">
+          <div class="flex flex-wrap justify-center gap-5 lg:grid lg:grid-cols-3 lg:gap-6">
             {services.map((item, idx) => (
               <div
                 style={`--reveal-delay: ${idx * 85}ms;`}
-                class={`reveal-up flex flex-col justify-between p-8 sm:p-9 backdrop-blur-xl ${
+                class={`reveal-up w-full max-w-[348px] md:w-[340px] lg:w-auto lg:max-w-none flex flex-col justify-between p-7 xl:p-8 backdrop-blur-xl ${
                   item.primary ? 'studio-card-featured' : 'studio-card'
                 }`}
               >
                 <div>
-                  <div class="border-b border-white/14 pb-4">
+                  <div class="border-b border-white/14 pb-3">
                     <span class="text-base font-semibold tabular-nums tracking-[0.06em] text-[#b4b4bb]">{item.num}</span>
                   </div>
 
-                  <h3 class="mt-6 text-[1.75rem] lg:text-[1.875rem] font-semibold tracking-[-0.025em] text-white leading-snug">
+                  <h3 class="mt-5 text-[1.625rem] xl:text-[1.75rem] font-semibold tracking-[-0.025em] text-white leading-snug">
                     {item.title}
                   </h3>
 
-                  <ul class="mt-6 space-y-3.5 text-xl lg:text-[1.2rem] xl:text-xl leading-relaxed text-[#f0f0f5]">
+                  <ul class="mt-5 space-y-2.5 text-[1.1875rem] xl:text-xl leading-relaxed text-[#f0f0f5]">
                     {item.points.map((pt) => (
                       <li class="flex items-start gap-3">
-                        <span class="mt-3.5 h-1.5 w-1.5 shrink-0 bg-white/80" aria-hidden="true"></span>
+                        <span class="mt-3 h-1.5 w-1.5 shrink-0 bg-white/80" aria-hidden="true"></span>
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div class="mt-9 pt-2">
+                <div class="mt-7 pt-1">
                   <a
                     href={item.href}
                     class={
                       item.primary
-                        ? 'btn-primary w-full !justify-between'
-                        : 'btn-outline w-full !justify-between'
+                        ? 'btn-primary !min-h-[48px] !px-6 !py-2.5'
+                        : 'btn-outline !min-h-[48px] !px-6 !py-2.5'
                     }
                   >
                     <span>{item.cta}</span>
@@ -204,7 +203,7 @@ const services = [
         </a>
       </div>
 
-      <div class="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
+      <div class="mt-14 max-w-[500px] mx-auto sm:max-w-none grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
         {featuredVideos.map((project, idx) => (
           <div class="reveal-up" style={`--reveal-delay: ${(idx % 2) * 90}ms;`}>
             <YouTubeCard project={project} />
