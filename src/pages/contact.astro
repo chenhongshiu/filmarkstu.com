@@ -59,7 +59,7 @@ const contactSchema = {
 
         <!-- 右側表單 -->
         <div class="md:col-span-7 lg:pl-6">
-          <form id="contact-form" class="space-y-8 border border-white/12 bg-[#0d0d10] p-7 sm:p-10">
+          <form id="contact-form" class="studio-card space-y-8 p-7 sm:p-10">
             <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-white">線上詢價單</h2>
             <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -101,17 +101,22 @@ const contactSchema = {
               </div>
               <div>
                 <label for="service" class="block text-sm font-medium text-[#c7c7cc] mb-2">需求項目 *</label>
-                <select
-                  id="service"
-                  name="service"
-                  required
-                  class="w-full border-b border-white/25 bg-[#0d0d10] py-3 text-base sm:text-lg text-white focus:border-white focus:outline-none"
-                >
-                  <option value="影片製作（研究計畫／企業形象／活動紀錄）">影片製作（研究計畫／企業形象／活動紀錄）</option>
-                  <option value="音樂會攝影・4K 錄影">音樂會攝影・4K 錄影</option>
-                  <option value="商業與活動平面攝影">商業與活動平面攝影</option>
-                  <option value="其他客製合作">其他客製合作</option>
-                </select>
+                <div class="relative">
+                  <select
+                    id="service"
+                    name="service"
+                    required
+                    class="w-full appearance-none border-b border-white/25 bg-transparent py-3 pr-8 text-base sm:text-lg text-white focus:border-white focus:outline-none cursor-pointer"
+                  >
+                    <option class="bg-[#0d0d10] text-white" value="影片製作（研究計畫／企業形象／活動紀錄）">影片製作（研究計畫／企業形象／活動紀錄）</option>
+                    <option class="bg-[#0d0d10] text-white" value="音樂會攝影・4K 錄影">音樂會攝影・4K 錄影</option>
+                    <option class="bg-[#0d0d10] text-white" value="商業與活動平面攝影">商業與活動平面攝影</option>
+                    <option class="bg-[#0d0d10] text-white" value="其他客製合作">其他客製合作</option>
+                  </select>
+                  <svg class="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 h-4 w-4 text-[#86868b]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="square" d="m6 9 6 6 6-6" />
+                  </svg>
+                </div>
               </div>
             </div>
 

@@ -155,15 +155,15 @@ const faqSchema = {
         <p class="text-sm sm:text-base text-[#86868b]">依演出時長、機位數與縣市地點提供正式報價</p>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7 pt-12">
+      <div class="max-w-[460px] mx-auto md:max-w-none grid gap-5 md:grid-cols-3 md:gap-4 lg:gap-7 pt-12">
         <!-- 拍照 -->
-        <div class="flex flex-col justify-between border border-white/10 bg-black p-6 sm:p-8 lg:p-9">
+        <div class="studio-card flex flex-col justify-between p-6 md:p-5 lg:p-8 xl:p-9">
           <div>
-            <h3 class="text-2xl font-semibold text-white">音樂會平面攝影</h3>
-            <div class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-white">
-              NT$5,000 <span class="text-base font-normal text-[#86868b]">起</span>
+            <h3 class="text-xl md:text-lg lg:text-2xl font-semibold text-white">音樂會平面攝影</h3>
+            <div class="mt-4 text-3xl md:text-2xl lg:text-4xl font-semibold tabular-nums tracking-[-0.03em] text-white">
+              NT$5,000 <span class="text-sm lg:text-base font-normal text-[#86868b]">起</span>
             </div>
-            <ul class="mt-7 space-y-3.5 text-base text-[#c7c7cc] border-t border-white/10 pt-6">
+            <ul class="mt-6 lg:mt-7 space-y-3 lg:space-y-3.5 text-[0.9375rem] md:text-[0.84rem] lg:text-base text-[#c7c7cc] border-t border-white/10 pt-5 lg:pt-6">
               <li class="flex items-start gap-2.5">
                 <span class="mt-2.5 h-1 w-1 shrink-0 bg-white/70" aria-hidden="true"></span>
                 <span>正式演出拍攝＋彩排拍攝</span>
@@ -187,7 +187,7 @@ const faqSchema = {
               href={SITE.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-outline w-full"
+              class="btn-outline w-full md:!px-3.5 md:!text-xs lg:!px-7 lg:!text-[0.9375rem]"
             >
               <span>LINE 預約拍照檔期</span>
               <span class="btn-arrow">↗</span>
@@ -196,13 +196,13 @@ const faqSchema = {
         </div>
 
         <!-- 錄影 -->
-        <div class="flex flex-col justify-between border border-white/10 bg-black p-6 sm:p-8 lg:p-9">
+        <div class="studio-card flex flex-col justify-between p-6 md:p-5 lg:p-8 xl:p-9">
           <div>
-            <h3 class="text-2xl font-semibold text-white">音樂會 4K 錄影</h3>
-            <div class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-white">
-              NT$5,000 <span class="text-base font-normal text-[#86868b]">起</span>
+            <h3 class="text-xl md:text-lg lg:text-2xl font-semibold text-white">音樂會 4K 錄影</h3>
+            <div class="mt-4 text-3xl md:text-2xl lg:text-4xl font-semibold tabular-nums tracking-[-0.03em] text-white">
+              NT$5,000 <span class="text-sm lg:text-base font-normal text-[#86868b]">起</span>
             </div>
-            <ul class="mt-7 space-y-3.5 text-base text-[#c7c7cc] border-t border-white/10 pt-6">
+            <ul class="mt-6 lg:mt-7 space-y-3 lg:space-y-3.5 text-[0.9375rem] md:text-[0.84rem] lg:text-base text-[#c7c7cc] border-t border-white/10 pt-5 lg:pt-6">
               <li class="flex items-start gap-2.5">
                 <span class="mt-2.5 h-1 w-1 shrink-0 bg-white/70" aria-hidden="true"></span>
                 <span>SONY FX5 電影機 / SONY A7S III 高感光 4K 錄影</span>
@@ -226,7 +226,7 @@ const faqSchema = {
               href={SITE.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-outline w-full"
+              class="btn-outline w-full md:!px-3.5 md:!text-xs lg:!px-7 lg:!text-[0.9375rem]"
             >
               <span>LINE 預約錄影檔期</span>
               <span class="btn-arrow">↗</span>
@@ -234,19 +234,17 @@ const faqSchema = {
           </div>
         </div>
 
-        <!-- 合購（平板直向橫跨雙欄形成平衡 Bento，橫向與桌機維持三欄並列） -->
-        <div class="md:col-span-2 lg:col-span-1 flex flex-col justify-between border border-white/45 bg-[#141418] p-6 sm:p-8 lg:p-9">
-          <div class="md:grid md:grid-cols-12 md:gap-8 md:items-center lg:block">
-            <div class="md:col-span-5 lg:col-span-12">
-              <div class="inline-block bg-[#f5f5f7] px-3 py-1 text-xs font-semibold tracking-[0.04em] text-black mb-4">
-                推薦完整保存方案
-              </div>
-              <h3 class="text-2xl font-semibold text-white">拍照＋錄影合購</h3>
-              <div class="mt-4 text-3xl font-semibold tracking-[-0.02em] text-white">
-                享專案合購優惠價
-              </div>
+        <!-- 合購（全寬度對稱三欄） -->
+        <div class="studio-card-featured flex flex-col justify-between p-6 md:p-5 lg:p-8 xl:p-9">
+          <div>
+            <div class="inline-block bg-[#f5f5f7] px-2.5 py-1 text-[0.6875rem] lg:text-xs font-semibold tracking-[0.04em] text-black mb-4">
+              推薦完整保存方案
             </div>
-            <ul class="mt-7 md:mt-0 lg:mt-7 md:col-span-7 space-y-3.5 text-base text-[#f5f5f7] border-t md:border-t-0 md:border-l md:pl-8 lg:border-l-0 lg:border-t lg:pl-0 border-white/12 pt-6 md:pt-0 lg:pt-6">
+            <h3 class="text-xl md:text-lg lg:text-2xl font-semibold text-white">拍照＋錄影合購</h3>
+            <div class="mt-4 text-2xl md:text-xl lg:text-3xl font-semibold tracking-[-0.02em] text-white">
+              享專案合購優惠價
+            </div>
+            <ul class="mt-6 lg:mt-7 space-y-3 lg:space-y-3.5 text-[0.9375rem] md:text-[0.84rem] lg:text-base text-[#f5f5f7] border-t border-white/12 pt-5 lg:pt-6">
               <li class="flex items-start gap-2.5">
                 <span class="mt-2.5 h-1 w-1 shrink-0 bg-white" aria-hidden="true"></span>
                 <span>完整包含彩排與演出平面攝影</span>
@@ -261,12 +259,12 @@ const faqSchema = {
               </li>
             </ul>
           </div>
-          <div class="mt-10 md:mt-8 md:max-w-sm lg:max-w-none lg:mt-10 space-y-3">
+          <div class="mt-8 lg:mt-10 space-y-3">
             <a
               href={SITE.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-primary w-full"
+              class="btn-primary w-full md:!px-3.5 md:!text-xs lg:!px-7 lg:!text-[0.9375rem]"
             >
               <span>LINE 詢問合購優惠</span>
               <span class="btn-arrow">↗</span>

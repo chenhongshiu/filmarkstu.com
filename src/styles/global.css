@@ -186,17 +186,34 @@
   cursor: pointer;
 }
 
-/* 直向螢幕（手機／直向平板）影片上下邊緣柔和羽化融入純黑，橫向平板與桌機滿版呈現 */
-.hero-video-feather {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 88%, transparent 100%);
+/* 深炭鋁金屬精品卡片質感（微細頂部輪廓高光＋極致低調漸層深度，無俗氣金邊與發光） */
+.studio-card {
+  background: linear-gradient(180deg, rgba(18, 18, 22, 0.86) 0%, rgba(10, 10, 13, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 24px 48px -28px rgba(0, 0, 0, 0.85);
+  transition:
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
-@media (min-width: 1024px) {
-  .hero-video-feather {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
+.studio-card:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 28px 56px -24px rgba(0, 0, 0, 0.9);
+}
+
+.studio-card-featured {
+  background: linear-gradient(180deg, rgba(28, 28, 34, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 28px 60px -24px rgba(0, 0, 0, 0.92);
+  transition:
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.studio-card-featured:hover {
+  border-color: rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.3), 0 32px 64px -22px rgba(0, 0, 0, 0.95);
 }
 
 /* Apple 風格平緩進場浮現動畫（僅在支援 JS 與非減少動態模式啟用） */
@@ -204,15 +221,16 @@
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    border-color 0.25s ease 0ms;
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    border-color 0.28s ease 0ms,
+    box-shadow 0.28s ease 0ms;
   will-change: opacity, transform;
 }
 
 html.js-reveal .reveal-up:not(.is-visible) {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 18px, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {

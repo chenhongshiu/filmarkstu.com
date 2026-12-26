@@ -177,11 +177,24 @@ const faqSchema = {
       btn.addEventListener('click', () => {
         const selected = btn.dataset.filter;
         buttons.forEach((b) => {
-          b.className = b === btn ? 'filter-btn filter-tab-active' : 'filter-btn filter-tab';
+          const active = b === btn;
+          b.className = active ? 'filter-btn filter-tab-active' : 'filter-btn filter-tab';
+          b.setAttribute('aria-selected', String(active));
         });
         cards.forEach((card) => {
           const match = selected === '全部' || card.dataset.category === selected;
-          card.style.display = match ? '' : 'none';
+          if (match) {
+            card.style.display = '';
+            card.style.opacity = '0';
+            card.style.transform = 'translate3d(0, 10px, 0)';
+            window.requestAnimationFrame(() => {
+              card.style.transition = 'opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1)';
+              card.style.opacity = '1';
+              card.style.transform = 'translate3d(0, 0, 0)';
+            });
+          } else {
+            card.style.display = 'none';
+          }
         });
       });
     });

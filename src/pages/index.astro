@@ -77,7 +77,7 @@ const services = [
   preloadPoster={SHOWREEL.poster}
   jsonLd={showreelSchema}
 >
-  <!-- 第一＋二屏整合電影舞台：影片固定原地淡出柔焦，前景透明文字與微透卡片向上滑過漸層覆蓋 -->
+  <!-- 第一＋二屏整合電影舞台：影片固定原地，透過獨立純黑漸層幕在 iOS／Android／桌機 100% 絲滑淡出 -->
   <section id="hero-cinema" class="relative bg-black border-b border-white/10">
     <!-- 背景層：sticky top-[61px] 精準貼齊導覽列下方固定不動，影片絕不跟著滑上去 -->
     <div
@@ -86,110 +86,110 @@ const services = [
     >
       <div
         id="hero-video-layer"
-        class="relative h-full w-full will-change-[opacity,transform,filter]"
+        class="relative z-0 h-full w-full will-change-[opacity,transform]"
       >
-        <!-- 手機／直向平板：滿寬 16:9 零裁切並上下柔邊融入黑幕；橫向平板／桌機：全螢幕寬銀幕放映 -->
-        <div class="hero-video-feather relative w-full pt-4 md:pt-5 lg:pt-0 lg:h-full">
+        <!-- 手機／直向平板：滿寬 16:9 高畫質零裁切，以標準子層漸層柔化上下邊緣（完全避開 iOS WebKit mask 合成 Bug）；橫向平板／桌機：滿版電影銀幕 -->
+        <div class="relative w-full pt-4 md:pt-5 lg:pt-0 lg:h-full">
           <div class="relative aspect-video w-full lg:aspect-auto lg:h-full overflow-hidden bg-black">
             <video
+              id="hero-showreel"
               autoplay
               muted
               loop
               playsinline
+              disablepictureinpicture
               preload="auto"
               poster={SHOWREEL.poster}
               class="h-full w-full object-cover object-center"
             >
-              <source media="(min-width: 768px)" src={SHOWREEL.videoDesktop} type="video/mp4" />
-              <source src={SHOWREEL.videoMobile} type="video/mp4" />
+              <source media="(min-width: 768px)" src={`${SHOWREEL.videoDesktop}?v=2`} type="video/mp4" />
+              <source src={`${SHOWREEL.videoMobile}?v=2`} type="video/mp4" />
             </video>
-            <!-- 僅在橫向平板與桌機滿版模式下於底部加極柔和漸層，維持畫面主體 100% 明亮清透 -->
-            <div class="hidden lg:block absolute inset-0 bg-gradient-to-b from-black/20 via-transparent via-55% to-black/82" />
+            <!-- 直向裝置上下柔邊漸層（安全相容 iOS Safari） -->
+            <div class="lg:hidden pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-black to-transparent" />
+            <div class="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black to-transparent" />
+            <!-- 橫向平板與桌機滿版模式：僅在上下極邊緣柔和過渡，主畫面維持原片 100% 明亮清晰 -->
+            <div class="hidden lg:block pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent via-58% to-black/82" />
           </div>
         </div>
       </div>
 
-      <!-- 隨捲動漸進加深的大氣柔焦漸層（不是硬切黑塊，讓浮上來的文字永遠清晰高級） -->
+      <!-- 獨立純黑漸層遮幕（z-20，置於影片上方）：滑動時由 0 平滑升至 1.0，保證在 iPhone Safari 上影片也 100% 乾淨淡出消失 -->
       <div
-        id="hero-ambient-scrim"
-        class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/65 to-black/95 opacity-0 will-change-[opacity]"
+        id="hero-blackout"
+        class="absolute inset-0 z-20 bg-black opacity-0 will-change-[opacity]"
       />
     </div>
 
-    <!-- 前景透明層：精準重疊於固定影片之上，背景完全透明，只有文字與毛玻璃卡片向上滑過漸層覆蓋 -->
+    <!-- 前景透明層：重疊於固定影片之上，背景完全透明，只有文字與深炭毛玻璃卡片往上滑過漸層覆蓋 -->
     <div class="relative z-10 -mt-[calc(100svh-61px)]">
-      <!-- 封面標題區：手機與直向平板精準銜接於 16:9 影片正下方（零遮擋、零大塊黑空隙）；橫向平板與桌機停靠於畫面下緣 -->
+      <!-- 封面標題區：手機與直向平板精準銜接於 16:9 影片正下方；橫向平板與桌機停靠於畫面下緣 -->
       <div class="pt-[calc(16px+56.25vw+20px)] md:pt-[calc(20px+56.25vw+28px)] lg:pt-0 lg:min-h-[calc(100svh-96px)] lg:flex lg:flex-col lg:justify-end lg:pb-12">
         <div class="mx-auto w-full max-w-[1320px] px-7 sm:px-10">
-          <h1 class="text-[1.75rem] sm:text-4xl md:text-[2.625rem] lg:text-5xl font-semibold tracking-[-0.025em] leading-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
+          <h1 class="text-[1.75rem] sm:text-4xl md:text-[2.5rem] lg:text-5xl font-semibold tracking-[-0.03em] leading-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
             影片製作・音樂會攝影
           </h1>
-          <p class="mt-2.5 text-xs sm:text-sm md:text-[0.9375rem] tracking-[0.02em] leading-relaxed text-[#a1a1a6] [text-shadow:0_1px_14px_rgba(0,0,0,0.6)]">
+          <p class="mt-2.5 text-xs sm:text-sm md:text-[0.9375rem] tracking-[0.025em] leading-relaxed text-[#a1a1a6] [text-shadow:0_1px_14px_rgba(0,0,0,0.65)]">
             <span>大學研究計畫・企業形象・活動紀實</span><span class="hidden sm:inline">｜</span><br class="sm:hidden" /><span>臺北・臺中・嘉義・全臺</span>
           </p>
         </div>
       </div>
 
-      <!-- 服務項目：背景完全透明，緊接於標題下方自然滑過仍在原地淡出的影片 -->
-      <div id="services" class="scroll-mt-20 pt-11 pb-20 sm:pt-14 sm:pb-24 lg:pt-12 lg:pb-28">
-        <div class="mx-auto max-w-[1320px] px-7 sm:px-10">
-          <div class="mb-8 sm:mb-10 lg:mb-12 reveal-up">
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
+      <!-- 服務項目：背景完全透明，緊接於標題下方平滑滑過原地淡出的影片 -->
+      <div id="services" class="scroll-mt-20 pt-11 pb-20 sm:pt-14 sm:pb-24 lg:pt-14 lg:pb-28">
+        <div class="mx-auto max-w-[1320px] px-7 md:px-8 lg:px-10">
+          <div class="mb-8 sm:mb-10 lg:mb-12 reveal-up max-w-[460px] mx-auto md:max-w-none">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] text-[#f5f5f7]">
               服務項目
             </h2>
           </div>
 
-          <!-- 響應式網格：手機 1 欄｜平板直向 2+1 平衡 Bento（不拉成超寬單欄）｜平板橫向與桌機 3 欄並列 -->
-          <div class="grid gap-5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((item, idx) => {
-              const isThird = idx === 2;
-              return (
-                <div
-                  style={`--reveal-delay: ${idx * 100}ms;`}
-                  class={`reveal-up flex flex-col justify-between p-6 sm:p-8 lg:p-9 backdrop-blur-2xl ${
-                    isThird ? 'md:col-span-2 lg:col-span-1' : ''
-                  } ${
-                    item.primary
-                      ? 'border border-white/40 bg-[#16161c]/82 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.8)]'
-                      : 'border border-white/14 bg-[#0b0b0f]/76 hover:border-white/30'
-                  }`}
-                >
-                  <div class={isThird ? 'md:grid md:grid-cols-12 md:gap-8 md:items-center lg:block' : ''}>
-                    <div class={isThird ? 'md:col-span-5 lg:col-span-12' : ''}>
-                      <div class="flex items-center justify-between border-b border-white/12 pb-4">
-                        <span class="text-sm font-semibold tracking-[0.04em] text-[#f5f5f7]">{item.num}</span>
-                        <span class="text-xs font-medium text-[#86868b]">{item.tag}</span>
-                      </div>
-
-                      <h3 class="mt-5 sm:mt-6 text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-white">
-                        {item.title}
-                      </h3>
-                    </div>
-
-                    <ul class={`mt-5 space-y-2.5 sm:space-y-3 text-[0.9375rem] leading-relaxed text-[#d1d1d6] ${isThird ? 'md:col-span-7 md:mt-0 lg:mt-5' : ''}`}>
-                      {item.points.map((pt) => (
-                        <li class="flex items-start gap-2.5">
-                          <span class="mt-2.5 h-1 w-1 shrink-0 bg-white/75" aria-hidden="true"></span>
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
+          <!-- 全寬度零死角網格：手機單欄鎖定 460px 舒適寬度；768px 以上平板直橫向與桌機全面對稱三欄，任何寬度皆不拉形 -->
+          <div class="max-w-[460px] mx-auto md:max-w-none grid gap-5 md:grid-cols-3 md:gap-4 lg:gap-6">
+            {services.map((item, idx) => (
+              <div
+                style={`--reveal-delay: ${idx * 85}ms;`}
+                class={`reveal-up flex flex-col justify-between p-6 md:p-5 lg:p-8 xl:p-9 backdrop-blur-xl ${
+                  item.primary ? 'studio-card-featured' : 'studio-card'
+                }`}
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5 lg:pb-4">
+                    <span class="text-xs lg:text-sm font-semibold tabular-nums tracking-[0.06em] text-[#f5f5f7]">{item.num}</span>
+                    <span class="text-[0.6875rem] lg:text-xs font-medium tracking-[0.02em] text-[#86868b] text-right">{item.tag}</span>
                   </div>
 
-                  <div class={`mt-8 pt-2 ${isThird ? 'md:mt-7 md:max-w-xs lg:max-w-none lg:mt-9' : 'lg:mt-9'}`}>
-                    <a
-                      href={item.href}
-                      class={item.primary ? 'btn-primary w-full !justify-between' : 'btn-outline w-full !justify-between'}
-                    >
-                      <span>{item.cta}</span>
-                      <svg class="btn-arrow h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
-                      </svg>
-                    </a>
-                  </div>
+                  <h3 class="mt-5 lg:mt-6 text-xl md:text-[1.15rem] lg:text-2xl font-semibold tracking-[-0.025em] text-white">
+                    {item.title}
+                  </h3>
+
+                  <ul class="mt-4 lg:mt-5 space-y-2.5 lg:space-y-3 text-[0.9375rem] md:text-[0.84rem] lg:text-[0.9375rem] leading-relaxed text-[#c7c7cc]">
+                    {item.points.map((pt) => (
+                      <li class="flex items-start gap-2 lg:gap-2.5">
+                        <span class="mt-2.5 h-1 w-1 shrink-0 bg-white/70" aria-hidden="true"></span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
+
+                <div class="mt-7 lg:mt-9 pt-2">
+                  <a
+                    href={item.href}
+                    class={
+                      item.primary
+                        ? 'btn-primary w-full !justify-between md:!px-4 md:!text-xs lg:!px-7 lg:!text-[0.9375rem]'
+                        : 'btn-outline w-full !justify-between md:!px-4 md:!text-xs lg:!px-7 lg:!text-[0.9375rem]'
+                    }
+                  >
+                    <span>{item.cta}</span>
+                    <svg class="btn-arrow h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="square" d="M5 12h14m-5-5 5 5-5 5" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -370,7 +370,7 @@ const services = [
         <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {PROCESS_STEPS.map((item) => (
             <div class="border-t border-white/15 pt-5">
-              <span class="text-xs font-semibold tracking-[0.06em] text-[#86868b]">{item.step}</span>
+              <span class="text-xs font-semibold tabular-nums tracking-[0.08em] text-[#86868b]">{item.step}</span>
               <h3 class="mt-2 text-xl font-semibold text-[#f5f5f7]">{item.title}</h3>
               <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#86868b]">{item.desc}</p>
             </div>
@@ -416,10 +416,10 @@ const services = [
   <script>
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const videoLayer = document.getElementById('hero-video-layer');
-    const ambientScrim = document.getElementById('hero-ambient-scrim');
+    const blackout = document.getElementById('hero-blackout');
 
+    // 1. 服務項目與卡片平緩進場（減少動態模式自動略過位移動畫）
     if (!reducedMotion) {
-      // 1. 服務項目與卡片以 Apple 緩出曲線自然浮現（首屏已在視口內的元素會立刻呈現，絕不留白）
       const revealEls = document.querySelectorAll('.reveal-up');
       if (revealEls.length > 0 && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-reveal');
@@ -432,42 +432,47 @@ const services = [
               }
             });
           },
-          { threshold: 0.05, rootMargin: '0px 0px -12px 0px' }
+          { threshold: 0.04, rootMargin: '0px 0px -8px 0px' }
         );
         revealEls.forEach((el) => io.observe(el));
       }
+    }
 
-      // 2. 影片原地固定不動，隨著前景文字與卡片滑上來，影片以 smoothstep 平滑淡出＋柔和柔焦
-      if (videoLayer && ambientScrim) {
-        let ticking = false;
-        const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+    // 2. 影片原地固定不動，由獨立純黑遮幕（opacity 0 -> 1）平滑淡出；支援即時手指觸控追蹤與所有 iOS / Android / 桌機瀏覽器
+    if (videoLayer && blackout) {
+      let ticking = false;
+      const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-        const updateCinemaBlend = () => {
-          ticking = false;
-          const vh = window.innerHeight || 800;
-          const isDesktop = window.innerWidth >= 1024;
-          const fadeDistance = isDesktop ? vh * 0.72 : vh * 0.56;
-          const t = clamp(window.scrollY / fadeDistance, 0, 1);
-          // Smoothstep 曲線：起步與收尾都絲滑柔和
-          const smooth = t * t * (3 - 2 * t);
+      const updateCinemaBlend = () => {
+        ticking = false;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight || 800;
+        const sy = window.scrollY || document.documentElement.scrollTop || 0;
+        const fadeDistance =
+          vw >= 1024 ? vh * 0.7 : vw >= 768 ? Math.min(vh * 0.46, 460) : Math.min(vh * 0.38, 320);
 
-          videoLayer.style.opacity = String((1 - smooth).toFixed(4));
-          videoLayer.style.transform = `scale(${(1 - smooth * 0.045).toFixed(4)})`;
-          videoLayer.style.filter = smooth > 0.02 ? `blur(${(smooth * 7).toFixed(1)}px)` : 'none';
-          ambientScrim.style.opacity = String((smooth * 0.9).toFixed(4));
-        };
+        const t = clamp(sy / fadeDistance, 0, 1);
+        const smooth = t * t * (3 - 2 * t);
 
-        const onScroll = () => {
-          if (!ticking) {
-            ticking = true;
-            window.requestAnimationFrame(updateCinemaBlend);
-          }
-        };
+        blackout.style.opacity = String(smooth.toFixed(4));
+        videoLayer.style.opacity = String((1 - smooth).toFixed(4));
+        if (!reducedMotion) {
+          videoLayer.style.transform = `translate3d(0, 0, 0) scale(${(1 - smooth * 0.035).toFixed(4)})`;
+        }
+        videoLayer.style.visibility = smooth >= 0.995 ? 'hidden' : 'visible';
+      };
 
-        updateCinemaBlend();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll, { passive: true });
-      }
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateCinemaBlend);
+        }
+      };
+
+      updateCinemaBlend();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('touchmove', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
     }
   </script>
 </BaseLayout>
